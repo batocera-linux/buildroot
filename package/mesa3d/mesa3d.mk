@@ -197,6 +197,10 @@ MESA3D_CONF_OPTS += -Ddisplay-info=enabled
 else
 MESA3D_CONF_OPTS += -Ddisplay-info=disabled
 endif
+# batocera - device-select layer so DRI_PRIME also picks the Vulkan GPU on multi-GPU PCs
+ifneq ($(BR2_x86_64)$(BR2_i386),)
+MESA3D_CONF_OPTS += -Dvulkan-layers=device-select
+endif
 endif
 
 # APIs
