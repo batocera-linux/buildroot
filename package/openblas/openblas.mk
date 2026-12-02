@@ -21,8 +21,21 @@ OPENBLAS_MAKE_OPTS += CROSS=1
 OPENBLAS_MAKE_OPTS += TARGET=$(BR2_PACKAGE_OPENBLAS_TARGET)
 
 # When Fortran is not available, only build the C version of BLAS
+# batocera: build the C version of LAPACK too, instead of leaving LAPACK out
 ifeq ($(BR2_TOOLCHAIN_HAS_FORTRAN),)
-OPENBLAS_MAKE_OPTS += ONLY_CBLAS=1
+OPENBLAS_MAKE_OPTS += NOFORTRAN=1 C_LAPACK=1
+endif
+
+# batocera: pick the best kernels at run time, limited to the CPUs each x86-64 level can run
+ifeq ($(BR2_x86_x86_64_v4),y)
+OPENBLAS_MAKE_OPTS += DYNAMIC_ARCH=1 DYNAMIC_LIST="SKYLAKEX COOPERLAKE SAPPHIRERAPIDS ZEN"
+else ifeq ($(BR2_x86_x86_64_v3),y)
+OPENBLAS_MAKE_OPTS += DYNAMIC_ARCH=1 DYNAMIC_LIST="HASWELL ZEN EXCAVATOR SKYLAKEX COOPERLAKE SAPPHIRERAPIDS"
+else ifeq ($(BR2_x86_x86_64_v2),y)
+OPENBLAS_MAKE_OPTS += DYNAMIC_ARCH=1 \
+	DYNAMIC_LIST="NEHALEM SANDYBRIDGE BULLDOZER PILEDRIVER STEAMROLLER EXCAVATOR HASWELL ZEN SKYLAKEX COOPERLAKE SAPPHIRERAPIDS"
+else ifeq ($(BR2_x86_x86_64),y)
+OPENBLAS_MAKE_OPTS += DYNAMIC_ARCH=1
 endif
 
 # Enable/Disable multi-threading (not for static-only since it uses dlfcn.h)
