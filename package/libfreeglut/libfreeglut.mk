@@ -19,6 +19,11 @@ LIBFREEGLUT_DEPENDENCIES = \
 
 LIBFREEGLUT_CONF_OPTS = -DFREEGLUT_BUILD_DEMOS=OFF
 
+# batocera: i386 links libGL rather than GLVND's libOpenGL/libGLX, which box64 does not wrap
+ifeq ($(BR2_i386),y)
+LIBFREEGLUT_CONF_OPTS += -DOpenGL_GL_PREFERENCE=LEGACY
+endif
+
 # package depends on X.org which depends on !BR2_STATIC_LIBS
 ifeq ($(BR2_SHARED_LIBS),y)
 LIBFREEGLUT_CONF_OPTS += \
