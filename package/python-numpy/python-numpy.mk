@@ -83,6 +83,11 @@ else ifeq ($(BR2_x86_64),y)
 PYTHON_NUMPY_LONGDOUBLE_FORMAT = INTEL_EXTENDED_16_BYTES_LE
 endif
 
+# batocera: numpy >= 2.4 defaults to an x86-64-v2 baseline
+ifeq ($(BR2_i386)$(BR2_x86_64):$(BR2_X86_CPU_HAS_SSE42),y:)
+PYTHON_NUMPY_CONF_OPTS += -Dcpu-baseline=none
+endif
+
 PYTHON_NUMPY_MESON_EXTRA_PROPERTIES = \
 	longdouble_format='$(PYTHON_NUMPY_LONGDOUBLE_FORMAT)'
 
