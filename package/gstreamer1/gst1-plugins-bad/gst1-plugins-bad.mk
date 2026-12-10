@@ -3,8 +3,8 @@
 # gst1-plugins-bad
 #
 ################################################################################
-# batocera - bump
-GST1_PLUGINS_BAD_VERSION = 1.28.5
+
+GST1_PLUGINS_BAD_VERSION = 1.28.9
 GST1_PLUGINS_BAD_SOURCE = gst-plugins-bad-$(GST1_PLUGINS_BAD_VERSION).tar.xz
 GST1_PLUGINS_BAD_SITE = https://gstreamer.freedesktop.org/src/gst-plugins-bad
 GST1_PLUGINS_BAD_INSTALL_STAGING = YES
@@ -15,7 +15,7 @@ GST1_PLUGINS_BAD_LICENSE = LGPL-2.0+
 GST1_PLUGINS_BAD_CPE_ID_VENDOR = freedesktop
 GST1_PLUGINS_BAD_CPE_ID_PRODUCT = gst-plugins-bad
 
-GST1_PLUGINS_BAD_CFLAGS = $(TARGET_CFLAGS) -std=c99 -D_GNU_SOURCE
+GST1_PLUGINS_BAD_CFLAGS = $(TARGET_CFLAGS) -D_GNU_SOURCE
 GST1_PLUGINS_BAD_LDFLAGS = $(TARGET_LDFLAGS) $(TARGET_NLS_LIBS)
 
 GST1_PLUGINS_BAD_CONF_OPTS = \
@@ -34,28 +34,36 @@ GST1_PLUGINS_BAD_CONF_OPTS = \
 
 # Options which require currently unpackaged libraries
 GST1_PLUGINS_BAD_CONF_OPTS += \
+	-Daja=disabled \
 	-Dasio=disabled \
 	-Davtp=disabled \
 	-Dopensles=disabled \
 	-Dmsdk=disabled \
+	-Dqsv=disabled \
 	-Dvoamrwbenc=disabled \
 	-Dbs2b=disabled \
 	-Dchromaprint=disabled \
 	-Dd3d11=disabled \
+	-Dd3d12=disabled \
 	-Ddc1394=disabled \
 	-Ddts=disabled \
+	-Ddwrite=disabled \
 	-Dresindvd=disabled \
 	-Dfaac=disabled \
 	-Dflite=disabled \
 	-Dgs=disabled \
 	-Dgsm=disabled \
+	-Dinsertbin=disabled \
 	-Dladspa=disabled \
+	-Dlc3=disabled \
 	-Dldac=disabled \
 	-Dlv2=disabled \
 	-Dmediafoundation=disabled \
+	-Dmse=disabled \
 	-Dmicrodns=disabled \
 	-Dlibde265=disabled \
 	-Dmodplug=disabled \
+	-Dmusepack=disabled \
 	-Dmplex=disabled \
 	-Donnx=disabled \
 	-Dopenexr=disabled \
@@ -64,15 +72,36 @@ GST1_PLUGINS_BAD_CONF_OPTS += \
 	-Dwildmidi=disabled \
 	-Dsmoothstreaming=disabled \
 	-Dsoundtouch=disabled \
+	-Dsvtav1=disabled \
 	-Dgme=disabled \
 	-Dspandsp=disabled \
 	-Dsvthevcenc=disabled \
 	-Dtranscode=disabled \
+	-Dunixfd=disabled \
+	-Dudev=disabled \
+	-Duvcgadget=disabled \
+	-Dvulkan=disabled \
+	-Dx11=disabled \
 	-Dwasapi2=disabled \
 	-Dmagicleap=disabled \
 	-Disac=disabled \
 	-Diqa=disabled \
-	-Dopencv=disabled
+	-Dopencv=disabled \
+	-Ddirectfb=disabled \
+	-Dcuda-nvmm=disabled \
+	-Dhip=disabled \
+	-Dlcevcdecoder=disabled \
+	-Dlcevcencoder=disabled \
+	-Dmpeghdec=disabled \
+	-Dnvcomp=disabled \
+	-Dnvdswrapper=disabled \
+	-Dsvtjpegxs=disabled \
+	-Dtflite=disabled \
+	-Dtflite-edgetpu=disabled \
+	-Dtflite-vsi=disabled \
+	-Dvmaf=disabled \
+	-Dwebview2=disabled \
+	-Dwpe2=disabled
 
 GST1_PLUGINS_BAD_DEPENDENCIES = gst1-plugins-base gstreamer1
 
@@ -118,6 +147,7 @@ endif
 # batocera
 ifeq ($(BR2_PACKAGE_LIBLC3),y)
 GST1_PLUGINS_BAD_DEPENDENCIES += liblc3
+GST1_PLUGINS_BAD_CONF_OPTS += -Dlc3=enabled
 endif
 
 ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_ACCURIP),y)
@@ -477,6 +507,12 @@ else
 GST1_PLUGINS_BAD_CONF_OPTS += -Dswitchbin=disabled
 endif
 
+ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_TENSORDECODERS),y)
+GST1_PLUGINS_BAD_CONF_OPTS += -Dtensordecoders=enabled
+else
+GST1_PLUGINS_BAD_CONF_OPTS += -Dtensordecoders=disabled
+endif
+
 ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_TIMECODE),y)
 GST1_PLUGINS_BAD_CONF_OPTS += -Dtimecode=enabled
 else
@@ -513,13 +549,6 @@ else
 GST1_PLUGINS_BAD_CONF_OPTS += -Dvmnc=disabled
 endif
 
-# batocera - remove option
-#ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_Y4M),y)
-#GST1_PLUGINS_BAD_CONF_OPTS += -Dy4m=enabled
-#else
-#GST1_PLUGINS_BAD_CONF_OPTS += -Dy4m=disabled
-#endif
-
 # Plugins with dependencies
 
 # batocera - add vulkan support
@@ -527,18 +556,14 @@ ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_VULKAN),y)
 GST1_PLUGINS_BAD_CONF_OPTS += -Dvulkan=enabled -Dvulkan-video=enabled
 GST1_PLUGINS_BAD_DEPENDENCIES += vulkan-headers vulkan-loader host-glslang
 ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_WAYLAND)$(BR2_PACKAGE_XORG7),yy)
-GST1_PLUGINS_BAD_CONF_OPTS += -Dvulkan-windowing=wayland,x11
+GST1_PLUGINS_BAD_CONF_OPTS += -Dvulkan-windowing=wayland,x11 -Dx11=enabled
 else ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_WAYLAND),y)
 GST1_PLUGINS_BAD_CONF_OPTS += -Dvulkan-windowing=wayland
 else ifeq ($(BR2_PACKAGE_XORG7),y)
-GST1_PLUGINS_BAD_CONF_OPTS += -Dvulkan-windowing=x11
+GST1_PLUGINS_BAD_CONF_OPTS += -Dvulkan-windowing=x11 -Dx11=enabled
 else
 GST1_PLUGINS_BAD_CONF_OPTS += -Dvulkan-windowing=auto
 endif
-else
-GST1_PLUGINS_BAD_CONF_OPTS += \
-	-Dvulkan=disabled \
-	-Dvulkan-video=disabled
 endif
 
 ifeq ($(BR2_PACKAGE_GST1_PLUGINS_BAD_PLUGIN_AES),y)
