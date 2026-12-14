@@ -1,5 +1,5 @@
 # md5, sha256 from https://pypi.org/pypi/alembic/json
-md5  747400a534b73635c91d3b4bb71445c8  alembic-1.17.2.tar.gz
-sha256  bbe9751705c5e0f14877f02d46c53d10885e377e3d90eda810a016f9baa19e8e  alembic-1.17.2.tar.gz
+md5  bb84aa125492dfc16d26003dcd181311  alembic-1.20.1.tar.gz
+sha256  83490def1f723413db5096591f7609ac52544805be93849170088ed04f5a2e0b  alembic-1.20.1.tar.gz
 # Locally computed sha256 checksums
-sha256  35ea9c3419b261faf1be448c4f47d9255281bf6b36b5ffea55052227d4ba54de  LICENSE
+sha256  6e68d94a03a0e3e327ddf3e86d1ebedc14eece3922022618fc246a36296fd0cc  LICENSE

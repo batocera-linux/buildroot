@@ -3,8 +3,8 @@
 # zstd
 #
 ################################################################################
-# batocera - bump (remove 0001-lib-libzstd.mk-fix-typo-in-the-definition-of-LIB_BIN.patch)
-ZSTD_VERSION = 1.5.7
+# batocera - use cmake
+ZSTD_VERSION = 1.6.0
 ZSTD_SITE = https://github.com/facebook/zstd/releases/download/v$(ZSTD_VERSION)
 ZSTD_INSTALL_STAGING = YES
 ZSTD_LICENSE = BSD-3-Clause or GPL-2.0

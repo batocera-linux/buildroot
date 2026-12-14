@@ -3,7 +3,7 @@
 # webp
 #
 ################################################################################
-# batocera - bump (move to cmake)
+# batocera - use cmake
 WEBP_VERSION = 1.6.0
 WEBP_SOURCE = libwebp-$(WEBP_VERSION).tar.gz
 WEBP_SITE = http://downloads.webmproject.org/releases/webp

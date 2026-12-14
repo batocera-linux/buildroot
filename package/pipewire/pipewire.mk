@@ -3,8 +3,8 @@
 # pipewire
 #
 ################################################################################
-# batocera - update
-PIPEWIRE_VERSION = 1.4.6
+
+PIPEWIRE_VERSION = 1.6.6
 PIPEWIRE_SOURCE = pipewire-$(PIPEWIRE_VERSION).tar.bz2
 PIPEWIRE_SITE = https://gitlab.freedesktop.org/pipewire/pipewire/-/archive/$(PIPEWIRE_VERSION)
 PIPEWIRE_LICENSE = MIT, LGPL-2.1+ (libspa-alsa), GPL-2.0 (libjackserver)
@@ -13,8 +13,6 @@ PIPEWIRE_INSTALL_STAGING = YES
 PIPEWIRE_DEPENDENCIES = host-pkgconf $(TARGET_NLS_DEPENDENCIES)
 PIPEWIRE_LDFLAGS = $(TARGET_NLS_LIBS)
 
-# batocera - no session manager
-# we use the wireplumber package
 PIPEWIRE_CONF_OPTS += \
 	-Ddocs=disabled \
 	-Dman=disabled \
@@ -31,10 +29,14 @@ PIPEWIRE_CONF_OPTS += \
 	-Dvideoconvert=enabled \
 	-Dvideotestsrc=enabled \
 	-Dvolume=enabled \
-	-Dsession-managers= \
+	-Dsession-managers=[] \
 	-Dlegacy-rtkit=false \
 	-Davb=disabled \
-	-Dlibcanberra=disabled
+	-Droc=disabled \
+	-Dlibcanberra=disabled \
+	-Dlibmysofa=disabled \
+	-Dlibffado=disabled \
+	-Dsnap=disabled
 
 # batocera
 PIPEWIRE_CONF_OPTS += --wrap-mode=default
@@ -75,13 +77,13 @@ endif
 
 ifeq ($(BR2_PACKAGE_SYSTEMD),y)
 PIPEWIRE_CONF_OPTS += \
-	-Dsystemd=enabled \
+	-Dlibsystemd=enabled \
 	-Dsystemd-system-service=enabled \
 	-Dsystemd-user-service=enabled
 PIPEWIRE_DEPENDENCIES += systemd
 else
 PIPEWIRE_CONF_OPTS += \
-	-Dsystemd=disabled \
+	-Dlibsystemd=disabled \
 	-Dsystemd-system-service=disabled \
 	-Dsystemd-user-service=disabled
 endif
@@ -105,17 +107,12 @@ else
 PIPEWIRE_CONF_OPTS += -Davahi=disabled
 endif
 
-ifeq ($(BR2_PACKAGE_JACK2),y)
+# uClibc does not implement thread_local
+ifeq ($(BR2_PACKAGE_JACK2):$(BR2_TOOLCHAIN_USES_UCLIBC),y:)
 PIPEWIRE_CONF_OPTS += -Dpipewire-jack=enabled -Djack=enabled
 PIPEWIRE_DEPENDENCIES += jack2
 else
 PIPEWIRE_CONF_OPTS += -Dpipewire-jack=disabled -Djack=disabled
-endif
-
-# batocera
-ifeq ($(BR2_PACKAGE_BLUEZ5_UTILS)$(BR2_PACKAGE_FDK_AAC),yy)
-PIPEWIRE_CONF_OPTS += -Dbluez5-codec-aac=enabled
-PIPEWIRE_DEPENDENCIES += bluez5_utils fdk-aac
 endif
 
 # batocera
@@ -130,15 +127,9 @@ PIPEWIRE_CONF_OPTS += -Dbluez5-codec-ldac=enabled
 PIPEWIRE_DEPENDENCIES += bluez5_utils libldac
 endif
 
-# batocera
-ifeq ($(BR2_PACKAGE_BLUEZ5_UTILS)$(BR2_PACKAGE_LIBLC3),yy)
-PIPEWIRE_CONF_OPTS += -Dbluez5-codec-lc3=enabled
-PIPEWIRE_DEPENDENCIES += bluez5_utils liblc3
-endif
-
-ifeq ($(BR2_PACKAGE_BLUEZ5_UTILS)$(BR2_PACKAGE_SBC),yy)
+ifeq ($(BR2_PACKAGE_BLUEZ5_UTILS)$(BR2_PACKAGE_SBC)$(BR2_PACKAGE_LIBGLIB2),yyy)
 PIPEWIRE_CONF_OPTS += -Dbluez5=enabled
-PIPEWIRE_DEPENDENCIES += bluez5_utils sbc
+PIPEWIRE_DEPENDENCIES += bluez5_utils sbc libglib2
 ifeq ($(BR2_PACKAGE_MODEM_MANAGER),y)
 PIPEWIRE_CONF_OPTS += -Dbluez5-backend-native-mm=enabled
 PIPEWIRE_DEPENDENCIES += modem-manager
@@ -151,21 +142,25 @@ PIPEWIRE_DEPENDENCIES += opus
 else
 PIPEWIRE_CONF_OPTS += -Dbluez5-codec-opus=disabled
 endif
+ifeq ($(BR2_PACKAGE_FDK_AAC),y)
+PIPEWIRE_CONF_OPTS += -Dbluez5-codec-aac=enabled
+PIPEWIRE_DEPENDENCIES += fdk-aac
 else
-PIPEWIRE_CONF_OPTS += -Dbluez5=disabled -Dbluez5-codec-opus=disabled
+PIPEWIRE_CONF_OPTS += -Dbluez5-codec-aac=disabled
+endif
+ifeq ($(BR2_PACKAGE_LIBLC3),y)
+PIPEWIRE_CONF_OPTS += -Dbluez5-codec-lc3=enabled
+PIPEWIRE_DEPENDENCIES += liblc3
+else
+PIPEWIRE_CONF_OPTS += -Dbluez5-codec-lc3=disabled
+endif
+else
+PIPEWIRE_CONF_OPTS += -Dbluez5=disabled
 endif
 
 # batocera: handled in package pipewire-ffmpeg-plugins to break dependency
 # chain of sdl2 -> pipewire -> ffmpeg -> sdl2
-# Since pipewire is designed to have its plugins loaded dynamically and SDL2 isn't,
-# it's better to do this at the pipewire level rather than force everything to rebuild
-# against a new SDL2 with a new ABI
-# ifeq ($(BR2_PACKAGE_FFMPEG),y)
-# PIPEWIRE_CONF_OPTS += -Dffmpeg=enabled -Dpw-cat-ffmpeg=enabled
-# PIPEWIRE_DEPENDENCIES += ffmpeg
-# else
 PIPEWIRE_CONF_OPTS += -Dffmpeg=disabled -Dpw-cat-ffmpeg=disabled
-# endif
 
 ifeq ($(BR2_PACKAGE_NCURSES_WCHAR),y)
 PIPEWIRE_DEPENDENCIES += ncurses
@@ -256,12 +251,7 @@ PIPEWIRE_CONF_OPTS += -Dreadline=disabled
 endif
 
 # batocera
-#ifeq ($(BR2_PACKAGE_SDL2),y)
-#PIPEWIRE_DEPENDENCIES += sdl2
-#PIPEWIRE_CONF_OPTS += -Dsdl2=enabled
-#else
 PIPEWIRE_CONF_OPTS += -Dsdl2=disabled
-#endif
 
 ifeq ($(BR2_PACKAGE_PIPEWIRE_COMPRESS_OFFLOAD),y)
 PIPEWIRE_CONF_OPTS += -Dcompress-offload=enabled
@@ -282,6 +272,13 @@ PIPEWIRE_CONF_OPTS += -Draop=enabled
 PIPEWIRE_DEPENDENCIES += openssl
 else
 PIPEWIRE_CONF_OPTS += -Draop=disabled
+endif
+
+ifeq ($(BR2_PACKAGE_LIBSELINUX),y)
+PIPEWIRE_CONF_OPTS += -Dselinux=enabled
+PIPEWIRE_DEPENDENCIES += libselinux
+else
+PIPEWIRE_CONF_OPTS += -Dselinux=disabled
 endif
 
 define PIPEWIRE_USERS

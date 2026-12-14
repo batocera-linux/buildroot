@@ -3,8 +3,8 @@
 # armbian-firmware
 #
 ################################################################################
-# batocera - update to Commits on Jul 6, 2025
-ARMBIAN_FIRMWARE_VERSION = f80f5986fbc49ab91fe4342fd896fbd47e851e25
+# batocera - bump to Dec 12, 2026
+ARMBIAN_FIRMWARE_VERSION = 316863bcae02ba6829e65f479e35cac8ebf4d657
 ARMBIAN_FIRMWARE_SITE = https://github.com/armbian/firmware
 ARMBIAN_FIRMWARE_SITE_METHOD = git
 

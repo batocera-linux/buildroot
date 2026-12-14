@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-IGT_GPU_TOOLS_VERSION = 2.4
+IGT_GPU_TOOLS_VERSION = 2.6
 IGT_GPU_TOOLS_SOURCE = igt-gpu-tools-$(IGT_GPU_TOOLS_VERSION).tar.xz
 IGT_GPU_TOOLS_SITE = https://www.x.org/releases/individual/app
 IGT_GPU_TOOLS_LICENSE = MIT
@@ -18,10 +18,10 @@ IGT_GPU_TOOLS_DEPENDENCIES = \
 	libdrm \
 	libglib2 \
 	libpciaccess \
+	libudev \
 	pciutils \
 	pixman \
 	procps-ng \
-	udev \
 	zlib
 
 IGT_GPU_TOOLS_CONF_OPTS = \

@@ -1,5 +1,6 @@
 config BR2_PACKAGE_SWAY
 	bool "sway"
+	depends on BR2_PACKAGE_SYSTEMD # is required by the sd-bus provider
 	depends on !BR2_STATIC_LIBS # wlroots
 	depends on BR2_TOOLCHAIN_HAS_THREADS # pango, wlroots
 	depends on BR2_PACKAGE_HAS_LIBEGL # wlroots
@@ -18,7 +19,6 @@ config BR2_PACKAGE_SWAY
 	select BR2_PACKAGE_CAIRO_PNG
 	select BR2_PACKAGE_PANGO
 	select BR2_PACKAGE_XKEYBOARD_CONFIG # runtime
-	select BR2_PACKAGE_LIBDECOR # batocera
 	help
 	  i3-compatible Wayland compositor
 	  Note:

@@ -75,6 +75,7 @@ FLUTTER_ENGINE_CONF_OPTS = \
 	--embedder-for-target \
 	--linux-cpu $(FLUTTER_ENGINE_TARGET_ARCH) \
 	--no-build-embedder-examples \
+	--no-build-glfw-shell \
 	--no-clang-static-analyzer \
 	--no-enable-unittests \
 	--no-goma \
@@ -130,13 +131,6 @@ FLUTTER_ENGINE_DEPENDENCIES += libgles
 FLUTTER_ENGINE_CONF_OPTS += --enable-impeller-3d
 endif
 
-ifeq ($(BR2_PACKAGE_LIBGLFW),y)
-FLUTTER_ENGINE_DEPENDENCIES += libglfw
-FLUTTER_ENGINE_CONF_OPTS += --build-glfw-shell
-else
-FLUTTER_ENGINE_CONF_OPTS += --no-build-glfw-shell
-endif
-
 ifeq ($(BR2_PACKAGE_LIBGTK3),y)
 FLUTTER_ENGINE_DEPENDENCIES += libgtk3
 FLUTTER_ENGINE_INSTALL_FILES += libflutter_linux_gtk.so
@@ -181,6 +175,7 @@ define FLUTTER_ENGINE_GENERATE_TARBALL
 	PATH=$(HOST_DIR)/share/depot_tools:$(BR_PATH) \
 	PYTHONPATH=$(HOST_DIR)/lib/python$(PYTHON3_VERSION_MAJOR) \
 	PUB_CACHE=$(FLUTTER_SDK_BIN_PUB_CACHE) \
+	XDG_CONFIG_HOME=$(@D)/dl-tmp \
 	$(FLUTTER_ENGINE_PKGDIR)/gen-tarball \
 		--dot-gclient $(TOPDIR)/$(FLUTTER_ENGINE_PKGDIR)/dot-gclient \
 		--jobs $(PARALLEL_JOBS) \

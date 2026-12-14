@@ -1,5 +1,5 @@
 # md5, sha256 from https://pypi.org/pypi/pydantic-settings/json
-md5  08bd879ddfc1547b9cf1a32a90cfa86e  pydantic_settings-2.14.0.tar.gz
-sha256  24285fd4b0e0c06507dd9fdfd331ee23794305352aaec8fc4eb92d4047aeb67d  pydantic_settings-2.14.0.tar.gz
+md5  5639dbb6273430e5751daaf95e7aa970  pydantic_settings-2.16.3.tar.gz
+sha256  10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337  pydantic_settings-2.16.3.tar.gz
 # Locally computed sha256 checksums
 sha256  eb355a753e020346d33d83bf9769135b89fc610568ac531a01c295bcee7fd998  LICENSE

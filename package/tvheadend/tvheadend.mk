@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-TVHEADEND_VERSION = 37453bc3fe5f9e10f3428ebb1abdc613f8b07186
+TVHEADEND_VERSION = 51ec612fa22c4c78b4697e4c262c943da9cbd6cc
 TVHEADEND_SITE = $(call github,tvheadend,tvheadend,$(TVHEADEND_VERSION))
 TVHEADEND_LICENSE = GPL-3.0+
 TVHEADEND_LICENSE_FILES = LICENSE.md
@@ -16,8 +16,11 @@ TVHEADEND_DEPENDENCIES = \
 	host-python3 \
 	openssl
 TVHEADEND_CONF_OPTS = \
+	--disable-hdhomerun_client \
 	--disable-omx \
-	--disable-pcre
+	--disable-pcloud_cache \
+	--disable-pcre \
+	--disable-vue_build
 
 ifeq ($(BR2_PACKAGE_AVAHI),y)
 TVHEADEND_DEPENDENCIES += avahi
@@ -106,13 +109,6 @@ TVHEADEND_DEPENDENCIES += libdvbcsa
 TVHEADEND_CONF_OPTS += --enable-tvhcsa
 else
 TVHEADEND_CONF_OPTS += --disable-tvhcsa
-endif
-
-ifeq ($(BR2_PACKAGE_LIBHDHOMERUN),y)
-TVHEADEND_DEPENDENCIES += libhdhomerun
-TVHEADEND_CONF_OPTS += --enable-hdhomerun_client
-else
-TVHEADEND_CONF_OPTS += --disable-hdhomerun_client
 endif
 
 ifeq ($(BR2_PACKAGE_LIBICONV),y)

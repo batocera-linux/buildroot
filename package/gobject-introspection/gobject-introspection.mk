@@ -3,7 +3,7 @@
 # gobject-introspection
 #
 ################################################################################
-# batcoera - bump (remove some patches)
+
 GOBJECT_INTROSPECTION_VERSION_MAJOR = 1.86
 GOBJECT_INTROSPECTION_VERSION = $(GOBJECT_INTROSPECTION_VERSION_MAJOR).0
 GOBJECT_INTROSPECTION_SITE = https://download.gnome.org/sources/gobject-introspection/$(GOBJECT_INTROSPECTION_VERSION_MAJOR)

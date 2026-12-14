@@ -1,5 +1,5 @@
-# From https://download.gnome.org/sources/pango/1.57/pango-1.57.0.sha256sum
-sha256  890640c841dae77d3ae3d8fe8953784b930fa241b17423e6120c7bfdf8b891e7  pango-1.57.0.tar.xz
+# From https://download.gnome.org/sources/pango/1.58/pango-1.58.0.sha256sum
+sha256  bc5bad6213ad4886a47d1e80292fd850b64159b50db67917a43d9ea80ee2298a  pango-1.58.0.tar.xz
 
 # Locally computed
 sha256  d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5  COPYING

@@ -4,7 +4,7 @@
 #
 ################################################################################
 
-PHP_VERSION = 8.5.6
+PHP_VERSION = 8.5.13
 PHP_SITE = https://www.php.net/distributions
 PHP_SOURCE = php-$(PHP_VERSION).tar.xz
 PHP_INSTALL_STAGING = YES
@@ -77,15 +77,7 @@ PHP_CONFIG_SCRIPTS = php-config
 
 PHP_CFLAGS = $(TARGET_CFLAGS)
 PHP_CXXFLAGS = $(TARGET_CXXFLAGS)
-
-# The OPcache extension isn't cross-compile friendly
-# Throw some defines here to avoid patching heavily
-PHP_CFLAGS += \
-	-DHAVE_SHM_IPC \
-	-DHAVE_SHM_MMAP_ANON \
-	-DHAVE_SHM_MMAP_ZERO \
-	-DHAVE_SHM_MMAP_POSIX \
-	-DHAVE_SHM_MMAP_FILE
+PHP_LDFLAGS = $(TARGET_LDFLAGS)
 
 # We need to force dl "detection"
 ifeq ($(BR2_STATIC_LIBS),)
@@ -100,6 +92,10 @@ endif
 # so, we deactivate Thumb mode
 ifeq ($(BR2_ARM_INSTRUCTIONS_THUMB),y)
 PHP_CFLAGS += -marm
+endif
+
+ifeq ($(BR2_i386),y)
+PHP_LDFLAGS += -Wl,-z,notext
 endif
 
 PHP_CONF_OPTS += $(if $(BR2_PACKAGE_PHP_SAPI_CLI),--enable-cli,--disable-cli)
@@ -362,7 +358,18 @@ endef
 
 PHP_POST_INSTALL_TARGET_HOOKS += PHP_INSTALL_FIXUP
 
-PHP_CONF_ENV += CFLAGS="$(PHP_CFLAGS)" CXXFLAGS="$(PHP_CXXFLAGS)"
+ifeq ($(BR2_PACKAGE_CA_CERTIFICATES),y)
+define PHP_CERTIFICATES_FIXUP
+	$(SED) 's%;openssl.cafile=%openssl.cafile=/etc/ssl/certs/ca-certificates.crt%' \
+		$(TARGET_DIR)/etc/php.ini
+endef
+PHP_POST_INSTALL_TARGET_HOOKS += PHP_CERTIFICATES_FIXUP
+endif
+
+PHP_CONF_ENV += \
+	CFLAGS="$(PHP_CFLAGS)" \
+	CXXFLAGS="$(PHP_CXXFLAGS)" \
+	LDFLAGS="$(PHP_LDFLAGS)"
 
 HOST_PHP_CONF_OPTS = \
 	--disable-all \

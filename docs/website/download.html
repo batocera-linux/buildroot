@@ -1,98 +1,151 @@
 <!--#include file="header.html" -->
 
 <div class="container">
-<div class="row nh">
-<div class="col-lg-10 col-lg-offset-1 col-md-12 col-sm-12 col-xs-12">
+<div class="row my-4">
+<div class="col-lg-10 offset-lg-1 col-md-12 col-sm-12 col-12">
 
-  <div class="panel panel-primary">
-    <div class="panel-heading">Download</div>
-    <div class="panel-body">
+  <div class="card mb-4">
+    <div class="card-header text-bg-primary rounded-top">Download</div>
+    <div class="card-body">
+      <div class="table-responsive">
       <table class="table">
         <tr>
           <td></td>
           <th>Series</th>
-          <th>End of Life</th>
+          <th class="d-none d-md-table-cell">End of Life</th>
           <th>Latest release</th>
-          <th>Latest release date</th>
-          <th colspan="2">Downloads</td>
+          <th class="d-none d-md-table-cell">Latest release date</th>
+          <th colspan="2">Downloads</th>
         </tr>
+<!--
         <tr>
-          <th>Stable</th>
-          <th>2026.02.x</th>
-          <td>June 2026</td>
+          <th>Candidate</th>
+          <th>2026.11.x</th>
+          <td class="d-none d-md-table-cell">March 2027</td>
           <td>
-            2026.02.1<br/>
-            <a href="https://gitlab.com/buildroot.org/buildroot/-/blob/2026.02.1/CHANGES">
+            2026.11-rc3<br/>
+            <a href="https://gitlab.com/buildroot.org/buildroot/-/blob/2026.11-rc3/CHANGES">
               Changelog
             </a>
           </td>
-          <td>2026-04-21</td>
+          <td class="d-none d-md-table-cell">2026-11-30</td>
           <td>
-            <a href="/downloads/buildroot-2026.02.1.tar.gz">
+            <a href="/downloads/buildroot-2026.11-rc3.tar.gz">
               <img src="images/zip.png" width="24" alt="">
               .tar.gz
             </a><br/>
-            <a href="/downloads/buildroot-2026.02.1.tar.gz.sign">[PGP sig]</a>
+            <a href="/downloads/buildroot-2026.11-rc3.tar.gz.sign">[PGP sig]</a>
           </td>
           <td>
-            <a href="/downloads/buildroot-2026.02.1.tar.xz">
+            <a href="/downloads/buildroot-2026.11-rc3.tar.xz">
               <img src="images/package.png" width="24" alt="">
               .tar.xz
             </a><br/>
-            <a href="/downloads/buildroot-2026.02.1.tar.xz.sign">[PGP sig]</a>
+            <a href="/downloads/buildroot-2026.11-rc3.tar.xz.sign">[PGP sig]</a>
+          </td>
+        </tr>
+-->
+        <tr>
+          <th>Stable</th>
+          <th>2026.11.x</th>
+          <td class="d-none d-md-table-cell">March 2027</td>
+          <td>
+            2026.11<br/>
+            <a href="https://gitlab.com/buildroot.org/buildroot/-/blob/2026.11/CHANGES">
+              Changelog
+            </a>
+          </td>
+          <td class="d-none d-md-table-cell">2026-12-03</td>
+          <td>
+            <a href="/downloads/buildroot-2026.11.tar.gz">
+              <img src="images/zip.png" width="24" alt="">
+              .tar.gz
+            </a><br/>
+            <a href="/downloads/buildroot-2026.11.tar.gz.sign">[PGP sig]</a>
+          </td>
+          <td>
+            <a href="/downloads/buildroot-2026.11.tar.xz">
+              <img src="images/package.png" width="24" alt="">
+              .tar.xz
+            </a><br/>
+            <a href="/downloads/buildroot-2026.11.tar.xz.sign">[PGP sig]</a>
+          </td>
+        </tr>
+        <tr>
+          <th>Old stable</th>
+          <th>2026.08.x</th>
+          <td class="d-none d-md-table-cell">December 2026</td>
+          <td>
+            2026.08.2<br/>
+            <a href="https://gitlab.com/buildroot.org/buildroot/-/blob/2026.08.2/CHANGES">
+              Changelog
+            </a>
+          </td>
+          <td class="d-none d-md-table-cell">2026-10-22</td>
+          <td>
+            <a href="/downloads/buildroot-2026.08.2.tar.gz">
+              <img src="images/zip.png" width="24" alt="">
+              .tar.gz
+            </a><br/>
+            <a href="/downloads/buildroot-2026.08.2.tar.gz.sign">[PGP sig]</a>
+          </td>
+          <td>
+            <a href="/downloads/buildroot-2026.08.2.tar.xz">
+              <img src="images/package.png" width="24" alt="">
+              .tar.xz
+            </a><br/>
+            <a href="/downloads/buildroot-2026.08.2.tar.xz.sign">[PGP sig]</a>
           </td>
         </tr>
         <tr>
           <th>Long-term support</th>
           <th>2025.02.x</th>
-          <td>March 2028</td>
+          <td class="d-none d-md-table-cell">March 2028</td>
           <td>
-            2025.02.13<br/>
-            <a href="https://gitlab.com/buildroot.org/buildroot/-/blob/2025.02.13/CHANGES">
+            2025.02.20<br/>
+            <a href="https://gitlab.com/buildroot.org/buildroot/-/blob/2025.02.20/CHANGES">
               Changelog
             </a>
           </td>
-          <td>2026-04-21</td>
+          <td class="d-none d-md-table-cell">2026-10-22</td>
           <td>
-            <a href="/downloads/buildroot-2025.02.13.tar.gz">
+            <a href="/downloads/buildroot-2025.02.20.tar.gz">
               <img src="images/zip.png" width="24" alt="">
               .tar.gz
             </a><br/>
-            <a href="/downloads/buildroot-2025.02.13.tar.gz.sign">[PGP sig]</a>
+            <a href="/downloads/buildroot-2025.02.20.tar.gz.sign">[PGP sig]</a>
           </td>
           <td>
-            <a href="/downloads/buildroot-2025.02.13.tar.xz">
+            <a href="/downloads/buildroot-2025.02.20.tar.xz">
               <img src="images/package.png" width="24" alt="">
               .tar.xz
             </a><br/>
-            <a href="/downloads/buildroot-2025.02.13.tar.xz.sign">[PGP sig]</a>
+            <a href="/downloads/buildroot-2025.02.20.tar.xz.sign">[PGP sig]</a>
           </td>
         </tr>
       </table>
+      </div>
 
       This and earlier releases (and their PGP signatures) can always be downloaded from
       <a href="/downloads/">https://buildroot.org/downloads/</a>.
     </div>
   </div>
 
-  <div class="panel panel-primary">
-    <div class="panel-heading">Git repository</div>
-    <div class="panel-body">
+  <div class="card mb-4">
+    <div class="card-header text-bg-primary rounded-top">Git repository</div>
+    <div class="card-body">
 
       <p>The buildroot repository can be browsed online at
 	<a href="https://gitlab.com/buildroot.org/buildroot/">https://gitlab.com/buildroot.org/buildroot/</a>.</p>
 
       <p>To grab a copy of the repository use</p>
 
-      <div class="input-group" style="width: 100%;">
-	<input class="form-control" style="width: 85%;" id="giturl"
-	       value="git clone https://gitlab.com/buildroot.org/buildroot.git" type="text" readonly></input>
-	<span class="input-group-button">
-	  <button class="btn pull-right" type="button" data-clipboard-target="#giturl"
-		  data-toggle="tooltip" data-placement="bottom" data-trigger="manual" title="Copied!">
-	    <img class="clippy" src="images/clippy.svg" alt="Copy to clipboard" width="13">
-	  </button>
-	</span>
+      <div class="input-group">
+	<span class="form-control text-truncate" id="giturl">git clone https://gitlab.com/buildroot.org/buildroot.git</span>
+	<button class="btn btn-secondary" type="button" data-clipboard-target="#giturl"
+		data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-trigger="manual" data-bs-title="Copied!">
+	  <img class="clippy" src="images/clippy.svg" alt="Copy to clipboard" width="13">
+	</button>
       </div><br>
 
       <p>If you are not already familiar with using Git, we recommend
@@ -106,7 +159,7 @@
 
       <pre>git pull</pre>
 
-      <p>Because you've only been granted anonymous access to the
+      <p class="mb-0">Because you've only been granted anonymous access to the
 	tree, you won't be able to push your changes to the
 	repo. Changes can instead be submitted for inclusion by
 	posting them to the buildroot mailing list.</p>

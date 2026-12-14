@@ -3,10 +3,10 @@
 # ffmpeg
 #
 ################################################################################
-FFMPEG_VERSION = 8.1.2
+
+FFMPEG_VERSION = 9.0.3
 FFMPEG_SOURCE = ffmpeg-$(FFMPEG_VERSION).tar.xz
 FFMPEG_SITE = https://ffmpeg.org/releases
-
 FFMPEG_INSTALL_STAGING = YES
 
 FFMPEG_LICENSE = LGPL-2.1+, libjpeg license
@@ -15,6 +15,15 @@ ifeq ($(BR2_PACKAGE_FFMPEG_GPL),y)
 FFMPEG_LICENSE += and GPL-2.0+
 FFMPEG_LICENSE_FILES += COPYING.GPLv2
 endif
+
+FFMPEG_EXTRA_DOWNLOADS = \
+	https://github.com/xbmc/xbmc/raw/refs/tags/22.0rc1-Piers/tools/depends/target/ffmpeg/001-ffmpeg-all-libpostproc-plugin.patch
+
+define FFMPEG_APPLY_POSTPROC_PATCH
+	$(APPLY_PATCHES) $(@D) $(FFMPEG_DL_DIR) \
+		001-ffmpeg-all-libpostproc-plugin.patch
+endef
+FFMPEG_PRE_PATCH_HOOKS += FFMPEG_APPLY_POSTPROC_PATCH
 
 FFMPEG_CPE_ID_VENDOR = ffmpeg
 
@@ -51,24 +60,14 @@ FFMPEG_CONF_OPTS = \
 	--disable-libilbc \
 	--disable-libvo-amrwbenc \
 	--disable-symver \
-	--disable-doc
-
-# batocera - add pulse audio support for batocera-record
-ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
-FFMPEG_CONF_OPTS += --enable-libpulse
-FFMPEG_DEPENDENCIES += pulseaudio
-endif
+	--disable-doc \
+	--disable-mmal
 
 # batocera - ensure rockchip hwaccel is enabled
 ifeq ($(BR2_PACKAGE_ROCKCHIP_MPP),y)
 FFMPEG_CONF_OPTS += --enable-rkmpp --enable-version3
 FFMPEG_DEPENDENCIES += rockchip-mpp
 endif
-
-# batocera - force dash demuxer & libxml2 for Kodi
-FFMPEG_CONF_OPTS += --enable-demuxer=dash
-FFMPEG_CONF_OPTS += --enable-libxml2
-FFMPEG_DEPENDENCIES += libxml2
 
 FFMPEG_DEPENDENCIES += host-pkgconf
 
@@ -106,6 +105,13 @@ FFMPEG_CONF_OPTS += --enable-libjack
 FFMPEG_DEPENDENCIES += jack2
 else
 FFMPEG_CONF_OPTS += --disable-libjack
+endif
+
+ifeq ($(BR2_PACKAGE_PULSEAUDIO),y)
+FFMPEG_DEPENDENCIES += pulseaudio
+FFMPEG_CONF_OPTS += --enable-libpulse
+else
+FFMPEG_CONF_OPTS += --disable-libpulse
 endif
 
 ifeq ($(BR2_PACKAGE_LIBV4L),y)
@@ -249,7 +255,7 @@ FFMPEG_CONF_OPTS += --enable-gnutls --disable-openssl
 FFMPEG_DEPENDENCIES += gnutls
 else
 FFMPEG_CONF_OPTS += --disable-gnutls
-ifeq ($(BR2_PACKAGE_OPENSSL),y)
+ifeq ($(BR2_PACKAGE_LIBOPENSSL),y)
 # openssl isn't license compatible with GPL
 ifeq ($(BR2_PACKAGE_FFMPEG_GPL)x$(BR2_PACKAGE_FFMPEG_NONFREE),yx)
 FFMPEG_CONF_OPTS += --disable-openssl
@@ -260,10 +266,6 @@ endif
 else
 FFMPEG_CONF_OPTS += --disable-openssl
 endif
-endif
-
-ifeq ($(BR2_PACKAGE_FFMPEG_GPL)$(BR2_PACKAGE_LIBEBUR128),yy)
-FFMPEG_DEPENDENCIES += libebur128
 endif
 
 ifeq ($(BR2_PACKAGE_LIBDRM),y)
@@ -302,22 +304,8 @@ else
 FFMPEG_CONF_OPTS += --disable-vdpau
 endif
 
-ifeq ($(BR2_PACKAGE_RPI_USERLAND),y)
-FFMPEG_CONF_OPTS += --enable-omx --enable-omx-rpi \
-	--extra-cflags=-I$(STAGING_DIR)/usr/include/IL
-FFMPEG_DEPENDENCIES += rpi-userland
-ifeq ($(BR2_arm),y)
-FFMPEG_CONF_OPTS += --enable-mmal
-else
-FFMPEG_CONF_OPTS += --disable-mmal
-endif
-else
-FFMPEG_CONF_OPTS += --disable-mmal --disable-omx --disable-omx-rpi
-endif
-
 # batocera - add RPi H.265 hardware acceleration
 ifeq ($(BR2_PACKAGE_RPI_HEVC),y)
-FFMPEG_CONF_OPTS += --disable-mmal
 FFMPEG_CONF_OPTS += --enable-neon
 FFMPEG_CONF_OPTS += --enable-v4l2-request
 FFMPEG_CONF_OPTS += --enable-libudev
@@ -328,9 +316,10 @@ endif
 
 # To avoid a circular dependency only use opencv if opencv itself does
 # not depend on ffmpeg.
-ifeq ($(BR2_PACKAGE_OPENCV3_LIB_IMGPROC)x$(BR2_PACKAGE_OPENCV3_WITH_FFMPEG),yx)
-FFMPEG_CONF_OPTS += --enable-libopencv
-FFMPEG_DEPENDENCIES += opencv3
+ifeq ($(BR2_PACKAGE_OPENCV4_LIB_IMGPROC)x$(BR2_PACKAGE_OPENCV4_WITH_FFMPEG),yx)
+FFMPEG_CONF_OPTS += --enable-libopencv \
+	--extra-cflags=-I$(STAGING_DIR)/usr/include/opencv4
+FFMPEG_DEPENDENCIES += opencv4
 else
 FFMPEG_CONF_OPTS += --disable-libopencv
 endif
@@ -394,6 +383,20 @@ else
 FFMPEG_CONF_OPTS += --disable-libmodplug
 endif
 
+ifeq ($(BR2_PACKAGE_LIBOPENMPT),y)
+FFMPEG_CONF_OPTS += --enable-libopenmpt
+FFMPEG_DEPENDENCIES += libopenmpt
+else
+FFMPEG_CONF_OPTS += --disable-libopenmpt
+endif
+
+ifeq ($(BR2_PACKAGE_LIBSOXR),y)
+FFMPEG_CONF_OPTS += --enable-libsoxr
+FFMPEG_DEPENDENCIES += libsoxr
+else
+FFMPEG_CONF_OPTS += --disable-libsoxr
+endif
+
 ifeq ($(BR2_PACKAGE_SPEEX),y)
 FFMPEG_CONF_OPTS += --enable-libspeex
 FFMPEG_DEPENDENCIES += speex
@@ -415,11 +418,21 @@ else
 FFMPEG_CONF_OPTS += --disable-iconv
 endif
 
+ifeq ($(BR2_PACKAGE_LIBXML2),y)
+FFMPEG_CONF_OPTS += --enable-libxml2
+FFMPEG_DEPENDENCIES += libxml2
+else
+FFMPEG_CONF_OPTS += --disable-libxml2
+endif
+
 # batocera - add cuda & nvenc
 ifeq ($(BR2_PACKAGE_NVIDIA_OPEN_DRIVER_CUDA),y)
 FFMPEG_CONF_OPTS += --enable-cuda --enable-cuvid --enable-nvdec --enable-nvenc
 FFMPEG_DEPENDENCIES += nv-codec-headers
 endif
+
+# batocera - kodi needs the dash demuxer
+FFMPEG_CONF_OPTS += --enable-demuxer=dash
 
 # ffmpeg freetype support require fenv.h which is only
 # available/working on glibc.
@@ -561,9 +574,14 @@ FFMPEG_CONF_OPTS += --disable-neon
 endif
 
 # batocera
-ifeq ($(BR2_PACKAGE_VULKAN_HEADERS)$(BR2_PACKAGE_VULKAN_LOADER)$(BR2_PACKAGE_SHADERC),yyy)
-FFMPEG_CONF_OPTS += --enable-vulkan --enable-libshaderc
-FFMPEG_DEPENDENCIES += vulkan-headers vulkan-loader shaderc
+ifeq ($(BR2_PACKAGE_FFMPEG_GPL)$(BR2_PACKAGE_LIBEBUR128),yy)
+FFMPEG_DEPENDENCIES += libebur128
+endif
+
+# batocera - shaders are compiled to SPIR-V at build time
+ifeq ($(BR2_PACKAGE_VULKAN_HEADERS)$(BR2_PACKAGE_VULKAN_LOADER),yy)
+FFMPEG_CONF_OPTS += --enable-vulkan --glslc=$(HOST_DIR)/bin/glslangValidator
+FFMPEG_DEPENDENCIES += vulkan-headers vulkan-loader host-glslang
 else
 FFMPEG_CONF_OPTS += --disable-vulkan
 endif
@@ -622,6 +640,10 @@ FFMPEG_CONF_OPTS += --cpu="$(GCC_TARGET_ARCH)"
 endif
 
 FFMPEG_CFLAGS = $(TARGET_CFLAGS)
+FFMPEG_LDFLAGS = $(TARGET_LDFLAGS)
+
+# workaround for static_assert on uclibc-ng < 1.0.42
+FFMPEG_CFLAGS += -Dstatic_assert=_Static_assert
 
 ifeq ($(BR2_TOOLCHAIN_HAS_GCC_BUG_85180),y)
 FFMPEG_CONF_OPTS += --disable-optimizations
@@ -637,7 +659,11 @@ ifeq ($(BR2_ARM_INSTRUCTIONS_THUMB),y)
 FFMPEG_CFLAGS += -marm
 endif
 
-FFMPEG_CONF_ENV += CFLAGS="$(FFMPEG_CFLAGS)"
+ifeq ($(BR2_i386),y)
+FFMPEG_LDFLAGS += -Wl,-z,notext
+endif
+
+FFMPEG_CONF_ENV += CFLAGS="$(FFMPEG_CFLAGS)" LDFLAGS="$(FFMPEG_LDFLAGS)"
 FFMPEG_CONF_OPTS += $(call qstrip,$(BR2_PACKAGE_FFMPEG_EXTRACONF))
 
 # Override FFMPEG_CONFIGURE_CMDS: FFmpeg does not support --target and others

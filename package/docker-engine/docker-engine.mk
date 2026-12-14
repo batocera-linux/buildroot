@@ -4,14 +4,14 @@
 #
 ################################################################################
 
-DOCKER_ENGINE_VERSION = 28.3.2
-DOCKER_ENGINE_SITE = $(call github,moby,moby,v$(DOCKER_ENGINE_VERSION))
+DOCKER_ENGINE_VERSION = 29.10.1
+DOCKER_ENGINE_SITE = $(call github,moby,moby,docker-v$(DOCKER_ENGINE_VERSION))
 
 DOCKER_ENGINE_LICENSE = Apache-2.0
 DOCKER_ENGINE_LICENSE_FILES = LICENSE
 
-DOCKER_ENGINE_DEPENDENCIES = host-pkgconf libseccomp
-DOCKER_ENGINE_GOMOD = github.com/docker/docker
+DOCKER_ENGINE_DEPENDENCIES = host-pkgconf libseccomp nftables
+DOCKER_ENGINE_GOMOD = github.com/moby/moby/v2
 
 DOCKER_ENGINE_CPE_ID_VENDOR = mobyproject
 DOCKER_ENGINE_CPE_ID_PRODUCT = moby
@@ -60,15 +60,6 @@ DOCKER_ENGINE_DEPENDENCIES += gvfs
 else
 DOCKER_ENGINE_TAGS += exclude_graphdriver_vfs
 endif
-
-# create the go.mod file with language version go1.19
-# remove the conflicting vendor/modules.txt
-# https://github.com/moby/moby/issues/44618#issuecomment-1343565705
-define DOCKER_ENGINE_FIX_VENDORING
-	printf "module $(DOCKER_ENGINE_GOMOD)\n\ngo 1.19\n" > $(@D)/go.mod
-	rm -f $(@D)/vendor/modules.txt
-endef
-DOCKER_ENGINE_POST_EXTRACT_HOOKS += DOCKER_ENGINE_FIX_VENDORING
 
 define DOCKER_ENGINE_INSTALL_INIT_SYSTEMD
 	$(INSTALL) -D -m 0644 $(@D)/contrib/init/systemd/docker.service \
