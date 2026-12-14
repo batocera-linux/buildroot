@@ -6,6 +6,7 @@ import infra.basetest
 class TestGrubi386BIOS(infra.basetest.BRTest):
     config = \
         """
+        BR2_i386=y
         BR2_x86_core2=y
         BR2_TOOLCHAIN_EXTERNAL=y
         BR2_TOOLCHAIN_EXTERNAL_BOOTLIN_X86_CORE2_GLIBC_STABLE=y
@@ -28,10 +29,11 @@ class TestGrubi386BIOS(infra.basetest.BRTest):
 
     def test_run(self):
         hda = os.path.join(self.builddir, "images", "disk.img")
-        self.emulator.boot(arch="i386", options=["-hda", hda])
+        self.emulator.boot(arch="i386", options=["-cpu", "core2duo", "-hda", hda])
         self.emulator.login()
 
 
+# gitlab-runner: large
 class TestGrubX8664EFI(infra.basetest.BRTest):
     config = \
         """
@@ -84,6 +86,7 @@ class TestGrubX8664EFI(infra.basetest.BRTest):
         self.assertRunOk(cmd)
 
 
+# gitlab-runner: large
 class TestGrubAArch64EFI(infra.basetest.BRTest):
     config = \
         """
@@ -125,6 +128,7 @@ class TestGrubAArch64EFI(infra.basetest.BRTest):
         self.assertRunOk(cmd)
 
 
+# gitlab-runner: large
 class TestGrubRiscV64EFI(infra.basetest.BRTest):
     scripts = [
         "board/qemu/post-image.sh",

@@ -1,4 +1,4 @@
-# From https://sourceforge.net/p/fetchmail/mailman/message/59332343/
-sha256  efe01690d22bda359a579c77e2b0072658a092bff490ec0478a212c6b7d0eb70  fetchmail-6.6.4.tar.xz
+# From https://sourceforge.net/p/fetchmail/mailman/message/59438762/
+sha256  f32f1ecfdb99a243b6f7fef5d1b5f5aeac2bb0a45ce0162552d6063db3b48073  fetchmail-6.6.10.tar.xz
 # Locally computed:
 sha256  48aea24325e55932dbd79b30f558b9c87a416d675fe5f94445e8be5cb6606fde  COPYING

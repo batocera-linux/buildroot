@@ -38,7 +38,11 @@ endif
 ifeq ($(BR2_PACKAGE_SYSTEMD_RESOLVED),y)
 IWD_RESOLV_SERVICE = systemd
 else
+ifeq ($(BR2_PACKAGE_OPENRESOLV),y)
 IWD_RESOLV_SERVICE = resolvconf
+else
+IWD_RESOLV_SERVICE = none
+endif
 endif
 
 ifeq ($(BR2_PACKAGE_IWD_IWMON),y)
@@ -51,8 +55,8 @@ IWD_CONF_OPTS += --disable-monitor
 endif
 
 define IWD_INSTALL_CONFIG_FILE
-	$(INSTALL) -D -m 644 package/iwd/main.conf $(TARGET_DIR)/etc/iwd/main.conf
-	$(SED) 's,__RESOLV_SERVICE__,$(IWD_RESOLV_SERVICE),' $(TARGET_DIR)/etc/iwd/main.conf
+	$(INSTALL) -D -m 644 $(@D)/doc/main.conf $(TARGET_DIR)/etc/iwd/main.conf
+	$(SED) 's,#\?\(NameResolvingService\)=.*,\1=$(IWD_RESOLV_SERVICE),' $(TARGET_DIR)/etc/iwd/main.conf
 endef
 
 IWD_POST_INSTALL_TARGET_HOOKS += IWD_INSTALL_CONFIG_FILE
@@ -73,7 +77,6 @@ define IWD_LINUX_CONFIG_FIXUPS
 	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_DES)
 	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_ECB)
 	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_HMAC)
-	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_MD4)
 	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_MD5)
 	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_SHA1)
 	$(call KCONFIG_ENABLE_OPT,CONFIG_CRYPTO_SHA256)

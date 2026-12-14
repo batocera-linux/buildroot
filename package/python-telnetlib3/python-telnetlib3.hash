@@ -1,5 +1,5 @@
 # md5, sha256 from https://pypi.org/pypi/telnetlib3/json
-md5  c72d70acb65fba264c7f1a8ed68d4e07  telnetlib3-4.0.2.tar.gz
-sha256  76726d7a7a34163b5dbef461e9cbf8fb4bda8f4fe7fcb225f56cbb4dcf5fd16e  telnetlib3-4.0.2.tar.gz
+md5  51645a94ff6c97a9389740641c40fc80  telnetlib3-5.0.3.tar.gz
+sha256  71c845a3cc339d462cd54e5926b16e5fb38b775febf2fb3ce1137b6bb30e92fa  telnetlib3-5.0.3.tar.gz
 # Locally computed sha256 checksums
 sha256  23bf24a5fe7cbfc70b962da94334649cf60a3b309834c72eb053d91d8caf60cb  LICENSE.txt

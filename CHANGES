@@ -1,3 +1,1310 @@
+2026.11, released December 3rd, 2026
+
+	Various fixes.
+
+	Updated/fixed packages: docker-cli, docker-engine, dracut,
+	exim, ffmpeg, libopenssl, python-asyncssh, python-bottle,
+	python-cbor2, python-certifi, python-fonttools,
+	python-glslang, python-lxml, python-markdown,
+	python-mdit-py-plugins, python-pydantic-settings,
+	python-pymysql, python-pyyaml, python-regex,
+	python-sqlalchemy, python-semver, python-telnetlib3,
+	python-tornado, python-tpm2-pytss, python-u-msgpack, runc,
+	samba4, sdl3, tpm2-tools, woff2
+
+2026.11-rc3, released November 30th, 2026
+
+	Fixes all over the tree.
+
+	Infrastructure: The rsync exclusions to use for a host package
+	now defaults to the exclusions from the corresponding target
+	package if available, similar to <pkg>_OVERRIDE_SRCDIR.
+
+	Notice: Libopenssl downgraded to the 3.5.x series.
+
+	Updated/fixed packages: amazon-ecr-credential-helper, attr,
+	ccache, cryptsetup, distribution-registry,
+	docker-credential-gcr, dos2unix, eudev, exim, expat, fakeroot,
+	fetchmail, flutter-engine, glibc, gnutls, htop, inih,
+	intel-mediadriver, intel-vpl-gpu-rt, kodi, kodi-pvr-hts,
+	kvmtool, libfutils, libkcapi, libmodsecurity, libopenssl,
+	lsof, mesa3d, mpd, mtd, perl-cgi, php, qt6, qt6languageserver,
+	qt6multimedia, screen, skopeo, swupdate, wireshark, zellij,
+	zstd
+
+2026.11-rc2, released November 23th, 2026
+
+	Fixes all over the tree.
+
+        Defconfigs: beagley-ai, beagleboneai64: Backport swig
+        compatibility fix
+
+	Updated/fixed packages: balena-engine, cgroupfs-v2-mount,
+	clamav, dash, freeswitch, haproxy, imagemagick,
+	intel-mediadriver, intel-vpl-gpu-rt, jq, libblockdev,
+	libmspack, llvm-project, mesa3d, mongoose, mosquitto, musl,
+	nginx, nodejs, openconnect, openjdk, openjdk-bin, opus, php,
+	redis, rtl8188eu, ruby, shellinabox, sunxi-mali-utgard-driver,
+	systemd, uboot-tools, ytree
+
+        Removed packages: prboom
+
+2026.11-rc1, released November 14th, 2026
+
+	Fixes all over the tree and new features.
+
+        Architectures:
+        - Default architecture is now AArch64 (arm64) rather than i386.
+
+        Toolchain:
+	- Support for Linux 7.3.x headers
+        - Binutils 2.47 support, now defaults to 2.46.1.
+        - Bootlin toolchains updated to 2026.08, with stable using
+          binutils 2.45.1, gcc 15.3, gdb 16.3, 5.10 headers, bleeding
+          edge using gcc 16.2, binutils 2.46.1, gdb 17.1, headers
+          6.12)
+
+        Infrastructure:
+        - libtool patching now also handles 2.6.x versions
+
+        - The golang module proxy (https://proxy.golang.org) is used
+          by default when vendoring go packages. Proxying and what URL
+          to use can be configured using BR2_GOPROXY.
+
+	- BR2_DOWNLOAD_FORCE_CHECK_HASHES=y is supposed to make the
+	  build fail if any download cannot be successfully verified
+	  against a known hash. It did not do that if there is no hash
+	  file at all. This is now fixed.
+
+	- Qmake infrastructure now also supports Qt6.
+
+	New defconfigs: Altera SoCFPGA Agilex 5 SoC, Freescale
+	imx91frdm & imx93frdm using mainline, imx95frdm, Raspberrypi
+	CM4 using U-Boot
+
+	New packages: btop, chawan, heaptrack, httpdate, imx-oei,
+	imx-sm, jwt-cpp, libaec, librdkafka, luaunbound, netbird,
+	nettest, plutovg, python-cramjam, python-httpcore2,
+	python-httpx2, python-nats-py, python-opentelemetry-api,
+	python-questionary, python-serialx, python-servestatic,
+	python-shellingham, python-truststore, python-typer-slim,
+	python-typer, qrtr. qt6coap, raw2rgbpnm, rmtfs, sdl3_net,
+	sema-linux, tqftpserv, uthash
+
+	Removed packages: heirloom-mailx, htpdate, ifenslave,
+	libcppprestsdk, libplatform, rtai, szip
+
+2026.08.2, released November 16, 2026
+
+	Important / security related fixes:
+
+	bind: CVE-2026-19630, CVE-2026-94300, CVE-2026-96888, CVE-2026-97313
+	brotli: CVE-2026-111497, GHSA-9v8h-qqgm-4m35
+	c-ares: CVE-2026-33630, GHSA-6wfj-rwm7-3542, GHSA-97vq-4mxv-7vhm,
+	  GHSA-cfcv-8v2j-qj6r, GHSA-fqh5-3x7m-wp44, GHSA-grv7-fq5q-9vfc,
+	  GHSA-jv8r-gqr9-68wj, GHSA-mw23-pfg6-2x9r, GHSA-ph6c-3cvx-mq6v,
+	  GHSA-pj7p-v3cw-hq66, GHSA-pjmc-gx33-gc76, GHSA-rf6g-ww74-97qh,
+	  GHSA-v33j-65h4-4ch8, GHSA-wpr3-8q3r-4q8c, GHSA-wrgc-prmw-27xh
+	composer: (no CVE assigned)
+	containerd: CVE-2026-53493, CVE-2026-53495, GHSA-hc94-p972-ch66,
+	  GHSA-rp3h-jf77-q9p4
+	cups: CVE-2026-105326, CVE-2026-55453, CVE-2026-55467, CVE-2026-55480,
+	  CVE-2026-61702, CVE-2026-87875, CVE-2026-87876
+	drogon: CVE-2023-26137, CVE-2023-26138
+	expat: CVE-2026-113351, CVE-2026-115506, CVE-2026-117610,
+	  CVE-2026-118370
+	firewalld: CVE-2026-4948
+	go: CVE-2026-111943
+	grpc: (no CVE assigned)
+	imagemagick: CVE-2025-55154, CVE-2026-106564, CVE-2026-106565,
+	  CVE-2026-106566, CVE-2026-106567, CVE-2026-106568, CVE-2026-106569,
+	  CVE-2026-106570, CVE-2026-106571, CVE-2026-106572, CVE-2026-106573,
+	  CVE-2026-106574, CVE-2026-106575, CVE-2026-106576, CVE-2026-106577,
+	  CVE-2026-106578, CVE-2026-106579, CVE-2026-106580, CVE-2026-107208,
+	  CVE-2026-107209, CVE-2026-107210, CVE-2026-34238, CVE-2026-62363,
+	  CVE-2026-62946, CVE-2026-64685, GHSA-233r-2p53-wqf5,
+	  GHSA-27m9-54jx-fgvq, GHSA-2fgx-26mg-j4f4, GHSA-2h6m-67xh-cm4p,
+	  GHSA-2pc3-3339-3qc9, GHSA-2vwg-3g4g-qprm, GHSA-2w4h-697j-4vrm,
+	  GHSA-2wwj-grp2-3fp5, GHSA-3429-f84m-8qhw, GHSA-3j4w-pvxj-fpjc,
+	  GHSA-3pf7-cjfr-3fpq, GHSA-3rjr-534c-8v67, GHSA-422r-8c97-xcg4,
+	  GHSA-462x-739v-qvq2, GHSA-4fq9-vrx7-gv92, GHSA-4gg2-hfgh-6f5c,
+	  GHSA-4h52-f5gr-2w2h, GHSA-4jv7-q6xw-6f4x, GHSA-4mwf-mggw-29vp,
+	  GHSA-4wfv-467j-fqh9, GHSA-5222-mhv9-26rg, GHSA-528x-2384-jmxp,
+	  GHSA-54hm-vrmh-75qj, GHSA-54rx-5x9g-g465, GHSA-58h4-rwr6-wj72,
+	  GHSA-5j8x-vq8c-vrp9, GHSA-5jf2-9gcp-q234, GHSA-5jwm-r7f4-4m53,
+	  GHSA-5m9j-96ff-j6qc, GHSA-5rg6-j44q-q892, GHSA-5v9f-r478-x7vx,
+	  GHSA-67p3-xhc7-g797, GHSA-69jx-j2x2-g5w4, GHSA-6p6q-wfrv-ffhh,
+	  GHSA-6rvv-36hw-5rgf, GHSA-6xcw-8jvx-wh63, GHSA-6xf5-c3jx-rp39,
+	  GHSA-7438-vh5v-v52h, GHSA-79p5-w6jv-r997, GHSA-7f2w-c8wf-xvf8,
+	  GHSA-7hjx-392p-f8cm, GHSA-7q74-r26w-fwcx, GHSA-7r5g-p7ff-jgcp,
+	  GHSA-7rgw-xg25-prjm, GHSA-83w9-w85j-h9jc, GHSA-89wq-f8f6-2j2v,
+	  GHSA-8ghq-p369-g395, GHSA-8w9c-hj38-8pf9, GHSA-8x3v-wr32-qqh4,
+	  GHSA-8xmr-6q99-c4x8, GHSA-92p2-h75x-hg82, GHSA-92rw-c5mw-27v4,
+	  GHSA-93x9-jq8c-cwcc, GHSA-9f9w-84g3-vp2c, GHSA-9hqg-c52m-2h83,
+	  GHSA-9p7q-63hw-mcr4, GHSA-9x6f-98x9-rx6g, GHSA-c2qq-jqw7-q4mx,
+	  GHSA-c764-55gw-gj6c, GHSA-chf5-8rv9-gjqr, GHSA-cvgp-q487-j22w,
+	  GHSA-cvhv-g4rq-3hmw, GHSA-cvxf-g9w2-7mcx, GHSA-f2r2-qw7g-3c8x,
+	  GHSA-f32c-2v6j-wvh5, GHSA-f983-243h-9x4r, GHSA-fp46-842c-2v83,
+	  GHSA-g568-j2hh-jr58, GHSA-g5j8-ff59-wp88, GHSA-g6p6-3ggg-3w7j,
+	  GHSA-gr4q-6v79-qj3g, GHSA-gwj6-pm7x-3r63, GHSA-h22j-f9xw-xjjm,
+	  GHSA-h3qx-937j-245g, GHSA-h499-883p-vph8, GHSA-h9f8-qmvx-p39m,
+	  GHSA-h9g3-4qvr-rx8h, GHSA-hg5r-hf2p-g9xq, GHSA-hpjv-7vmp-f58w,
+	  GHSA-hvwf-wmm6-hvc3, GHSA-j2rp-5r6m-f7x8, GHSA-j39j-wmxg-j8mv,
+	  GHSA-j657-rmv3-4m94, GHSA-jjp4-3fwf-393j, GHSA-jph3-37cg-79wg,
+	  GHSA-jvjm-9f73-fhpq, GHSA-m2p5-qpx9-5mx6, GHSA-m938-565c-h9qf,
+	  GHSA-m9c7-gf3j-hx6h, GHSA-m9p2-wqc3-mj22, GHSA-mf84-8w53-2f2c,
+	  GHSA-mqmp-r5jh-jx7w, GHSA-p58q-7cv7-7w3m, GHSA-p6j5-2qwh-6486,
+	  GHSA-pj4h-g4pf-66v3, GHSA-pmqj-84pr-qc7c, GHSA-pp97-v3gv-9vh4,
+	  GHSA-pv8x-gq6w-gp4r, GHSA-pwpf-8799-94cj, GHSA-q66g-3m63-78mh,
+	  GHSA-q6h4-6f2h-8hfq, GHSA-qq8x-fq3x-43h4, GHSA-qr53-hc3p-fc62,
+	  GHSA-r868-pmwh-fv2c, GHSA-rm4p-xqw3-f45f, GHSA-rvv7-5mh8-vcfc,
+	  GHSA-v2x3-wpmg-c4w6, GHSA-v45j-x8p4-3mh4, GHSA-v5f5-4v9x-p3f2,
+	  GHSA-v86v-4xf8-xjq4, GHSA-v9q4-cm37-q2jm, GHSA-vcjj-32hg-qpx5,
+	  GHSA-vj7g-384h-64fv, GHSA-vm77-q83h-5fhg, GHSA-vmj6-qx38-9gf5,
+	  GHSA-vv56-wmgw-m36w, GHSA-vxwm-jfjc-3r4x, GHSA-w288-jj5x-hhvp,
+	  GHSA-w68r-6fmr-cvg4, GHSA-w6hf-vvx5-4qmj, GHSA-wvfx-g9wq-253w,
+	  GHSA-wxw6-98rj-hjfr, GHSA-x258-xjqf-6j3f, GHSA-x3j8-cjwr-m4pv,
+	  GHSA-x48p-6655-8qgv, GHSA-x8g2-7r3w-h44p, GHSA-xv2g-79vc-75qf,
+	  GHSA-xxrx-rjp3-27rj
+	iperf3: CVE-2026-101276, CVE-2026-101283, CVE-2026-102253,
+	  CVE-2026-71217, CVE-2026-71218
+	libarchive: (no CVE assigned)
+	libcurl: CVE-2026-107928, CVE-2026-107929, CVE-2026-86410,
+	  CVE-2026-86412, CVE-2026-86413, CVE-2026-86414, CVE-2026-86415,
+	  CVE-2026-87861, CVE-2026-87862, CVE-2026-87863, CVE-2026-87865,
+	  CVE-2026-87866, CVE-2026-92386, CVE-2026-92387, CVE-2026-92388,
+	  CVE-2026-92389, CVE-2026-92390, CVE-2026-92391, CVE-2026-92392,
+	  CVE-2026-94265, CVE-2026-94266
+	libglib2: (no CVE assigned), CVE-2026-58016
+	libheif: GHSA-2g6j-vhr6-6wrj, GHSA-35mc-3887-rr37, GHSA-3gwx-cjv4-jr74,
+	  GHSA-48p4-gj45-w9v6, GHSA-6fqc-p7r8-2g36, GHSA-73j7-gvm9-x8q6,
+	  GHSA-74mj-m37q-h3q9, GHSA-7qm8-hj35-269r, GHSA-86ch-j429-fpr2,
+	  GHSA-8p2c-9wv4-rx4p, GHSA-9rpf-2x22-78m9, GHSA-fcmw-5764-7rq8,
+	  GHSA-fpr5-xpfr-vcq3, GHSA-gff5-3vgr-p8h2, GHSA-h4h8-qgvc-m7r2,
+	  GHSA-hhg3-fxg7-3gxw, GHSA-hpg4-g2gc-pq42, GHSA-hqpw-h8p6-22q9,
+	  GHSA-hvwh-xpj6-ph5x, GHSA-jx54-6rm6-2cgj, GHSA-pfcm-ffqg-84hx,
+	  GHSA-q7mw-2fmm-5q94, GHSA-r9cg-w542-g7hj, GHSA-rcqc-842v-m26h,
+	  GHSA-v5rj-g4wv-j5w3, GHSA-vv35-6hxg-95x8, GHSA-xwcv-cp39-m2w4
+	libnss: (no CVE assigned)
+	libressl: CVE-2025-9230
+	liburiparser: CVE-2026-48841
+	libzlib: (no CVE assigned), CVE-2026-85091
+	minizip-zlib: (no CVE assigned)
+	musl: CVE-2026-107891
+	nghttp2: CVE-2026-58055
+	nginx: CVE-2026-15176, CVE-2026-42533, CVE-2026-56434, CVE-2026-60005,
+	  CVE-2026-90439, CVE-2026-93479, CVE-2026-95101, CVE-2026-97205,
+	  CVE-2026-97629
+	nodejs: CVE-2026-105481, CVE-2026-105482, CVE-2026-106069,
+	  CVE-2026-106073, CVE-2026-106074, CVE-2026-111497
+	ntpsec: CVE-2026-102483, CVE-2026-102484, CVE-2026-102485,
+	  CVE-2026-102486
+	openssh: (no CVE assigned)
+	p11-kit: CVE-2026-13757, CVE-2026-18938, GHSA-6x8p-h5fj-5ppr,
+	  GHSA-p2wm-69qx-x25w
+	parted: CVE-2026-89085, CVE-2026-89088
+	patch: CVE-2026-115207
+	perl-mozilla-ca: (no CVE assigned)
+	pppd: CVE-2026-75883, CVE-2026-85495
+	python-autobahn: GHSA-2gqc-mwv3-66rp
+	python-botocore: (no CVE assigned)
+	python-brotli: CVE-2026-111497
+	python-certifi: (no CVE assigned)
+	python-django: CVE-2026-108147, CVE-2026-111211, CVE-2026-111362,
+	  CVE-2026-113593, CVE-2026-113733, CVE-2026-114582, CVE-2026-15307,
+	  CVE-2026-15337, CVE-2026-15830, CVE-2026-15920, CVE-2026-48588,
+	  CVE-2026-53877, CVE-2026-53878, CVE-2026-77050, CVE-2026-84429,
+	  CVE-2026-87890, CVE-2026-87975
+	python-dnspython: CVE-2026-114605, GHSA-vvf4-9x63-8xvv
+	python-grpcio: (no CVE assigned)
+	python-httplib2: (no CVE assigned)
+	python-oauthlib: CVE-2026-49272, GHSA-3jp2-3mrg-2vxc
+	python-platformdirs: GHSA-2gh9-8m4r-2xwh, GHSA-5pjc-393q-rwmf,
+	  GHSA-9w45-w2cj-r5hx, GHSA-jmm4-8x35-q6fq
+	python-sqlparse: CVE-2026-112307, CVE-2026-59894, GHSA-3496-9g83-7v6x,
+	  GHSA-457h-p88w-wq8p
+	python-twisted: CVE-2023-44487, CVE-2026-115774, CVE-2026-115775,
+	  CVE-2026-115776, CVE-2026-115778, CVE-2026-115877, CVE-2026-83813
+	python3: (no CVE assigned), CVE-2026-114583, CVE-2026-115557
+	qt6: CVE-2026-100140, CVE-2026-101201, CVE-2026-103645,
+	  CVE-2026-103653, CVE-2026-105923, CVE-2026-105924, CVE-2026-105925,
+	  CVE-2026-105939, CVE-2026-107457, CVE-2026-107472, CVE-2026-107479,
+	  CVE-2026-107590, CVE-2026-108081, CVE-2026-110944, CVE-2026-111487,
+	  CVE-2026-114366, CVE-2026-82292, CVE-2026-95620, CVE-2026-96432,
+	  CVE-2026-97845
+	rsync: CVE-2026-119741
+	sofia-sip: CVE-2026-110658
+	swtpm: CVE-2026-75900, GHSA-gqrg-h59c-j4wj
+	tor: (no CVE assigned)
+
+	Toolchain:
+
+	- gcc: handle GCC bug 104820, Add microblaze frame unwinding fix to v14
+	- linux-headers:: bump to 5.10.274, 5.15.225, 6.1.192, 6.12.117,
+	  6.18.63, 6.6.162
+	- toolchain-external-bootlin:: fix ARMv7 EABIhf toolchains condition
+	- uclibc: Backport several upstream fixes
+
+	Infrastructure updates/fixes:
+
+	- bump-stable-kernel-versions: fix newline in commit message
+	- runtime tests: use host entropy for ARMv7 emulation
+	- runtime tests: add runtime test for swugenerator
+	- golang-package: fix handling of ARM Thumb with CGo
+	- hare-package: refactor
+	- genrandconfig: exclude fmlib and fmc
+	- genrandconfig: fix crash if BR2_LINUX_KERNEL_IMAGE_TARGET_CUSTOM was
+	  selected
+	- generate-cyclonedx: support Python 3.8
+	- runtime tests: use HTTPS for downloads
+	- genrandconfig: rework how secondary targets are handled
+	- fix patching of libtool 2.6.0
+	- autobuilders: use HTTPS for custom toolchain downloads
+	- runtime tests: add runtime test for snappy
+	- runtime tests: add runtime test for fluent-bit
+	- runtime tests: test uboot-tools FIT signature support
+	- golang-package: add BR2_GOPROXY for primary download location of Go
+	  vendoring
+
+	Updated defconfigs: acmesystems_acqua_a5*, lafrite, mender_x86_64_efi,
+	  sipeed_licheepi_4a
+
+	Updated / fixed packages: 18xx-ti-utils, am33x-cm3, avrdude, bind,
+	  boost, bpftool, brotli, c-ares, ccrypt, composer, containerd,
+	  cpuinfo, cups, dante, docker-cli, docker-engine, domoticz, drogon,
+	  expat, ffmpeg, firewalld, fmlib, gauche, gcc, go,
+	  gobject-introspection, grpc, imagemagick, iozone, iperf3, iwd,
+	  jimtcl, kodi, libabseil-cpp, libaio, libarchive, libcurl, libepoxy,
+	  libfm, libfribidi, libglib2, libgpiod2, libgtk4, libheif,
+	  libmicrohttpd, libnss, libplacebo, libressl, libsoup3, libtpms,
+	  liburiparser, libvncserver, libwebsockets, libzlib, linux,
+	  linux-headers:, linux-tools, mender-update-modules, mesa3d,
+	  minizip-zlib, musl, ncftp, network-manager, newt, nghttp2, nginx,
+	  nodejs, ntpsec, openocd, openssh, p11-kit, parted, patch, pcmanfm,
+	  perl-mozilla-ca, piglit, podman, pppd, python-autobahn,
+	  python-botocore, python-brotli, python-certifi, python-django,
+	  python-dnspython, python-grpcio, python-httplib2, python-oauthlib,
+	  python-pip, python-platformdirs, python-sqlparse, python-twisted,
+	  python3, qt6, rsync, rtai, rtl8188eu, rtl8812au-aircrack-ng, sdl3,
+	  sdl3_image, sdl3_ttf, sofia-sip, swtpm, sysprof, systemd,
+	  toolchain-external-bootlin:, tor, uboot-tools, uclibc, valgrind,
+	  webrtc-audio-processing, wolfssl, x265, xxhash
+
+2026.08.1, released October 22, 2026
+
+	Changes with potentially large impact:
+
+	- PHP had two very serious vulnerabilities: CVE-2026-109618,
+	  CVE-2026-109619. If you use PHP, upgrading is *strongly* recommended.
+
+	- Some trusted certificates from the eMudhra CA have known private keys.
+	  This means that it is extremely easy to masquerade as whatever host
+	  and public key infrastructure cannot be trusted at all. See
+	  https://emudhra.we-have-a-problem.com/ for more information.
+
+	  The ca-certificates and python-certifi packages have been updated to
+	  remove the root certificate that signs the vulnerable intermediate
+	  certificates. If you use ca-certificates to validate TLS connections,
+	  upgrading is *strongly* recommended.
+
+	  Note that some packages bundle their own set of root certificates,
+	  including libnss, nodejs, and dozens of Go and Rust packages. These
+	  have *not* been updated in this release.
+
+	- BR2_DOWNLOAD_FORCE_CHECK_HASHES=y is supposed to make the build fail
+	  if any download cannot be successfully verified against a known
+	  hash. It did not do that if there is no hash file at all.
+
+	Important / security related fixes:
+
+	apache: CVE-2026-42356, CVE-2026-42528, CVE-2026-46729, CVE-2026-47360,
+	  CVE-2026-48005, CVE-2026-56153, CVE-2026-56154, CVE-2026-56449,
+	  CVE-2026-57941, CVE-2026-58415, CVE-2026-59685, CVE-2026-59797,
+	  CVE-2026-63045, CVE-2026-63292, CVE-2026-63686, CVE-2026-63718,
+	  CVE-2026-73636, CVE-2026-73637, CVE-2026-79768, CVE-2026-93546
+	bind: CVE-2026-19033, CVE-2026-19662, CVE-2026-19666, CVE-2026-19667,
+	  CVE-2026-19668, CVE-2026-19941, CVE-2026-75029, CVE-2026-76163,
+	  CVE-2026-77119, CVE-2026-77692, CVE-2026-78301, CVE-2026-80274,
+	  CVE-2026-81563, CVE-2026-81736
+	bubblewrap: CVE-2026-87766
+	ca-certificates: (no CVE assigned)
+	cannelloni: CVE-2026-37539
+	distribution-registry: CVE-2026-33540, CVE-2026-35172, CVE-2026-41888
+	expat: CVE-2026-102633, CVE-2026-77214, CVE-2026-93990
+	gawk: CVE-2023-4156
+	gcc-initial: CVE-2019-15847
+	ghostscript: (no CVE assigned)
+	glibc: CVE-2026-18374, CVE-2026-8674, CVE-2026-89092, CVE-2026-97399
+	go: CVE-2026-56857, CVE-2026-56866, CVE-2026-78659, CVE-2026-78660,
+	  CVE-2026-78663, CVE-2026-78667, CVE-2026-78669, CVE-2026-94439,
+	  CVE-2026-94440, CVE-2026-94444, CVE-2026-94447, CVE-2026-94448,
+	  CVE-2026-97030, CVE-2026-97031, CVE-2026-97032
+	gpsd: CVE-2026-58459
+	htop: CVE-2008-5076
+	kbd: CVE-2011-0460
+	libde265: GHSA-mm7m-v26f-wf8x, GHSA-xp3h-6f5r-8cxp
+	libfuse3: (no CVE assigned)
+	libheif: CVE-2026-84450, CVE-2026-84451, GHSA-4h82-g446-83fm,
+	  GHSA-4jqm-2x34-6f6r, GHSA-4rv4-953r-p24q, GHSA-73p7-m7gg-w2jv,
+	  GHSA-8857-r8x5-7499, GHSA-8fmq-r4pf-7m57, GHSA-9c75-9g8r-4728,
+	  GHSA-9rj8-5mp5-26c9, GHSA-fqpw-fj22-78w4, GHSA-gh5q-69gg-c964,
+	  GHSA-hh47-fhqr-cj2r, GHSA-jc8f-p23p-5hjg, GHSA-mw6f-29j3-76f4,
+	  GHSA-prgh-72vc-3xmc, GHSA-q492-cfcm-895h, GHSA-qwpf-5wf7-r996,
+	  GHSA-r7gr-2xm2-23wf, GHSA-rhgw-q5g8-xjh2, GHSA-v8qw-hwjv-44hw,
+	  GHSA-vg7w-rp49-4fc2, GHSA-w7mc-p8jc-p853, GHSA-x8r2-mggj-j6wr,
+	  GHSA-xrp2-63fq-jm8q
+	libopenssl: CVE-2026-35189, CVE-2026-35191, CVE-2026-42772,
+	  CVE-2026-54872, CVE-2026-54873, CVE-2026-54875, CVE-2026-72897,
+	  CVE-2026-75804, CVE-2026-75805, CVE-2026-75806, CVE-2026-77696,
+	  CVE-2026-84782, CVE-2026-84784
+	libpcap: CVE-2026-0799, CVE-2026-18238, CVE-2026-18313, CVE-2026-31911,
+	  CVE-2026-31912, CVE-2026-6244, CVE-2026-6554
+	libpng: CVE-2026-46675
+	libseccomp: GHSA-2hqh-5c36-grrm, GHSA-46fr-jh49-xvhx,
+	  GHSA-4q85-33p6-j5g6
+	libxml2: CVE-2026-11979
+	lldpd: CVE-2026-46433
+	m4: CVE-2008-1687
+	mbedtls: CVE-2026-25832, CVE-2026-35336, CVE-2026-49300,
+	  CVE-2026-50579, CVE-2026-50580, CVE-2026-50581, CVE-2026-50583,
+	  CVE-2026-50584, CVE-2026-50585, CVE-2026-50586, CVE-2026-50587,
+	  CVE-2026-50588, CVE-2026-50640, CVE-2026-50713, CVE-2026-54435,
+	  CVE-2026-54441, CVE-2026-73064, CVE-2026-73096
+	nano: CVE-2026-6843
+	ntpsec: CVE-2026-18321
+	openssh: (no CVE assigned)
+	openvpn: CVE-2026-84732, CVE-2026-84790, CVE-2026-88964
+	patchelf: CVE-2022-44940
+	pcre2: GHSA-2p8c-ff85-vh9x, GHSA-3r4p-g7gg-ppmf, GHSA-9qww-pwc4-77qq,
+	  GHSA-fmgr-6ggq-9859, GHSA-q7rw-r7qq-2hx6, GHSA-q8g2-wprr-34m9,
+	  GHSA-r9hj-j2rw-4q3m
+	php: CVE-2025-1218, CVE-2025-14181, CVE-2026-109618, CVE-2026-109619,
+	  CVE-2026-17545, CVE-2026-6103, CVE-2026-91765, CVE-2026-91766,
+	  CVE-2026-91767, CVE-2026-91768, CVE-2026-91769, CVE-2026-92842,
+	  CVE-2026-93682, GHSA-6wmf-4rv5-p3rp, GHSA-w8hw-w9fx-j79w
+	python-twisted: CVE-2026-42304
+	python3: CVE-2026-15310, CVE-2026-15806, CVE-2026-17084,
+	  CVE-2026-19445, CVE-2026-19553, CVE-2026-19672, CVE-2026-82049
+	qt6: CVE-2026-13326, CVE-2026-16762, CVE-2026-19248, CVE-2026-8168
+	qt6declarative: CVE-2025-14576
+	qt6svg: CVE-2021-45930
+	redis: (no CVE assigned)
+	sdl3_image: CVE-2026-35444
+	seatd: CVE-2021-41387
+	skopeo: CVE-2025-11395
+	suricata: CVE-2026-45747, CVE-2026-45751, CVE-2026-45752,
+	  CVE-2026-45759, CVE-2026-45761, CVE-2026-45762, CVE-2026-45763,
+	  CVE-2026-45764, CVE-2026-45765, CVE-2026-45766, CVE-2026-45767,
+	  CVE-2026-45768, CVE-2026-45769, CVE-2026-45770, CVE-2026-46352,
+	  CVE-2026-46387, CVE-2026-57222, CVE-2026-57224, CVE-2026-57227,
+	  CVE-2026-57228, CVE-2026-57229, CVE-2026-63446, CVE-2026-63447,
+	  CVE-2026-63448, CVE-2026-63449, CVE-2026-63450, CVE-2026-63451,
+	  CVE-2026-63452
+	tcpreplay: GHSA-27v4-xhfx-g2rx, GHSA-2wmf-4p77-784q,
+	  GHSA-4hqm-8v2c-9pwj, GHSA-5cjx-62pj-pmgq, GHSA-5q26-7fxx-v8fh,
+	  GHSA-777w-9599-w8g4, GHSA-fwcr-mqg6-hqmx, GHSA-jj65-mrgg-f5fx,
+	  GHSA-m655-53p4-6qm8, GHSA-m6w7-8497-g9c9, GHSA-p3f2-88rg-9mch,
+	  GHSA-p7xp-4gj2-x56c, GHSA-pfqg-243f-8q25, GHSA-pjh6-6hrw-vcwr,
+	  GHSA-pmmx-m8p5-969j, GHSA-v8c4-9w98-9v6v, GHSA-ww62-mxv7-pg55
+	thrift: CVE-2026-41608, CVE-2026-61373, CVE-2026-61374, CVE-2026-63772,
+	  CVE-2026-66054, CVE-2026-66055, CVE-2026-66081, CVE-2026-66331,
+	  CVE-2026-66837, CVE-2026-66858, CVE-2026-66859, CVE-2026-82458,
+	  CVE-2026-82459, CVE-2026-83632, CVE-2026-83663, CVE-2026-83745,
+	  CVE-2026-85086, CVE-2026-85087, CVE-2026-85088, CVE-2026-85476,
+	  CVE-2026-85483, CVE-2026-85493, CVE-2026-85494, CVE-2026-86535,
+	  CVE-2026-86536, CVE-2026-86537, CVE-2026-87117, CVE-2026-90440,
+	  CVE-2026-91135, CVE-2026-91137, CVE-2026-92834, CVE-2026-93925,
+	  CVE-2026-93926, CVE-2026-94633, CVE-2026-94634, CVE-2026-94635,
+	  CVE-2026-94636, CVE-2026-94637, CVE-2026-94638, CVE-2026-94639,
+	  CVE-2026-94642, CVE-2026-94644, CVE-2026-94645, CVE-2026-94646,
+	  CVE-2026-94648, CVE-2026-94650, CVE-2026-94651, CVE-2026-94652,
+	  CVE-2026-94653, CVE-2026-94654, CVE-2026-94655, CVE-2026-94656,
+	  CVE-2026-94657, CVE-2026-94658, CVE-2026-96277, CVE-2026-96286,
+	  CVE-2026-96287, CVE-2026-96288, CVE-2026-96289, CVE-2026-96292,
+	  CVE-2026-96294, CVE-2026-96990
+	tor: TROVE-2026-012, TROVE-2026-030, TROVE-2026-032, TROVE-2026-033,
+	  TROVE-2026-034, TROVE-2026-035, TROVE-2026-036, TROVE-2026-038,
+	  TROVE-2026-041, TROVE-2026-042, TROVE-2026-043, TROVE-2026-050,
+	  TROVE-2026-051, TROVE-2026-052, TROVE-2026-053, TROVE-2026-056,
+	  TROVE-2026-058, TROVE-2026-062, TROVE-2026-064, TROVE-2026-067
+	tpm2-tools: GHSA-gwfg-w3jr-xh66, GHSA-qp88-8f4j-wv7q,
+	  GHSA-v7w4-4gc9-qcgv
+	turbolua: (no CVE assigned)
+	unbound: CVE-2026-77860, CVE-2026-77955, CVE-2026-78227,
+	  CVE-2026-80225, CVE-2026-81634, CVE-2026-81642, CVE-2026-82717,
+	  CVE-2026-82720, CVE-2026-85501
+	vlc: (no CVE assigned)
+	wireshark: CVE-2026-95387, CVE-2026-95388, CVE-2026-95389,
+	  CVE-2026-95392, CVE-2026-95393, CVE-2026-95394, CVE-2026-95395,
+	  CVE-2026-96415, CVE-2026-96416, CVE-2026-96417, CVE-2026-96418,
+	  CVE-2026-96419, CVE-2026-96421, CVE-2026-96422, CVE-2026-96423,
+	  wnpa-sec-2026-100, wnpa-sec-2026-101, wnpa-sec-2026-102,
+	  wnpa-sec-2026-103, wnpa-sec-2026-104, wnpa-sec-2026-105,
+	  wnpa-sec-2026-106, wnpa-sec-2026-107, wnpa-sec-2026-108,
+	  wnpa-sec-2026-109, wnpa-sec-2026-110, wnpa-sec-2026-93,
+	  wnpa-sec-2026-96, wnpa-sec-2026-97, wnpa-sec-2026-98,
+	  wnpa-sec-2026-99
+	wolfssl: CVE-2026-15442, CVE-2026-89102, CVE-2026-89133,
+	  CVE-2026-89134, CVE-2026-89135, CVE-2026-89136, CVE-2026-93302,
+	  CVE-2026-93304, CVE-2026-94417, CVE-2026-94418, CVE-2026-94419
+	xdg-dbus-proxy: GHSA-r7hp-698j-2h6c
+	xkeyboard-config: CVE-2012-0064
+	xlib_libXfont2: CVE-2026-44950, CVE-2026-59679
+	xz: GHSA-5qpq-xqfv-j9pg
+	zabbix: CVE-2026-23920, CVE-2026-23921
+	znc: CVE-2020-11022, CVE-2020-11023, CVE-2026-82373, CVE-2026-82374
+
+	Toolchain:
+
+	- gcc: add microblaze frame unwinding fix to v15 and v16
+	- glibc: bump to 2.44-57
+	- linux-headers:: bump to 5.10.271, 5.15.222, 6.1.189, 6.6.158,
+	  6.12.112, 6.18.55
+
+	Infrastructure updates/fixes:
+
+	- utils/docker-run: mount and pass BR2_EXTERNAL dirs
+	- arch: x86: add support for XOP instruction set
+	- utils/checkpackagelib: check IGNORE_CVES identifiers match patch
+	  trailers
+	- runtime tests: test_generate_cyclonedx: additional tests for scp and
+	  for vulnerabilities of packages with multiple possible versions
+	- utils/getdeveloperlib.py: fix regexp used to find package infra
+	- utils/checkpackagelib: support other identifiers than CVE
+	- utils/generate-cyclonedx: support schema version choice 1.6, 1.6.1,
+	  1.6.2, 1.7, 1.7.1
+	- New runtime tests: tests_flat_stacksize, test_erlang, test_squid,
+	  test_bubblewrap, test_harfbuzz, test_sqlitecpp
+	- package/pkg-autotools.mk: also handle libtool 2.6.x
+	- checkpackagelib: improve CVE handling
+	- enforce BR2_DOWNLOAD_FORCE_CHECK_HASHES=y for missing hash files
+	- utils/genrandconfig: reject qemu user mode on hosts with large pages
+	- pkg-stats: sort latest version by state
+	- support/docker/Dockerfile: make $HOME folder read-only
+	- utils/docker-run: add NO_NETWORK variable
+	- utils/check-symbols: check for undefined host symbols
+	- utils/generate-cyclonedx: mark host packages as excluded
+
+	Updated / fixed packages: apache, asterisk, atop, bcc, bind, binutils,
+	  boost, bubblewrap, ca-certificates, cannelloni, chrony, clamav,
+	  cpp-httplib, dejavu, dhcpcd, distribution-registry, dtui, e2fsprogs,
+	  edk2, erlang, exim, expat, falcosecurity-libs, fcft, flutter-engine,
+	  gawk, gcc, gcc-initial, gerbera, ghostscript, glibc,
+	  glslsandbox-player, gnu-efi, gnuradio, go, gpsd, gumbo-parser,
+	  haproxy, haveged, hidapi, htop, hwdata, i2pd, ibm-sw-tpm2, ibrcommon,
+	  icu, igh-ethercat, imlib2, inadyn, intel-mediasdk, intel-vpl-gpu-rt,
+	  iproute2, ivi-homescreen, jemalloc, kbd, kodi, libabseil-cpp,
+	  libarchive, libcamera-apps, libde265, libest, libfuse3, libgphoto2,
+	  libgtk3, libheif, libmpeg2, libopenssl, libpcap, libpng, libseccomp,
+	  libssh, libxml2, linux, linux-headers, linux-headers:, linux-tools,
+	  lldpd, lua-lunix, luvi, lvm2, m4, mali-t76x, mbedtls, mpg123,
+	  mrouted, nano, ndctl, netdata, network-manager, nnn, ntpsec, openjdk,
+	  openjdk-bin, openscap, openssh, openvpn, passt, patchelf, pcre2, php,
+	  pocketpy, pulseview, python-certifi, python-charset-normalizer,
+	  python-googleapis-common-protos, python-grpcio,
+	  python-grpcio-reflection, python-memray, python-twisted, python3,
+	  qemu, qt5cinex, qt5knx, qt5webengine-chromium, qt6, qt6declarative,
+	  qt6svg, redis, rpi-rgb-led-matrix, rtl8812au-aircrack-ng, rustc,
+	  screen, sdl3_image, seatd, setserial, shadowsocks-libev, skopeo,
+	  snort3, sofia-sip, sound-theme-borealis, sqlitecpp, strongswan,
+	  stunnel, suricata, swig, sysprof, tcpreplay, tensorflow-lite, thrift,
+	  toolchain-external-bootlin, tor, tpm2-tools, turbolua, tzdata,
+	  udisks, unbound, util-linux, util-linux-libs, vboot-utils, vlc,
+	  webkitgtk, wireless-regdb, wireshark, wmenu, wolfssl, wpewebkit,
+	  xdg-dbus-proxy, xen, xkeyboard-config, xlib_libXfont2, xz, zabbix,
+	  znc
+
+2026.08, released September 4th, 2026
+
+	Various fixes.
+
+	Updated/fixed packages: dpdk, dracut, drogon, erlang, exiv2,
+	expat, freeswitch, gcc, glibc, libcurl, libldns, libnfs,
+	libopenssl, mpd, ncmpc, newt, opencv, openscap, openssh, perl,
+	proftpd, qemu, vim
+
+2026.08-rc3, released August 29th, 2026
+
+	Fixes all over the tree.
+
+	Updated/fixed packages: avro-c, bind, bpftrace, collectd,
+	dahdi-linux, expat, fetchmail, flex, fluidsynth, gdb, glibc,
+	haproxy, jpeg-turbo, libbpf, libheif, libopenssl,
+	libxml-parser-perl, localedef, mesa3d, nodejs, olsr, perl,
+	php, python-avro, python-gobject, qt6, qt6declarative, redis,
+	rsyslog, taglib, uclibc, unbound, weston
+
+2026.08-rc2, released August 23th, 2026
+
+	Fixes all over the tree.
+
+        Infrastructure:
+        - Correct <pkg>_FLAT_STACKSIZE handling for nommu
+
+        Defconfigs: QEMU x86-64 EFI: Fix build issue after grub2 bump.
+
+	Updated/fixed packages: clamav, distribution-registry, dracut,
+	drogon, enscript, fluidsynth, gdb, igh-ethercat, kodi,
+	libgpiod2, libssh2, linux-tools, mesa3d, mtools, netsnmp,
+	putty, python-scp, uclibc, udisks, uhttpd, webkitgtk, wget,
+	wireshark, xilinx-embeddedsw
+
+2026.08-rc1, released August 18th, 2026
+
+	Fixes all over the tree and new features.
+
+        Architectures:
+        - Support for M68K nommu
+        - Support for IBM Power 10/11 variants
+
+        Toolchain:
+	- Support for Linux 7.1.x headers
+        - Binutils 2.46.1, GCC 16.2.0, now defaults to GCC 15
+        - Glibc 2.44, uClibc-ng 1.0.59
+        - Support for ARC-specific GCC version and external toolchain
+          dropped
+
+        Infrastructure:
+        - Support for building packages written in the hare
+          programming language
+        - Libudev virtual package, similar to jpeg or openssl.
+	- generate-cyclonedx: fixup scp-style git sites
+
+        New defconfigs: QEMU PPC64LE Powernv10 / Powernv11
+
+	Removed defconfigs: Acmesystems aria/arietta g25, Avnet S6LX9
+	Microboard, Technologic TS-4900 / TS-5500
+
+	New packages: agec, cpp-argparse, drogon, dtui, hare, harec,
+	hare-dbus, hare-ev, hare-xml, libcppconnman, liblc3, libudev,
+	libudev-zero, perl-cgi, perl-cgi-session, perl-log-message,
+	perl-log-message-simple, perl-switch, python-libyang,
+	python-sysv-ipc, qbe, qemu-xen, qt6grpc, qt6positioning,
+	scdoc, sdl3, sdl3_gfx, sdl3_image, sdl3_ttf, sigsum-c,
+	virglrenderer, wget2
+
+	Removed packages: argparse, ts4900-fpga
+
+2026.05.3, released September 10, 2026
+
+	Important / security related fixes:
+
+	avro-c: (no CVE assigned)
+	dnsmasq: CVE-2026-12725, CVE-2026-12969
+	erlang: CVE-2026-21620, CVE-2026-23941, CVE-2026-23942, CVE-2026-23943,
+	  CVE-2026-28810, CVE-2026-32147, CVE-2026-42789, CVE-2026-42790
+	exiv2: CVE-2026-49275, CVE-2026-68546, CVE-2026-68547,
+	  GHSA-3695-mjv8-3r52, GHSA-9v3x-mhg4-wwv2, GHSA-fgw8-p7pr-37cp,
+	  GHSA-hxph-pv7w-8649, GHSA-jcgh-p9v3-pw6j, GHSA-vg6c-9f6h-4x5q
+	expat: CVE-2026-66046, CVE-2026-76641, CVE-2026-76956, CVE-2026-76957
+	glibc: CVE-2026-18374, CVE-2026-19499, CVE-2026-77117, CVE-2026-80489
+	go: CVE-2026-33818, CVE-2026-39821, CVE-2026-46600, CVE-2026-56853,
+	  CVE-2026-56858, CVE-2026-56859, CVE-2026-56860, CVE-2026-56862,
+	  CVE-2026-56864, CVE-2026-56865
+	haproxy: (no CVE assigned)
+	hostapd: CVE-2026-58374
+	libcurl: CVE-2026-13608, CVE-2026-18924, CVE-2026-19931,
+	  CVE-2026-80229, CVE-2026-80230, CVE-2026-80231, CVE-2026-80255,
+	  CVE-2026-82208, CVE-2026-82209
+	libde265: GHSA-mm7m-v26f-wf8x, GHSA-xp3h-6f5r-8cxp
+	libgit2: CVE-2026-5917
+	libheif: CVE-2026-84450, CVE-2026-84451, GHSA-24wx-9w62-c96w,
+	  GHSA-2jg2-4ch7-h545, GHSA-4h82-g446-83fm, GHSA-4jqm-2x34-6f6r,
+	  GHSA-73p7-m7gg-w2jv, GHSA-8857-r8x5-7499, GHSA-8fmq-r4pf-7m57,
+	  GHSA-9rj8-5mp5-26c9, GHSA-g89c-p67h-r497, GHSA-gh5q-69gg-c964,
+	  GHSA-hh47-fhqr-cj2r, GHSA-j264-xvrp-5v7q, GHSA-jc8f-p23p-5hjg,
+	  GHSA-mw6f-29j3-76f4, GHSA-p58j-h3vm-3fp5, GHSA-w7mc-p8jc-p853,
+	  GHSA-x8r2-mggj-j6wr, GHSA-x8xm-cm2c-cfc8, GHSA-xw34-mjcp-jqh8
+	libldns: CVE-2026-10846
+	libopenssl: CVE-2026-14456, CVE-2026-14457, CVE-2026-18798,
+	  CVE-2026-54874, CVE-2026-54876, CVE-2026-63072, CVE-2026-63073,
+	  CVE-2026-63074, CVE-2026-63075, CVE-2026-63076, CVE-2026-75803
+	libssh2: CVE-2025-15661, CVE-2026-66032, CVE-2026-66033,
+	  CVE-2026-66034, CVE-2026-66035
+	localedef: CVE-2026-18374, CVE-2026-19499, CVE-2026-77117,
+	  CVE-2026-80489
+	mongoose: CVE-2026-63626, CVE-2026-73251, CVE-2026-73252,
+	  CVE-2026-73260, CVE-2026-73261
+	nodejs: CVE-2026-56846, CVE-2026-56847, CVE-2026-56848, CVE-2026-56850,
+	  CVE-2026-58039, CVE-2026-58040, CVE-2026-58042, CVE-2026-58043,
+	  CVE-2026-58044, CVE-2026-58045
+	openvpn: CVE-2026-84732
+	proftpd: CVE-2026-44331
+	putty: (no CVE assigned)
+	python-avro: (no CVE assigned)
+	redis: CVE-2026-62356
+	rsyslog: CVE-2026-19654
+	udisks: CVE-2026-7867, GHSA-j42g-v9jw-6ph3
+	unbound: CVE-2026-14586, CVE-2026-32665, CVE-2026-40622,
+	  CVE-2026-40691, CVE-2026-41637, CVE-2026-42955, CVE-2026-44621,
+	  CVE-2026-44687, CVE-2026-44690, CVE-2026-46582, CVE-2026-50045,
+	  CVE-2026-50046, CVE-2026-50243, CVE-2026-50248, CVE-2026-50251,
+	  CVE-2026-50252, CVE-2026-52863, CVE-2026-54478, CVE-2026-55708,
+	  CVE-2026-55717, CVE-2026-55973, CVE-2026-55990, CVE-2026-55991,
+	  CVE-2026-56416, CVE-2026-56444
+	wget: CVE-2026-58469, CVE-2026-58470, CVE-2026-58471
+	wireshark: CVE-2026-15163, CVE-2026-15164, CVE-2026-15166,
+	  CVE-2026-15167, CVE-2026-15168, CVE-2026-15169, CVE-2026-15170,
+	  CVE-2026-15171, CVE-2026-15172, CVE-2026-15174, CVE-2026-76879,
+	  CVE-2026-76880, CVE-2026-76881, CVE-2026-76882, CVE-2026-76883,
+	  CVE-2026-76884, CVE-2026-76885, CVE-2026-76886, CVE-2026-76887,
+	  CVE-2026-76888, CVE-2026-76889, CVE-2026-76890, CVE-2026-76891,
+	  CVE-2026-76917, CVE-2026-76918, CVE-2026-76919, CVE-2026-76920,
+	  CVE-2026-76921, CVE-2026-76922, CVE-2026-76923, CVE-2026-76924,
+	  CVE-2026-76926, CVE-2026-76927, CVE-2026-76928, CVE-2026-76929
+
+	Toolchain:
+
+	- linux-headers: bump to 5.10.269, 5.15.220, 6.1.187, 6.6.156,
+	  6.12.109, 6.18.50
+	- powerpc: correctly track libquadmath
+
+	Infrastructure updates/fixes:
+
+	- Fix setting of stack size for FLAT binaries
+	- Various fixes to the runtime tests
+	- manual: document the LTS release cadence correctly
+	- manual: document move of patchwork to patchwork.buildroot.org
+
+	Updated defconfigs: qemu_xtensa_lx60*
+
+	Updated / fixed packages: avro-c, bind, bpftrace, clamav, collectd,
+	  dahdi-linux, dejavu, distribution-registry, dnsmasq, dpdk, dracut,
+	  enscript, erlang, exiv2, expat, gdb, glibc, go, haproxy, hostapd,
+	  igh-ethercat, jpeg-turbo, libbpf, libcurl, libde265, libgit2,
+	  libheif, libldns, libnfs, libopenssl, libssh2, libxkbcommon,
+	  libxml-parser-perl, libxml2, linux, linux-headers, linux-tools,
+	  localedef, mesa3d, mongoose, netsnmp, newt, nodejs, olsr, opencv4,
+	  openssh, openvpn, passt, perl, powerpc, proftpd, putty, python-avro,
+	  python-charset-normalizer, python-gobject, qt5knx, qt6, qt6base,
+	  qt6declarative, redis, rsyslog, taglib, toolchain-external-bootlin,
+	  uclibc, udisks, uhttpd, unbound, vim, webkitgtk, wget, wine,
+	  wireless-regdb, wireshark, xilinx-embeddedsw
+
+2026.05.2, released August 23, 2026
+
+	Important / security related fixes:
+
+	apr-util: CVE-2025-49506, CVE-2026-32327, CVE-2026-34191,
+	  CVE-2026-34501, CVE-2026-34502
+	bind: CVE-2026-10723, CVE-2026-10822, CVE-2026-11331, CVE-2026-11605,
+	  CVE-2026-11622, CVE-2026-11721, CVE-2026-12617, CVE-2026-13204,
+	  CVE-2026-13321
+	botan: CVE-2026-32877, CVE-2026-32883, CVE-2026-32884, CVE-2026-34580,
+	  CVE-2026-34582
+	busybox: CVE-2024-58251
+	clamav: CVE-2025-8088, CVE-2026-20337, CVE-2026-20338, CVE-2026-20339,
+	  CVE-2026-20345, CVE-2026-20346, CVE-2026-20347, CVE-2026-20348
+	containerd: CVE-2026-35469, CVE-2026-46680, CVE-2026-47262,
+	  CVE-2026-53488
+	dracut: CVE-2026-6893
+	dropbear: (no CVE assigned)
+	exim: GCVE-25-2026-07-45-1, CVE-2026-66140, CVE-2026-66141
+	expat: CVE-2026-72522
+	glibc: CVE-2026-6368
+	go: CVE-2026-39822
+	intel-microcode: CVE-2025-31936, CVE-2025-31938, CVE-2025-35973,
+	  CVE-2026-20707, CVE-2026-20713, CVE-2026-20716, CVE-2026-20760,
+	  CVE-2026-20917
+	libarchive: (no CVE assigned)
+	libass: CVE-2026-61626, CVE-2026-61627
+	libgit2: CVE-2026-53583, CVE-2026-53584, CVE-2026-53585,
+	  CVE-2026-53586, CVE-2026-53587
+	libglib2: CVE-2025-13601, CVE-2025-14087, CVE-2025-14512,
+	  CVE-2026-1484, CVE-2026-1485, CVE-2026-1489, CVE-2026-15588,
+	  CVE-2026-58010, CVE-2026-58011, CVE-2026-58012, CVE-2026-58013,
+	  CVE-2026-58014, CVE-2026-58015
+	libheif: CVE-2026-62289, CVE-2026-62291, CVE-2026-62292,
+	  CVE-2026-62377, GHSA-46rp-pcq2-rpmr, GHSA-73p7-m7gg-w2jv,
+	  GHSA-9ww4-9v47-m7pj, GHSA-jc8f-p23p-5hjg, GHSA-xpw3-9rhw-482x
+	libmodsecurity: CVE-2026-52747, CVE-2026-52761
+	libssh: CVE-2026-15370, CVE-2026-59843, CVE-2026-59844, CVE-2026-59845,
+	  CVE-2026-59846, CVE-2026-59847, CVE-2026-59848, CVE-2026-59849,
+	  CVE-2026-59850
+	localedef: CVE-2026-6368
+	memcached: (no CVE assigned)
+	ntfs-3g: CVE-2026-42616, CVE-2026-42617, CVE-2026-42618,
+	  CVE-2026-46569, CVE-2026-46570, CVE-2026-46571, CVE-2026-46572,
+	  CVE-2026-56135, CVE-2026-56136
+	openssh: (no CVE assigned)
+	openvpn: CVE-2026-63649, CVE-2026-63650
+	perl: CVE-2026-13221, CVE-2026-57432, CVE-2026-8376
+	php: CVE-2026-17543, CVE-2026-17544, CVE-2026-7260, CVE-2026-9672
+	postgresql: CVE-2026-14662, CVE-2026-14663, CVE-2026-14664,
+	  CVE-2026-14666, CVE-2026-14668, CVE-2026-14669, CVE-2026-14670,
+	  CVE-2026-14671, CVE-2026-14672, CVE-2026-14673, CVE-2026-14676,
+	  CVE-2026-14677, CVE-2026-14678, CVE-2026-14679, CVE-2026-14680,
+	  CVE-2026-14681, CVE-2026-15741, CVE-2026-15742, CVE-2026-16238,
+	  CVE-2026-16239, CVE-2026-16241, CVE-2026-18024, CVE-2026-18408,
+	  CVE-2026-19385, CVE-2026-6464, CVE-2026-6469, CVE-2026-6470,
+	  CVE-2026-6471
+	python3: CVE-2026-0864, CVE-2026-11972, CVE-2026-12003, CVE-2026-15308,
+	  CVE-2026-4360
+	rsync: CVE-2026-53783, CVE-2026-53784, CVE-2026-53785, CVE-2026-53786,
+	  CVE-2026-53788, CVE-2026-53789, CVE-2026-53790, CVE-2026-53791,
+	  CVE-2026-53792, CVE-2026-53793, CVE-2026-53794, CVE-2026-53795,
+	  CVE-2026-53796, CVE-2026-53797, CVE-2026-53798, CVE-2026-53799,
+	  CVE-2026-53800, CVE-2026-53801, CVE-2026-53802, CVE-2026-53803,
+	  CVE-2026-70452, CVE-2026-70453, CVE-2026-70454, CVE-2026-70455,
+	  CVE-2026-70456, CVE-2026-70457, CVE-2026-70458, CVE-2026-70459,
+	  CVE-2026-70460, CVE-2026-70461, CVE-2026-70462, CVE-2026-70463,
+	  CVE-2026-70464
+	samba4: CVE-2026-58216, CVE-2026-58218, CVE-2026-58221, CVE-2026-58222,
+	  CVE-2026-58224, CVE-2026-6949
+	screen: (no CVE assigned)
+	ser2net: GHSA-cgh5-39mg-vhfr
+	socat: CVE-2026-56123
+	stunnel: CVE-2026-70367, CVE-2026-70368
+	syslog-ng: CVE-2026-39879
+	vim: CVE-2026-28417, CVE-2026-28418, CVE-2026-28419, CVE-2026-28420,
+	  CVE-2026-28421, CVE-2026-28422, CVE-2026-32249, CVE-2026-33412,
+	  CVE-2026-34714, CVE-2026-34982, CVE-2026-35177, CVE-2026-39881,
+	  CVE-2026-41411, CVE-2026-42307, CVE-2026-44656, CVE-2026-45130,
+	  CVE-2026-46483, CVE-2026-47162, CVE-2026-47167, CVE-2026-52858,
+	  CVE-2026-52859, CVE-2026-52860, CVE-2026-55693, CVE-2026-55892,
+	  CVE-2026-55895, CVE-2026-57451, CVE-2026-57452, CVE-2026-57453,
+	  CVE-2026-57455, CVE-2026-57456, CVE-2026-59856, CVE-2026-59857,
+	  CVE-2026-59858
+	wpa_supplicant: (no CVE assigned)
+	xlib_libXfont2: CVE-2026-56001, CVE-2026-56002, CVE-2026-56003
+	xserver_xorg-server: CVE-2026-55999, CVE-2026-56000
+	xwayland: CVE-2026-55999, CVE-2026-56000
+
+	Toolchain:
+
+	- gcc: fix mips/glibc build issue
+	- glibc: bump to 2.43-49-g8017bcfc4d
+	- linux-headers: bump to 5.10.265, 5.15.216, 6.1.183, 6.6.152,
+	  6.12.104, 6.18.45, 7.0.14
+	- toolchain-buildroot: drop Synopsys ARC specific versions
+	- toolchain-external: drop Synopsys ARC toolchain
+
+	Infrastructure updates/fixes:
+
+	- Add license information for skeleton packages
+	- Make docker image reproducible again
+	- New runtime tests for guile, libgpiod2, mdnsd, php, python-pydal
+
+	Updated defconfigs: freescale_imx91frdm, freescale_imx93frdm
+
+	Removed defconfigs: acmesystems_aria_g25_{128mb, 256mb},
+	  acmesystems_arietta_g25_{128mb, 256mb}, s6lx9_microboard, ts4900,
+	  ts5500
+
+	Removed packages: argparse, ts4900-fpga
+
+	Updated / fixed packages: amazon-ecr-credential-helper, apache,
+	  apr-util, arm-trusted-firmware, armadillo, at-spi2-core, atop, bind,
+	  binutils, bitcoin, botan, busybox, cantarell, cifs-utils, clamav,
+	  containerd, cramfs, dbus-broker, docker-credential-acr-env,
+	  docker-credential-gcr, dracut, dropbear, environment-setup, exim,
+	  expat, gcc, glibc, go, guile, gvfs, ifupdown-scripts, igt-gpu-tools,
+	  initscripts, intel-microcode, libarchive, libass, libcamera, libgee,
+	  libgit2, libglib2, libgpg-error, libgtk4, libgudev, libheif,
+	  libmicrohttpd, libmodsecurity, libnpupnp, libpeas, librsvg,
+	  libsecret, libsoup, libsoup3, libssh, libvpl, linux, linux-headers,
+	  localedef, mbedtls, memcached, mini-snmpd, mosquitto, nettle,
+	  network-manager, ntfs-3g, ogre, open62541, openblas, openssh,
+	  openvpn, optee-os, p11-kit, pahole, perl, php, postgresql,
+	  python-paho-mqtt, python-pydal, python-web2py, python3, quickjs,
+	  redis, rsync, rygel, samba4, screen, ser2net, socat, stunnel,
+	  syslog-ng, toolchain-external, uboot-tools, uclibc, ugetty,
+	  urandom-scripts, usbutils, vim, wpa_supplicant, xlib_libXfont2,
+	  xserver_xorg-server, xwayland, xz
+
+2026.05.1, released July 15, 2026
+
+	Important / security related fixes:
+
+	apache: CVE-2026-29167, CVE-2026-29170, CVE-2026-34355, CVE-2026-34356,
+	  CVE-2026-42535, CVE-2026-42536, CVE-2026-43951, CVE-2026-44119,
+	  CVE-2026-44185, CVE-2026-44186, CVE-2026-44631, CVE-2026-48913,
+	  CVE-2026-49975
+	asterisk: GHSA-3g56-cgrh-95p5, GHSA-3rhj-hhw7-m6fw,
+	  GHSA-4pgv-j3mr-3rcp, GHSA-589g-qgf8-m6mx, GHSA-746q-794h-cc7f,
+	  GHSA-8jhw-m2hg-vp3h, GHSA-8jw3-ccr9-xrmf, GHSA-g8q2-p36q-94f6,
+	  GHSA-h5hv-jmgj-92q2, GHSA-j2mm-57pq-jh94, GHSA-mxgm-8c6f-5p8f,
+	  GHSA-ph27-3m5q-mj5m, GHSA-q9fr-m7g8-6ph5, GHSA-qf8j-jp7h-c5hx,
+	  GHSA-r6c2-hwc2-j4mp, GHSA-vfhr-r9x9-c687, GHSA-vrfp-mg3q-3959,
+	  GHSA-wcvv-g26m-wx5c, GHSA-x348-j6c9-77f3, GHSA-xgj6-2gc5-5x9c
+	avahi: CVE-2026-34933
+	bind: (no CVE assigned), CVE-2026-3593
+	clamav: CVE-2026-20213, CVE-2026-20214, CVE-2026-20215, CVE-2026-20216,
+	  CVE-2026-20217, CVE-2026-20243, CVE-2026-20244, CVE-2026-41676
+	cpp-httplib: CVE-2026-45352, CVE-2026-45372, CVE-2026-46527
+	cups-filters: CVE-2025-64503
+	expat: CVE-2026-50219, CVE-2026-56131, CVE-2026-56132, CVE-2026-56403,
+	  CVE-2026-56404, CVE-2026-56405, CVE-2026-56406, CVE-2026-56407,
+	  CVE-2026-56408, CVE-2026-56409, CVE-2026-56410, CVE-2026-56411,
+	  CVE-2026-56412
+	fetchmail: (no CVE assigned)
+	ghostscript: (no CVE assigned)
+	gnupg2: CVE-2026-34182
+	imagemagick: CVE-2026-48724, CVE-2026-48733, CVE-2026-48734,
+	  CVE-2026-48994, CVE-2026-49218, CVE-2026-49219, CVE-2026-53460,
+	  CVE-2026-53461, CVE-2026-53462, CVE-2026-53463, CVE-2026-53464,
+	  CVE-2026-53465
+	jq: CVE-2026-32316, CVE-2026-33947, CVE-2026-33948, CVE-2026-39979,
+	  CVE-2026-40164, CVE-2026-40612, CVE-2026-41256, CVE-2026-41257,
+	  CVE-2026-43894, CVE-2026-43896, CVE-2026-44777, CVE-2026-49839,
+	  CVE-2026-54679, GHSA-gf4g-95wj-4q4r, GHSA-hj52-j2c9-r8r4
+	libarchive: (no CVE assigned)
+	libcurl: CVE-2026-10536, CVE-2026-11352, CVE-2026-11564,
+	  CVE-2026-11586, CVE-2026-11856, CVE-2026-12064, CVE-2026-8286,
+	  CVE-2026-8458, CVE-2026-8924, CVE-2026-8925, CVE-2026-8926,
+	  CVE-2026-8927, CVE-2026-8932, CVE-2026-9079, CVE-2026-9080,
+	  CVE-2026-9545, CVE-2026-9546, CVE-2026-9547
+	libevent: (no CVE assigned)
+	libgsasl: CVE-2026-48829
+	libopenssl: CVE-2026-34180, CVE-2026-34181, CVE-2026-34182,
+	  CVE-2026-34183, CVE-2026-42764, CVE-2026-42766, CVE-2026-42767,
+	  CVE-2026-42768, CVE-2026-42769, CVE-2026-42770, CVE-2026-45445,
+	  CVE-2026-45446, CVE-2026-45447, CVE-2026-7383, CVE-2026-9076
+	libssh2: CVE-2026-55199, CVE-2026-55200
+	mariadb: CVE-2026-48163, CVE-2026-48165, CVE-2026-49261
+	mongoose: (no CVE assigned yet)
+	nginx: CVE-2026-42055, CVE-2026-48142
+	openjpeg: CVE-2026-6192
+	openvpn: CVE-2026-11771, CVE-2026-12932, CVE-2026-12996,
+	  CVE-2026-13117, CVE-2026-13122, CVE-2026-13379, CVE-2026-13698
+	php: CVE-2026-14355
+	python-django: CVE-2026-35192, CVE-2026-35193, CVE-2026-48587,
+	  CVE-2026-5766, CVE-2026-6873, CVE-2026-6907, CVE-2026-7666,
+	  CVE-2026-8404
+	python3: CVE-2026-11940, CVE-2026-9669
+	redis: CVE-2026-23479, CVE-2026-23631, CVE-2026-25243
+	ruby: CVE-2026-46727
+	rust: CVE-2025-15661, CVE-2026-55199, CVE-2026-55200
+	squid: CVE-2026-47729, CVE-2026-50012
+	sudo: CVE-2026-35535
+	tiff: CVE-2026-36849
+	tmux: CVE-2026-11623
+	tor: TROVE-2026-025, TROVE-2026-026.
+	util-linux: CVE-2026-27456, CVE-2026-53612, CVE-2026-53613,
+	  CVE-2026-53614
+	webkitgtk: CVE-2026-28847, CVE-2026-28883, CVE-2026-28901,
+	  CVE-2026-28902, CVE-2026-28903, CVE-2026-28904, CVE-2026-28905,
+	  CVE-2026-28907, CVE-2026-28942, CVE-2026-28946, CVE-2026-28947,
+	  CVE-2026-28953, CVE-2026-28955, CVE-2026-28958, CVE-2026-43658,
+	  CVE-2026-43660
+	wolfssl: CVE-2026-10097, CVE-2026-10098, CVE-2026-10512,
+	  CVE-2026-10592, CVE-2026-11310, CVE-2026-11703, CVE-2026-11999,
+	  CVE-2026-12340, CVE-2026-55958, CVE-2026-55960, CVE-2026-55961,
+	  CVE-2026-55962, CVE-2026-55964, CVE-2026-55967, CVE-2026-6091,
+	  CVE-2026-6092, CVE-2026-6094, CVE-2026-6291, CVE-2026-6325,
+	  CVE-2026-6329, CVE-2026-6330, CVE-2026-6331, CVE-2026-6412,
+	  CVE-2026-6450, CVE-2026-6678, CVE-2026-6681, CVE-2026-6731,
+	  CVE-2026-7511, CVE-2026-7531, CVE-2026-7532, CVE-2026-8720
+
+	Toolchain:
+
+	- gcc: bump 15.x series to 15.3.0
+	- gcc:: bump 14.x series to 14.4.0
+
+	Infrastructure updates/fixes:
+
+	- support/testing: various internal refactorings
+	- support/testing Improve TestPythonPy3NetworkmanagerGoi
+	- support/testing: improve iptables package test
+	- generate-cyclonedx: fixup scp-style git sites
+	- support/testing: Fix test_gnupg2
+
+	Updated / fixed packages: apache, asterisk, avahi, bind, bind, clamav,
+	  cpp-httplib, cups-filters, expat, fetchmail, gcc, gcc:, ghostscript,
+	  gnupg2, hwdata, imagemagick, iptables, jq, jq, kodi-screensaver-rsxs,
+	  libarchive, libcurl, libepoxy, libevent, libglib2,
+	  libglib2-bootstrap, libgsasl, libopenssl, libssh2, libssh2, linux,
+	  mariadb, mdnsd, mongoose, mosquitto, mpd, nginx, ntp, openjpeg,
+	  openrc, openvpn, passt, php, python-django, python3, python3, redis,
+	  rsync, ruby, rust, shadow, shim, squid, strongswan, sudo, tiff, tmux,
+	  tor, util-linux, util-linux, util-linux, webkitgtk, wolfssl
+
+2026.05, released June 8th, 2026
+
+	Various fixes.
+
+	Defconfigs: Correct legal-info for at91sam9x5ek*
+	(at91bootstrap3) and Arcturus ucp1020 (Linux)
+
+	Updated/fixed packages: jailhouse, libde265, libinput, libusb,
+	php, python3, runc
+
+2026.05-rc4, released June 4th, 2026
+
+	Fixes all over the tree.
+
+        Infrastructure:
+
+        - dependencies: detect and reject buggy uutils 'install'
+          program as used in Ubuntu 26.04
+
+        - pkg-generic: Cleanup /usr/share/info/dir in the target
+
+        - generate-cyclonedx / cve-check: Various fixes for better
+          CycloneDX / BSI TR-03183-2 compliance
+
+        - linux: No longer forcibly disable CONFIG_WERROR
+
+        - 'make show-info-all' added, which works like 'make
+          show-info' but for all packages. The package hash files are
+          now also included in the show-info{,-all} output.
+
+        Architectures:
+
+        - Drop support for the (rare) PA-RISC 1.0 variant
+
+	Updated/fixed packages: aardvark-dns, arm-trusted-firmware,
+	asterisk, babeld, bpftrace, busybox, ca-certificates, cairo,
+	capnproto, collectd, cppdb, crucible, cups-filters,
+	docker-cli, docker-engine, drm-info, efl, esp-hosted, exim,
+	faad2, freeipmi, freeswitch, gcc-bare-metal, gdb, gerbera,
+	glibc, graphene, gst1-plugins-bad, gst1-plugins-good,
+	gstreamer1, harfbuzz, heirloom-mailx, hiredis, hplip, icu,
+	jemalloc, jq, kodi, lcms2, libbpf, libdill, libdrm, libenca,
+	libgit2, libheif, libks, libmad, libmicrohttpd,
+	libmodsecurity, libpthsem, libssh2, liburing, llvm-project,
+	lrzip, lrzsz, lua-sdl2, mesa3d, mpd, mrp, ndctl, netatalk,
+	netavark, odhcp6c, openblas, opencv4, opendoas, openscap, php,
+	podman, poppler, powerpc-utils, privoxy, python-ecdsa,
+	python-gymnasium, python3, qt53d, qt5webengine-chromium,
+	qt6base, readline, redis, rpcbind, rtl8188eu,
+	rtl8812au-aircrack-ng, rtl8822cs, runc, rust, rust-bin,
+	samba4, sane-airscan, sane-backends, sdl2_image, sqlite,
+	sshfs, stellarium, suricata, sway, sysrepo, tor, unzip,
+	ustream-ssl, util-linux, vlc, vorbis-tools, weston,
+	wireless-regdb, xdriver_xf86-video-nv, xen, xerces,
+	xserver_xorg-server, xwayland, zsh
+
+        Removed packages: daq, kodi-pvr-hdhomerun, libhdhomerun,
+        libphidget, phidgetwebservice, pigpio, ptpd2, xml-security-c,
+        zeek
+
+2026.05-rc3, released May 29th, 2026
+
+	Fixes all over the tree.
+
+	Updated/fixed packages: kexec, libde265, libheif,
+	llvm-project, mariadb, mesa3d, mpd, nginx, putty,
+	python-urllib3, radvd, samba4, unbound
+
+2026.05-rc2, released May 21th, 2026
+
+	Fixes all over the tree.
+
+	Updated/fixed packages: bind, cog, exim, fwts, gnupg2,
+	haveged, htop, imagemagick, intel-microcode, libabseil-cpp,
+	libargon2, libblockdev, libde265, libgphoto2, libheif, libks,
+	libmodsecurity, libnfs, libnss, liburiparser, libvncserver,
+	memcached, mongoose, mpd, openvmtools, postgresql,
+	python-cbor2, python-google-api-core,
+	python-sdbus-modemmanager, rsync, samba4, sed,
+	shadowsocks-libev, supertux, tzdata, weston, wireshark,
+	wpewebkit, zic, zlib-ng
+
+2026.05-rc1, released May 12th, 2026
+
+	Fixes all over the tree and new features.
+
+	Architecture:
+	- ARM Neoverse-V1/V2/V3/V3AE cores added
+	- Default x86 CPU variant is now i686 (from i586)
+
+	Toolchain:
+	- Support for Linux 7.0.x headers
+	- ARM external toolchains bumped to 15.2.rel1
+
+	Filesystem:
+	- Support for XFS rootfs generation.
+
+	Misc:
+	- generate-cyclonedx now adds source attribute to known
+	  CVEs for better compatibility with Dependency-Track.
+
+	New defconfigs: AMD Versal VPK120, TI j721e starter kit (TDA4VM-SK)
+
+	New packages: cxxopts, drm-info, ftxui, go-bootstrap-stage5,
+	iniparser, libnss-ato, libzippp, ndctl, opendoas,
+	python-cloudpickle, python-deprecation,
+	python-farama-notifications, python-gymnasium,
+	python-humanfriendly, python-isodate, python-transitions,
+	sbctl, ugetty, zix
+
+	Removed packages: cegui, openswan, pcre, rubix, snort,
+	spinxbase
+
+2026.02.3, released June 16, 2026
+
+	Important / security related fixes:
+
+	asterisk: GHSA-8fj4-fv9f-hjpc, GHSA-g88q-c2hm-q7p7,
+	  GHSA-j29p-pvh2-pvqp, GHSA-x5pq-qrp4-fmrj
+	bind: CVE-2026-3039, CVE-2026-3592, CVE-2026-5946, CVE-2026-5950
+	capnproto: CVE-2026-322, CVE-2026-32239, CVE-2026-32240
+	cups-filters: CVE-2025-64524
+	dnsmasq: CVE-2026-2291, CVE-2026-4890, CVE-2026-4891, CVE-2026-4892,
+	  CVE-2026-4893, CVE-2026-5172
+	docker-engine: CVE-2025-54388
+	dropbear: CVE-2019-6111, CVE-2026-35385
+	exim: (no CVE assigned), CVE-2026-48840
+	expat: CVE-2026-45186
+	freeipmi: CVE-2026-50031
+	glibc: CVE-2026-4046, CVE-2026-4437, CVE-2026-4438, CVE-2026-5450,
+	  CVE-2026-5928
+	gnupg2: (no CVE assigned)
+	haveged: CVE-2026-41054
+	imagemagick: CVE-2026-42326, CVE-2026-45031, CVE-2026-45358,
+	  CVE-2026-45359, CVE-2026-45624, CVE-2026-45664, CVE-2026-46520,
+	  CVE-2026-46521, CVE-2026-46522, CVE-2026-46523, CVE-2026-46557,
+	  CVE-2026-46559
+	intel-microcode: CVE-2025-35979
+	libde265: CVE-2026-45382, CVE-2026-45383, GHSA-ccfw-29x7-rrx3,
+	  GHSA-j2qq-x2xq-g9wr
+	libgpg-error: T8239
+	libheif: CVE-2026-32738, CVE-2026-32739, CVE-2026-32740,
+	  CVE-2026-32741, CVE-2026-32814, CVE-2026-32882, CVE-2026-3949,
+	  CVE-2026-41069, CVE-2026-41071, CVE-2026-47178, CVE-2026-47247,
+	  CVE-2026-47251, CVE-2026-47254, CVE-2026-47709, CVE-2026-47714,
+	  GHSA-5hqq-636x-r3cr, GHSA-6x5f-qchq-cxqv, GHSA-jvmp-j3cw-84mh,
+	  GHSA-r7qj-cg5r-r6vf
+	libmad: CVE-2017-837, CVE-2017-8372, CVE-2017-8373, CVE-2017-8374
+	libmodsecurity: CVE-2026-30923, CVE-2026-42268
+	libssh2: CVE-2026-7598
+	liburiparser: CVE-2026-44927, CVE-2026-44928
+	libusb: CVE-2026-23679, CVE-2026-47104
+	libvncserver: CVE-2026-3285, CVE-2026-32853, CVE-2026-32854
+	mariadb: CVE-2026-34303, CVE-2026-3494, CVE-2026-44168, CVE-2026-44169,
+	  CVE-2026-44170, CVE-2026-44171, CVE-2026-44172, CVE-2026-44173
+	memcached: (no CVE assigned)
+	nginx: CVE-2026-40460, CVE-2026-40701, CVE-2026-42926, CVE-2026-42934,
+	  CVE-2026-42945, CVE-2026-42946, CVE-2026-9256
+	php: CVE-2026-44927, CVE-2026-44928
+	postgresql: CVE-2026-6472, CVE-2026-6473, CVE-2026-6474, CVE-2026-6475,
+	  CVE-2026-6476, CVE-2026-6477, CVE-2026-6478, CVE-2026-6479,
+	  CVE-2026-6575, CVE-2026-6637, CVE-2026-6638
+	privoxy: OVE-20260515-0001, OVE-20260515-0002
+	putty: (no CVE assigned)
+	python-urllib3: CVE-2026-44431, CVE-2026-44432
+	python3: CVE-2026-3276, CVE-2026-7774, CVE-2026-8328, gh-146211,
+	  gh-146333, gh-148169, gh-148178, gh-148395, gh-149017, gh-149254,
+	  gh-90309
+	radvd: CVE-2026-48715
+	rsync: CVE-2026-29518, CVE-2026-43617, CVE-2026-43618, CVE-2026-43619,
+	  CVE-2026-43620, CVE-2026-45232
+	runc: CVE-2025-31133, CVE-2025-52565, CVE-2025-52881
+	samba4: CVE-2026-1933, CVE-2026-2340, CVE-2026-3012, CVE-2026-3238,
+	  CVE-2026-4408, CVE-2026-4480
+	sdl2_image: CVE-2026-35444
+	sed: CVE-2026-5958
+	sshfs: CVE-2026-47187, CVE-2026-48711
+	tor: TROVE-2026-013, TROVE-2026-014, TROVE-2026-015, TROVE-2026-016,
+	  TROVE-2026-017, TROVE-2026-018, TROVE-2026-019, TROVE-2026-020,
+	  TROVE-2026-021, TROVE-2026-022
+	unbound: CVE-2026-32792, CVE-2026-33278, CVE-2026-40622,
+	  CVE-2026-41292, CVE-2026-42534, CVE-2026-42923, CVE-2026-42944,
+	  CVE-2026-42959, CVE-2026-42960, CVE-2026-44390, CVE-2026-44608
+	unzip: CVE-2021-4217
+	xserver_xorg-server: (no CVE assigned)
+	xwayland: (no CVE assigned)
+
+	Toolchain:
+
+	- linux-headers: bump to 5.10.257, 5.15.208, 6.1.174, 6.6.141, 6.12.91,
+	  6.18.33
+
+	Infrastructure updates/fixes:
+
+	- cve-check: fix vulnerabilities with different analysis
+	- generate-cyclonedx: add hashes from .hash files to externalReferences
+	- generate-cyclonedx: hint at missing Buildroot host package on a
+	  specific error
+	- bump-stable-kernel-versions: update for split hash file
+	- kconfig: fix compiler warnings
+	- cve-check: add indication how to run
+	- Remove /usr/share/info/dir from target
+	- generate-cyclonedx: remove indirect dependencies from root component
+	- replicate IGNORE_CVES to host packages
+	- cve-check: remove 'bom-ref' for vulnerabilities
+	- generate-cyclonedx: generate externalReferences with
+	  source-distribution
+	- cve-check: fix vulnerability timestamp to RFC 3339
+	- generate-cyclonedx: generate vcs externalReferences for source repos
+	- gitlab-ci: use larger shared runners where necessary
+	- add 'make show-info-all'
+	- dependencies.sh: reject buggy uutils "install" on Ubuntu 26.04
+
+	Updated defconfigs: arcturus_ucp1020, at91sam9x5ek*
+
+	Updated / fixed packages: kexec, zsh, cups-filters, python-cbor2,
+	  haveged, lrzsz, ustream-ssl, expat, xwayland, libvncserver, liburing,
+	  sysrepo, qt53d, collectd, mariadb, gstreamer1, jemalloc, libks,
+	  lua-sdl2, util-linux, vlc, xfsprogs, kodi, bind, libde265,
+	  docker-cli, libabseil-cpp, wpewebkit, libpthsem, heirloom-mailx, icu,
+	  libheif, podman, unbound, dropbear, vorbis-tools, crucible, unzip,
+	  libssh2, python3, imagemagick, libbpf, gdb, capnproto, esp-hosted,
+	  freeipmi, asterisk, wireless-regdb, intel-microcode, weston,
+	  util-linux-libs, linux-headers, qt6base, zlib-ng, libgphoto2, hplip,
+	  bpftrace, postgresql, babeld, sed, libdrm, lrzip, odhcp6c, linux,
+	  efl, libusb, jq, sane-airscan, libmad, faad2, dnsmasq, privoxy,
+	  libgit2, mrp, putty, sshfs, gcc-bare-metal, graphene, mongoose,
+	  rsync, redis, hiredis, cairo, zic, dos2unix, libargon2,
+	  docker-engine, sane-backends, arm-trusted-firmware, libnss, openscap,
+	  opencv4, liburiparser, libdill, radvd, poppler, tzdata,
+	  gst1-plugins-bad, python-ecdsa, php, stellarium, python-aiodns,
+	  nginx, gnupg2, tor, xerces, gst1-plugins-good, libmodsecurity,
+	  sdl2_image, readline, libgpg-error, samba4, runc,
+	  xserver_xorg-server, glibc, memcached, libmicrohttpd, supertux, exim,
+	  python-urllib3, qt5webengine-chromium
+
+2026.02.2, released May 20, 2026
+
+	Changes with potentially large impact:
+
+	- ficl was downgraded to version 3.065 because ficl4 is no longer
+	  maintained.
+
+	Important / security related fixes:
+
+	apache: CVE-2026-23918, CVE-2026-24072, CVE-2026-28780, CVE-2026-29168,
+	  CVE-2026-29169, CVE-2026-33006, CVE-2026-33007, CVE-2026-33523,
+	  CVE-2026-33857, CVE-2026-34032, CVE-2026-34059
+	bubblewrap: CVE-2026-41163
+	cups: CVE-2026-27447, CVE-2026-34978, CVE-2026-34979, CVE-2026-34980,
+	  CVE-2026-34990, CVE-2026-39314, CVE-2026-39316, CVE-2026-41079
+	dash: CVE-2026-31323
+	dropbear: CVE-2019-6111, CVE-2026-35385
+	exim: CVE-2026-40684, CVE-2026-40685, CVE-2026-40686, CVE-2026-40687
+	expat: CVE-2026-7210, CVE-2026-41080
+	ffmpeg: CVE-2026-30997
+	ghostscript: (no CVE assigned)
+	gnutls: CVE-2026-33845, CVE-2026-33846, CVE-2026-3832, CVE-2026-3833,
+	  CVE-2026-42009, CVE-2026-42010, CVE-2026-42011, CVE-2026-42012,
+	  CVE-2026-42013, CVE-2026-42014, CVE-2026-42015, CVE-2026-5260,
+	  CVE-2026-5419
+	go: CVE-2026-33811, CVE-2026-33814, CVE-2026-39817, CVE-2026-39819,
+	  CVE-2026-39820, CVE-2026-39823, CVE-2026-39825, CVE-2026-39826,
+	  CVE-2026-39836, CVE-2026-42499, CVE-2026-42501
+	go-bootstrap-stage5: CVE-2026-33811, CVE-2026-33814, CVE-2026-39817,
+	  CVE-2026-39819, CVE-2026-39820, CVE-2026-39823, CVE-2026-39825,
+	  CVE-2026-39826, CVE-2026-39836, CVE-2026-42499, CVE-2026-42501
+	imagemagick: CVE-2026-28493, CVE-2026-28494, CVE-2026-28686,
+	  CVE-2026-28687, CVE-2026-28688, CVE-2026-28689, CVE-2026-28690,
+	  CVE-2026-28691, CVE-2026-28692, CVE-2026-28693, CVE-2026-30883,
+	  CVE-2026-30929, CVE-2026-30931, CVE-2026-30935, CVE-2026-30936,
+	  CVE-2026-30937, CVE-2026-31853, CVE-2026-32259, CVE-2026-32636,
+	  CVE-2026-33535, CVE-2026-33536, CVE-2026-33899, CVE-2026-33900,
+	  CVE-2026-33901, CVE-2026-33902, CVE-2026-33905, CVE-2026-33908,
+	  CVE-2026-34238, CVE-2026-40169, CVE-2026-40183, CVE-2026-40310,
+	  CVE-2026-40311, CVE-2026-40312
+	lcms2: CVE-2026-41254
+	libarchive: (no CVE assigned)
+	libcurl: CVE-2026-7168, CVE-2026-7009, CVE-2026-6429, CVE-2026-6276,
+	  CVE-2026-6253, CVE-2026-5773, CVE-2026-5545, CVE-2026-4873
+	libexif: CVE-2026-40386, CVE-2026-40385, CVE-2026-32775
+	libjxl: CVE-2025-12474, CVE-2026-1837
+	libmicrohttpd: (no CVE assigned)
+	libpcap: CVE-2025-11961
+	libpjsip: CVE-2025-65102, CVE-2026-25994, CVE-2026-26203,
+	  CVE-2026-26967, CVE-2026-29068, CVE-2026-28799, CVE-2026-32942,
+	  CVE-2026-32945, CVE-2026-33069, CVE-2026-34235, CVE-2026-40614,
+	  CVE-2026-40892, CVE-2026-41416, CVE-2026-41415, CVE-2026-42225
+	libsodium: (no CVE assigned)
+	libspdm: GHSA-m4wc-xmvg-369f, GHSA-j54w-759w-xj3m
+	liburiparser: CVE-2026-42371
+	libxml2: CVE-2026-6732
+	linux-pam: CVE-2025-6020
+	log4cxx: CVE-2025-54812, CVE-2025-54813, CVE-2026-40023
+	mbedtls: CVE-2025-66442, CVE-2026-25833, CVE-2026-25834,
+	  CVE-2026-25835, CVE-2026-34871, CVE-2026-34872, CVE-2026-34873,
+	  CVE-2026-34874, CVE-2026-34875, CVE-2026-34876, CVE-2026-34877
+	musl: CVE-2026-6042, CVE-2026-40200
+	nginx: CVE-2026-27654, CVE-2026-27784, CVE-2026-32647, CVE-2026-27651,
+	  CVE-2026-28753, CVE-2026-28755
+	opensc: CVE-2025-13763, CVE-2025-49010, CVE-2025-66215, CVE-2025-66038,
+	  CVE-2025-66037
+	openvpn: CVE-2026-40215, CVE-2026-35058
+	p11-kit: CVE-2026-2100
+	p7zip: CVE-2021-3520
+	php: CVE-2026-7263, CVE-2026-6735, CVE-2026-29078, CVE-2026-29079,
+	  CVE-2026-7259, CVE-2026-6104, CVE-2025-14179, CVE-2026-6722,
+	  CVE-2026-7261, CVE-2026-7262, CVE-2026-7568, CVE-2026-7258,
+	  CVE-2026-42371
+	proftpd: CVE-2026-42167
+	python-cbor2: CVE-2026-26209
+	python-django: CVE-2026-5766, CVE-2026-35192, CVE-2026-6907,
+	  CVE-2026-3902, CVE-2026-4277, CVE-2026-4292, CVE-2026-33033,
+	  CVE-2026-33034
+	python-lmdb: CVE-2019-16224, CVE-2019-16225, CVE-2019-16226,
+	  CVE-2019-16227, CVE-2019-16228
+	python-magic-wormhole: CVE-2026-32116
+	python-pyasn1: CVE-2026-30922
+	python-pyopenssl: CVE-2026-40475, CVE-2026-27459, CVE-2026-27448
+	python-requests: CVE-2026-25645
+	rsync: (no CVE assigned)
+	ruby: CVE-2026-41316
+	squid: CVE-2026-32748, CVE-2026-33515, CVE-2026-33526
+	strongswan: CVE-2026-25075
+	systemd: CVE-2026-29111, CVE-2026-40226
+	thrift: CVE-2025-48431, CVE-2026-41602, CVE-2026-41603, CVE-2026-41604,
+	  CVE-2026-41605, CVE-2026-41606, CVE-2026-41607, CVE-2026-41636,
+	  CVE-2026-43868, CVE-2026-43869, CVE-2026-43870
+	tor: CVE-2026-44597, CVE-2026-44599, CVE-2026-44600, CVE-2026-44601,
+	  CVE-2026-44602, CVE-2026-44603
+	util-linux: CVE-2026-27456
+	webkitgtk: CVE-2026-20643, CVE-2026-20664, CVE-2026-20665,
+	  CVE-2026-20691, CVE-2026-28857, CVE-2026-28859, CVE-2026-28861,
+	  CVE-2026-28871, CVE-2025-43457, CVE-2025-46299, CVE-2026-20608,
+	  CVE-2026-20635, CVE-2026-20636, CVE-2026-20644, CVE-2026-20652,
+	  CVE-2026-20676
+	wireshark: CVE-2026-5409, CVE-2026-5408, CVE-2026-5406, CVE-2026-5407,
+	  CVE-2026-5299, CVE-2026-5401, CVE-2026-5404, CVE-2026-5403,
+	  CVE-2026-5405, CVE-2026-5654, CVE-2026-5657, CVE-2026-5656,
+	  CVE-2026-5653, CVE-2026-6538, CVE-2026-6537, CVE-2026-6535,
+	  CVE-2026-6534, CVE-2026-6533, CVE-2026-6532, CVE-2026-6531,
+	  CVE-2026-6530, CVE-2026-6529, CVE-2026-6527, CVE-2026-6524,
+	  CVE-2026-6523, CVE-2026-6521, CVE-2026-6520, CVE-2026-6519,
+	  CVE-2026-6522, CVE-2026-6870, CVE-2026-6869, CVE-2026-6868
+	wolfssl: CVE-2026-5264, CVE-2026-5263, CVE-2026-5295, CVE-2026-5466,
+	  CVE-2026-5477, CVE-2026-5447, CVE-2026-5500, CVE-2026-5501,
+	  CVE-2026-5503, CVE-2026-5187, CVE-2026-5188, CVE-2026-5448,
+	  CVE-2026-5772, CVE-2026-5778, CVE-2026-3548, CVE-2026-3549,
+	  CVE-2026-3547, CVE-2026-0819, CVE-2026-1005, CVE-2026-2645,
+	  CVE-2026-3230, CVE-2025-12888, CVE-2025-11936, CVE-2025-11935,
+	  CVE-2025-11934, CVE-2025-11933, CVE-2025-11931, CVE-2025-11932,
+	  CVE-2025-12889, CVE-2025-13912, CVE-2025-7395, CVE-2025-7394,
+	  CVE-2025-7396
+	wolftpm: CVE-2025-7844
+	xdg-dbus-proxy: (no CVE assigned)
+	xlib_libXpm: CVE-2026-4367
+	xserver_xorg-server: CVE-2026-33999, CVE-2026-34000, CVE-2026-34001,
+	  CVE-2026-34002, CVE-2026-34003
+	xwayland: CVE-2026-33999, CVE-2026-34000, CVE-2026-34001,
+	  CVE-2026-34002, CVE-2026-34003
+
+	Toolchain:
+
+	- gcc: fix GCC 13, 14 and 15 build with host GCC 16
+	- linux-headers: bump to 5.10.256, 5.15.207, 6.1.173, 6.6.140, 6.12.90,
+	  6.18.32, 6.19.14
+
+	Infrastructure updates/fixes:
+
+	- Various improvements to pkg-stats.
+
+	Updated / fixed packages: apache, bat, btrfs-progs, bubblewrap,
+	  c-icap, ca-certificates, cups, dash, dropbear, eudev, exim, expat,
+	  ffmpeg, ficl, frr, gcc, ghostscript, gnutls, go, go-bootstrap-stage5,
+	  haproxy, imagemagick, kmod, lcms2, libarchive, libcurl, libexif,
+	  libjxl, libmicrohttpd, libpcap, libpjsip, libpng, libsodium, libspdm,
+	  liburiparser, libxml2, linux, linux-headers, linux-pam, log4cxx,
+	  make, mbedtls, mkpasswd, musl, mutt, neon, netsnmp, network-manager,
+	  nginx, opensc, openssh, openvpn, p11-kit, p7zip, php, proftpd,
+	  python-cbor2, python-certifi, python-django, python-lmdb,
+	  python-magic-wormhole, python-pyasn1, python-pyopenssl,
+	  python-requests, python3, rsync, ruby, squid, strongswan, sudo,
+	  systemd, thrift, tor, util-linux, watchdogd, webkitgtk,
+	  wireless-regdb, wireshark, wolfssl, wolftpm, xdg-dbus-proxy,
+	  xlib_libXpm, xserver_xorg-server, xwayland
+
 2026.02.1, released April 21, 2026
 
 	Changes with potentially large impact:
@@ -1079,6 +2386,1011 @@
 
 	- netsnmp: unexpected header length in /proc/net/snmp...
 	  https://gitlab.com/buildroot.org/buildroot/-/issues/110
+
+2025.02.20, released November 17, 2026
+
+	Important / security related fixes:
+
+	bind: CVE-2026-19630, CVE-2026-94300, CVE-2026-96888, CVE-2026-97313
+	brotli: CVE-2026-111497, GHSA-9v8h-qqgm-4m35
+	c-ares: CVE-2026-33630, GHSA-6wfj-rwm7-3542, GHSA-97vq-4mxv-7vhm,
+	  GHSA-cfcv-8v2j-qj6r, GHSA-fqh5-3x7m-wp44, GHSA-grv7-fq5q-9vfc,
+	  GHSA-jv8r-gqr9-68wj, GHSA-mw23-pfg6-2x9r, GHSA-ph6c-3cvx-mq6v,
+	  GHSA-pj7p-v3cw-hq66, GHSA-pjmc-gx33-gc76, GHSA-rf6g-ww74-97qh,
+	  GHSA-v33j-65h4-4ch8, GHSA-wpr3-8q3r-4q8c, GHSA-wrgc-prmw-27xh
+	composer: (no CVE assigned)
+	containerd: CVE-2026-53493, CVE-2026-53495, GHSA-hc94-p972-ch66,
+	  GHSA-rp3h-jf77-q9p4
+	cups: CVE-2026-105326, CVE-2026-55453, CVE-2026-55467, CVE-2026-55480,
+	  CVE-2026-61702, CVE-2026-87875, CVE-2026-87876
+	expat: CVE-2026-113351, CVE-2026-115506, CVE-2026-117610,
+	  CVE-2026-118370
+	firewalld: CVE-2026-4948
+	fluidsynth: CVE-2026-58264, CVE-2026-61714
+	go: CVE-2026-111943
+	grpc: (no CVE assigned)
+	imagemagick: CVE-2025-55154, CVE-2026-106564, CVE-2026-106565,
+	  CVE-2026-106566, CVE-2026-106567, CVE-2026-106568, CVE-2026-106569,
+	  CVE-2026-106570, CVE-2026-106571, CVE-2026-106572, CVE-2026-106573,
+	  CVE-2026-106574, CVE-2026-106575, CVE-2026-106576, CVE-2026-106577,
+	  CVE-2026-106578, CVE-2026-106579, CVE-2026-106580, CVE-2026-107208,
+	  CVE-2026-107209, CVE-2026-107210, CVE-2026-34238, CVE-2026-62363,
+	  CVE-2026-62946, CVE-2026-64685, GHSA-233r-2p53-wqf5,
+	  GHSA-27m9-54jx-fgvq, GHSA-2fgx-26mg-j4f4, GHSA-2h6m-67xh-cm4p,
+	  GHSA-2pc3-3339-3qc9, GHSA-2vwg-3g4g-qprm, GHSA-2w4h-697j-4vrm,
+	  GHSA-2wwj-grp2-3fp5, GHSA-3429-f84m-8qhw, GHSA-3j4w-pvxj-fpjc,
+	  GHSA-3pf7-cjfr-3fpq, GHSA-3rjr-534c-8v67, GHSA-422r-8c97-xcg4,
+	  GHSA-462x-739v-qvq2, GHSA-4fq9-vrx7-gv92, GHSA-4gg2-hfgh-6f5c,
+	  GHSA-4h52-f5gr-2w2h, GHSA-4jv7-q6xw-6f4x, GHSA-4mwf-mggw-29vp,
+	  GHSA-4wfv-467j-fqh9, GHSA-5222-mhv9-26rg, GHSA-528x-2384-jmxp,
+	  GHSA-54hm-vrmh-75qj, GHSA-54rx-5x9g-g465, GHSA-58h4-rwr6-wj72,
+	  GHSA-5j8x-vq8c-vrp9, GHSA-5jf2-9gcp-q234, GHSA-5jwm-r7f4-4m53,
+	  GHSA-5m9j-96ff-j6qc, GHSA-5rg6-j44q-q892, GHSA-5v9f-r478-x7vx,
+	  GHSA-67p3-xhc7-g797, GHSA-69jx-j2x2-g5w4, GHSA-6p6q-wfrv-ffhh,
+	  GHSA-6rvv-36hw-5rgf, GHSA-6xcw-8jvx-wh63, GHSA-6xf5-c3jx-rp39,
+	  GHSA-7438-vh5v-v52h, GHSA-79p5-w6jv-r997, GHSA-7f2w-c8wf-xvf8,
+	  GHSA-7hjx-392p-f8cm, GHSA-7q74-r26w-fwcx, GHSA-7r5g-p7ff-jgcp,
+	  GHSA-7rgw-xg25-prjm, GHSA-83w9-w85j-h9jc, GHSA-89wq-f8f6-2j2v,
+	  GHSA-8ghq-p369-g395, GHSA-8w9c-hj38-8pf9, GHSA-8x3v-wr32-qqh4,
+	  GHSA-8xmr-6q99-c4x8, GHSA-92p2-h75x-hg82, GHSA-92rw-c5mw-27v4,
+	  GHSA-93x9-jq8c-cwcc, GHSA-9f9w-84g3-vp2c, GHSA-9hqg-c52m-2h83,
+	  GHSA-9p7q-63hw-mcr4, GHSA-9x6f-98x9-rx6g, GHSA-c2qq-jqw7-q4mx,
+	  GHSA-c764-55gw-gj6c, GHSA-chf5-8rv9-gjqr, GHSA-cvgp-q487-j22w,
+	  GHSA-cvhv-g4rq-3hmw, GHSA-cvxf-g9w2-7mcx, GHSA-f2r2-qw7g-3c8x,
+	  GHSA-f32c-2v6j-wvh5, GHSA-f983-243h-9x4r, GHSA-fp46-842c-2v83,
+	  GHSA-g568-j2hh-jr58, GHSA-g5j8-ff59-wp88, GHSA-g6p6-3ggg-3w7j,
+	  GHSA-gr4q-6v79-qj3g, GHSA-gwj6-pm7x-3r63, GHSA-h22j-f9xw-xjjm,
+	  GHSA-h3qx-937j-245g, GHSA-h499-883p-vph8, GHSA-h9f8-qmvx-p39m,
+	  GHSA-h9g3-4qvr-rx8h, GHSA-hg5r-hf2p-g9xq, GHSA-hpjv-7vmp-f58w,
+	  GHSA-hvwf-wmm6-hvc3, GHSA-j2rp-5r6m-f7x8, GHSA-j39j-wmxg-j8mv,
+	  GHSA-j657-rmv3-4m94, GHSA-jjp4-3fwf-393j, GHSA-jph3-37cg-79wg,
+	  GHSA-jvjm-9f73-fhpq, GHSA-m2p5-qpx9-5mx6, GHSA-m938-565c-h9qf,
+	  GHSA-m9c7-gf3j-hx6h, GHSA-m9p2-wqc3-mj22, GHSA-mf84-8w53-2f2c,
+	  GHSA-mqmp-r5jh-jx7w, GHSA-p58q-7cv7-7w3m, GHSA-p6j5-2qwh-6486,
+	  GHSA-pj4h-g4pf-66v3, GHSA-pmqj-84pr-qc7c, GHSA-pp97-v3gv-9vh4,
+	  GHSA-pv8x-gq6w-gp4r, GHSA-pwpf-8799-94cj, GHSA-q66g-3m63-78mh,
+	  GHSA-q6h4-6f2h-8hfq, GHSA-qq8x-fq3x-43h4, GHSA-qr53-hc3p-fc62,
+	  GHSA-r868-pmwh-fv2c, GHSA-rm4p-xqw3-f45f, GHSA-rvv7-5mh8-vcfc,
+	  GHSA-v2x3-wpmg-c4w6, GHSA-v45j-x8p4-3mh4, GHSA-v5f5-4v9x-p3f2,
+	  GHSA-v86v-4xf8-xjq4, GHSA-v9q4-cm37-q2jm, GHSA-vcjj-32hg-qpx5,
+	  GHSA-vj7g-384h-64fv, GHSA-vm77-q83h-5fhg, GHSA-vmj6-qx38-9gf5,
+	  GHSA-vv56-wmgw-m36w, GHSA-vxwm-jfjc-3r4x, GHSA-w288-jj5x-hhvp,
+	  GHSA-w68r-6fmr-cvg4, GHSA-w6hf-vvx5-4qmj, GHSA-wvfx-g9wq-253w,
+	  GHSA-wxw6-98rj-hjfr, GHSA-x258-xjqf-6j3f, GHSA-x3j8-cjwr-m4pv,
+	  GHSA-x48p-6655-8qgv, GHSA-x8g2-7r3w-h44p, GHSA-xv2g-79vc-75qf,
+	  GHSA-xxrx-rjp3-27rj
+	iperf3: CVE-2025-54349, CVE-2025-54350, CVE-2025-54351,
+	  CVE-2026-101276, CVE-2026-101283, CVE-2026-102253, CVE-2026-71217,
+	  CVE-2026-71218, GHSA-8xx8-qrh3-q8mq, GHSA-r6x8-74x9-5mc9,
+	  GHSA-xjwm-4pfw-49g2
+	libarchive: (no CVE assigned)
+	libcurl: CVE-2026-107928, CVE-2026-107929, CVE-2026-86410,
+	  CVE-2026-86412, CVE-2026-86413, CVE-2026-86414, CVE-2026-86415,
+	  CVE-2026-87861, CVE-2026-87862, CVE-2026-87863, CVE-2026-87865,
+	  CVE-2026-87866, CVE-2026-92386, CVE-2026-92387, CVE-2026-92388,
+	  CVE-2026-92389, CVE-2026-92390, CVE-2026-92391, CVE-2026-92392,
+	  CVE-2026-94265, CVE-2026-94266
+	libglib2: CVE-2026-58016
+	libheif: GHSA-2g6j-vhr6-6wrj, GHSA-35mc-3887-rr37, GHSA-3gwx-cjv4-jr74,
+	  GHSA-48p4-gj45-w9v6, GHSA-6fqc-p7r8-2g36, GHSA-73j7-gvm9-x8q6,
+	  GHSA-74mj-m37q-h3q9, GHSA-7qm8-hj35-269r, GHSA-86ch-j429-fpr2,
+	  GHSA-8p2c-9wv4-rx4p, GHSA-9rpf-2x22-78m9, GHSA-fcmw-5764-7rq8,
+	  GHSA-fpr5-xpfr-vcq3, GHSA-gff5-3vgr-p8h2, GHSA-h4h8-qgvc-m7r2,
+	  GHSA-hhg3-fxg7-3gxw, GHSA-hpg4-g2gc-pq42, GHSA-hqpw-h8p6-22q9,
+	  GHSA-hvwh-xpj6-ph5x, GHSA-jx54-6rm6-2cgj, GHSA-pfcm-ffqg-84hx,
+	  GHSA-q7mw-2fmm-5q94, GHSA-r9cg-w542-g7hj, GHSA-rcqc-842v-m26h,
+	  GHSA-v5rj-g4wv-j5w3, GHSA-vv35-6hxg-95x8, GHSA-xwcv-cp39-m2w4
+	libnss: (no CVE assigned)
+	libressl: CVE-2025-9230
+	liburiparser: CVE-2026-48841
+	libzlib: (no CVE assigned), CVE-2026-85091
+	minizip-zlib: (no CVE assigned)
+	mupdf: CVE-2025-46206, CVE-2025-71382, CVE-2026-40505
+	musl: CVE-2026-107891
+	nginx: CVE-2026-15176, CVE-2026-42533, CVE-2026-56434, CVE-2026-60005,
+	  CVE-2026-90439, CVE-2026-93479, CVE-2026-95101, CVE-2026-97205,
+	  CVE-2026-97629
+	nodejs: CVE-2026-105481, CVE-2026-105482, CVE-2026-106069,
+	  CVE-2026-106073, CVE-2026-106074, CVE-2026-111497
+	ntpsec: CVE-2026-102483, CVE-2026-102484, CVE-2026-102485,
+	  CVE-2026-102486
+	openssh: CVE-2026-106583, CVE-2026-123158
+	p11-kit: CVE-2026-13757, CVE-2026-18938, GHSA-6x8p-h5fj-5ppr,
+	  GHSA-p2wm-69qx-x25w
+	parted: CVE-2026-89085, CVE-2026-89088
+	patch: CVE-2026-115207
+	perl-mozilla-ca: (no CVE assigned)
+	pppd: CVE-2026-75883, CVE-2026-85495
+	python-autobahn: GHSA-2gqc-mwv3-66rp
+	python-botocore: (no CVE assigned)
+	python-brotli: CVE-2026-111497
+	python-certifi: (no CVE assigned)
+	python-django: CVE-2026-108147, CVE-2026-111211, CVE-2026-111362,
+	  CVE-2026-113593, CVE-2026-114582, CVE-2026-15307, CVE-2026-15337,
+	  CVE-2026-15830, CVE-2026-15920, CVE-2026-48588, CVE-2026-53877,
+	  CVE-2026-53878, CVE-2026-77050, CVE-2026-84429, CVE-2026-87890,
+	  CVE-2026-87975
+	python-dnspython: CVE-2026-114605, GHSA-vvf4-9x63-8xvv
+	python-grpcio: (no CVE assigned)
+	python-httplib2: (no CVE assigned)
+	python-sqlparse: CVE-2026-112307, CVE-2026-59894, GHSA-3496-9g83-7v6x,
+	  GHSA-457h-p88w-wq8p
+	python-twisted: CVE-2023-44487, CVE-2026-115774, CVE-2026-115775,
+	  CVE-2026-115776, CVE-2026-115778, CVE-2026-115877, CVE-2026-83813
+	python3: CVE-2024-3220, CVE-2026-102633, CVE-2026-114583,
+	  CVE-2026-115557, CVE-2026-77214
+	qt6svg: CVE-2025-10728, CVE-2025-10729
+	rsync: CVE-2026-119741
+	sofia-sip: CVE-2026-110658
+	suricata: CVE-2024-45795, CVE-2024-45796, CVE-2024-45797,
+	  CVE-2024-47187, CVE-2024-47188, CVE-2024-47522, CVE-2024-55605,
+	  CVE-2024-55626, CVE-2024-55627, CVE-2024-55628, CVE-2024-55629,
+	  CVE-2025-29915, CVE-2025-29916, CVE-2025-29917, CVE-2025-29918,
+	  CVE-2025-53537, CVE-2025-53538, CVE-2025-59147, CVE-2025-59148,
+	  CVE-2025-59149, CVE-2025-59150, CVE-2025-64330, CVE-2025-64331,
+	  CVE-2025-64332, CVE-2025-64333, CVE-2025-64334, CVE-2025-64335,
+	  CVE-2025-64344, CVE-2026-22258, CVE-2026-22259, CVE-2026-22260,
+	  CVE-2026-22261, CVE-2026-22262, CVE-2026-22263, CVE-2026-22264,
+	  CVE-2026-31931, CVE-2026-31932, CVE-2026-31933, CVE-2026-31934,
+	  CVE-2026-31935, CVE-2026-31937, CVE-2026-45747, CVE-2026-45751,
+	  CVE-2026-45752, CVE-2026-45759, CVE-2026-45761, CVE-2026-45762,
+	  CVE-2026-45763, CVE-2026-45764, CVE-2026-45765, CVE-2026-45766,
+	  CVE-2026-45767, CVE-2026-45768, CVE-2026-45769, CVE-2026-45770,
+	  CVE-2026-46352, CVE-2026-46387, CVE-2026-57222, CVE-2026-57224,
+	  CVE-2026-57227, CVE-2026-57228, CVE-2026-57229, CVE-2026-63446,
+	  CVE-2026-63447, CVE-2026-63448, CVE-2026-63449, CVE-2026-63450,
+	  CVE-2026-63451, CVE-2026-63452
+	swtpm: CVE-2026-75900
+	tor: (no CVE assigned)
+
+	Toolchain:
+
+	- gcc: handle GCC bug 104820, Add microblaze frame unwinding fix to v14
+	- linux-headers: Bump to 5.10.274, 5.15.225, 6.1.192, 6.6.162, 6.12.117
+	- toolchain-external-bootlin:: fix ARMv7 EABIhf toolchains condition
+	- uclibc: Backport several upstream fixes
+
+	Infrastructure updates/fixes:
+
+	- bump-stable-kernel-versions: fix newline in commit message
+	- runtime tests: add runtime test for easydbus
+	- fix patching of libtool 2.6.0
+	- genrandconfig: fix crash if BR2_LINUX_KERNEL_IMAGE_TARGET_CUSTOM was
+	  selected
+	- genrandconfig: rework how secondary targets are handled
+	- runtime tests: use host entropy for ARMv7 emulation
+	- golang-package: add BR2_GOPROXY for primary download location of Go
+	  vendoring
+	- generate-cyclonedx: support Python 3.8
+	- runtime tests: add runtime test for fluent-bit
+	- golang-package: fix handling of ARM Thumb with CGo
+	- autobuilders: use HTTPS for custom toolchain downloads
+	- runtime tests: add runtime test for snappy
+	- runtime tests: add runtime test for swugenerator
+	- runtime tests: use HTTPS for downloads
+	- genrandconfig: exclude fmlib and fmc
+
+	Updated defconfigs: /acmesystems_acqua_a5_*, lafrite, mender_x86_64_efi
+
+	Updated / fixed packages: 18xx-ti-utils, avrdude, bind, bpftool,
+	  brotli, c-ares, composer, containerd, cpuinfo, cups, dante,
+	  docker-cli, docker-engine, domoticz, expat, ffmpeg, firewalld,
+	  fluidsynth, fmlib, gauche, gcc, go, gobject-introspection, grpc,
+	  imagemagick, iperf3, iwd, jimtcl, kodi, libabseil-cpp, libaio,
+	  libarchive, libcurl, libepoxy, libfm, libfribidi, libglib2, libgtk4,
+	  libheif, libnss, libressl, libselinux, libsoup3, libssh, libtpms,
+	  liburiparser, libzlib, linux, linux-headers, linux-tools,
+	  minizip-zlib, mupdf, musl, ncftp, network-manager, newt, nginx,
+	  nodejs, ntpsec, openssh, p11-kit, parted, patch, pcmanfm,
+	  perl-mozilla-ca, perl-net-ssleay, pppd, python-autobahn,
+	  python-botocore, python-brotli, python-certifi, python-django,
+	  python-dnspython, python-grpcio, python-httplib2, python-numpy,
+	  python-pip, python-sqlparse, python-twisted, python3, qt6, qt6svg,
+	  rsync, rtai, rtl8188eu, rtl8812au-aircrack-ng, sofia-sip, suricata,
+	  swtpm, sysprof, toolchain-external-bootlin:, tor, uclibc, valgrind,
+	  webrtc-audio-processing, wolfssl, x265, xxhash
+
+2025.02.19, released October 22, 2026
+
+	Changes with potentially large impact:
+
+	- PHP had two very serious vulnerabilities: CVE-2026-109618,
+	  CVE-2026-109619. If you use PHP, upgrading is *strongly* recommended.
+
+	- Some trusted certificates from the eMudhra CA have known private keys.
+	  This means that it is extremely easy to masquerade as whatever host
+	  and public key infrastructure cannot be trusted at all. See
+	  https://emudhra.we-have-a-problem.com/ for more information.
+
+	  The ca-certificates and python-certifi packages have been updated to
+	  remove the root certificate that signs the vulnerable intermediate
+	  certificates. If you use ca-certificates to validate TLS connections,
+	  upgrading is *strongly* recommended.
+
+	  Note that some packages bundle their own set of root certificates,
+	  including libnss, nodejs, and dozens of Go and Rust packages. These
+	  have *not* been updated in this release.
+
+	- BR2_DOWNLOAD_FORCE_CHECK_HASHES=y is supposed to make the build fail
+	  if any download cannot be successfully verified against a known
+	  hash. It did not do that if there is no hash file at all.
+
+	- Wireshark was bumped from 4.2 to 4.4, which may have
+	  incompatibilities.
+
+	Important / security related fixes:
+
+	apache: CVE-2026-42356, CVE-2026-42528, CVE-2026-46729, CVE-2026-47360,
+	  CVE-2026-48005, CVE-2026-56153, CVE-2026-56154, CVE-2026-56449,
+	  CVE-2026-57941, CVE-2026-58415, CVE-2026-59685, CVE-2026-59797,
+	  CVE-2026-63045, CVE-2026-63292, CVE-2026-63686, CVE-2026-63718,
+	  CVE-2026-73636, CVE-2026-73637, CVE-2026-79768, CVE-2026-93546
+	bind: CVE-2026-19033, CVE-2026-19662, CVE-2026-19666, CVE-2026-19667,
+	  CVE-2026-19668, CVE-2026-19941, CVE-2026-75029, CVE-2026-76163,
+	  CVE-2026-77119, CVE-2026-77692, CVE-2026-78301, CVE-2026-80274,
+	  CVE-2026-81563, CVE-2026-81736
+	bubblewrap: CVE-2026-87766
+	ca-certificates: (no CVE assigned)
+	cannelloni: CVE-2026-37539
+	expat: CVE-2026-102633, CVE-2026-77214, CVE-2026-93990
+	gawk: CVE-2023-4156
+	gcc-initial: CVE-2019-15847
+	ghostscript: (no CVE assigned)
+	glibc: CVE-2026-8674, CVE-2026-89092, CVE-2026-97399
+	go: CVE-2026-56857, CVE-2026-56866, CVE-2026-78659, CVE-2026-78660,
+	  CVE-2026-78663, CVE-2026-78667, CVE-2026-78669, CVE-2026-94439,
+	  CVE-2026-94440, CVE-2026-94444, CVE-2026-94447, CVE-2026-94448,
+	  CVE-2026-97030, CVE-2026-97031, CVE-2026-97032
+	gpsd: CVE-2026-58459
+	htop: CVE-2008-5076
+	kbd: CVE-2011-0460
+	libheif: GHSA-4rv4-953r-p24q, GHSA-9c75-9g8r-4728, GHSA-fqpw-fj22-78w4,
+	  GHSA-prgh-72vc-3xmc, GHSA-q492-cfcm-895h, GHSA-qwpf-5wf7-r996,
+	  GHSA-r7gr-2xm2-23wf, GHSA-rhgw-q5g8-xjh2, GHSA-v8qw-hwjv-44hw,
+	  GHSA-vg7w-rp49-4fc2, GHSA-xrp2-63fq-jm8q
+	libopenssl: CVE-2026-35189, CVE-2026-35191, CVE-2026-42772,
+	  CVE-2026-54872, CVE-2026-54873, CVE-2026-54875, CVE-2026-72897,
+	  CVE-2026-75804, CVE-2026-75805, CVE-2026-75806, CVE-2026-77696,
+	  CVE-2026-84782, CVE-2026-84784
+	libpcap: CVE-2026-0799, CVE-2026-18238, CVE-2026-18313, CVE-2026-31911,
+	  CVE-2026-31912, CVE-2026-6244, CVE-2026-6554
+	libpng: CVE-2026-46675
+	libseccomp: GHSA-2hqh-5c36-grrm, GHSA-46fr-jh49-xvhx,
+	  GHSA-4q85-33p6-j5g6
+	lldpd: CVE-2026-46433
+	m4: CVE-2008-1687
+	mbedtls: CVE-2026-25832, CVE-2026-35336, CVE-2026-49300,
+	  CVE-2026-50579, CVE-2026-50580, CVE-2026-50581, CVE-2026-50583,
+	  CVE-2026-50584, CVE-2026-50585, CVE-2026-50586, CVE-2026-50587,
+	  CVE-2026-50588, CVE-2026-50640, CVE-2026-50713, CVE-2026-54435,
+	  CVE-2026-54441, CVE-2026-73064, CVE-2026-73096
+	nano: CVE-2026-6843
+	ntpsec: CVE-2026-18321
+	openvpn: CVE-2026-84471, CVE-2026-84732
+	patchelf: CVE-2022-44940
+	pcre2: GHSA-2p8c-ff85-vh9x, GHSA-3r4p-g7gg-ppmf, GHSA-9qww-pwc4-77qq,
+	  GHSA-fmgr-6ggq-9859, GHSA-q7rw-r7qq-2hx6, GHSA-q8g2-wprr-34m9,
+	  GHSA-r9hj-j2rw-4q3m
+	php: CVE-2026-109618, CVE-2026-109619, GHSA-6wmf-4rv5-p3rp,
+	  GHSA-w8hw-w9fx-j79w
+	python-twisted: CVE-2026-42304
+	python3: CVE-2026-15310, CVE-2026-15806, CVE-2026-17084,
+	  CVE-2026-19445, CVE-2026-19553, CVE-2026-19672, CVE-2026-82049,
+	  CVE-2026-87910
+	qt6declarative: CVE-2025-14576
+	qt6svg: CVE-2021-45930
+	seatd: CVE-2021-41387
+	tcpreplay: GHSA-27v4-xhfx-g2rx, GHSA-2wmf-4p77-784q,
+	  GHSA-4hqm-8v2c-9pwj, GHSA-5cjx-62pj-pmgq, GHSA-5q26-7fxx-v8fh,
+	  GHSA-777w-9599-w8g4, GHSA-fwcr-mqg6-hqmx, GHSA-jj65-mrgg-f5fx,
+	  GHSA-m655-53p4-6qm8, GHSA-m6w7-8497-g9c9, GHSA-p3f2-88rg-9mch,
+	  GHSA-p7xp-4gj2-x56c, GHSA-pfqg-243f-8q25, GHSA-pjh6-6hrw-vcwr,
+	  GHSA-pmmx-m8p5-969j, GHSA-v8c4-9w98-9v6v, GHSA-ww62-mxv7-pg55
+	thrift: CVE-2026-41608, CVE-2026-61373, CVE-2026-61374, CVE-2026-63772,
+	  CVE-2026-66054, CVE-2026-66055, CVE-2026-66081, CVE-2026-66331,
+	  CVE-2026-66837, CVE-2026-66858, CVE-2026-66859, CVE-2026-82458,
+	  CVE-2026-82459, CVE-2026-83632, CVE-2026-83663, CVE-2026-83745,
+	  CVE-2026-85086, CVE-2026-85087, CVE-2026-85088, CVE-2026-85476,
+	  CVE-2026-85483, CVE-2026-85493, CVE-2026-85494, CVE-2026-86535,
+	  CVE-2026-86536, CVE-2026-86537, CVE-2026-87117, CVE-2026-90440,
+	  CVE-2026-91135, CVE-2026-91137, CVE-2026-92834, CVE-2026-93925,
+	  CVE-2026-93926, CVE-2026-94633, CVE-2026-94634, CVE-2026-94635,
+	  CVE-2026-94636, CVE-2026-94637, CVE-2026-94638, CVE-2026-94639,
+	  CVE-2026-94642, CVE-2026-94644, CVE-2026-94645, CVE-2026-94646,
+	  CVE-2026-94648, CVE-2026-94650, CVE-2026-94651, CVE-2026-94652,
+	  CVE-2026-94653, CVE-2026-94654, CVE-2026-94655, CVE-2026-94656,
+	  CVE-2026-94657, CVE-2026-94658, CVE-2026-96277, CVE-2026-96286,
+	  CVE-2026-96287, CVE-2026-96288, CVE-2026-96289, CVE-2026-96292,
+	  CVE-2026-96294, CVE-2026-96990
+	tor: TROVE-2026-012, TROVE-2026-030, TROVE-2026-032, TROVE-2026-033,
+	  TROVE-2026-034, TROVE-2026-035, TROVE-2026-036, TROVE-2026-038,
+	  TROVE-2026-041, TROVE-2026-042, TROVE-2026-043, TROVE-2026-050,
+	  TROVE-2026-051, TROVE-2026-052, TROVE-2026-053, TROVE-2026-056,
+	  TROVE-2026-058, TROVE-2026-062, TROVE-2026-064, TROVE-2026-067
+	tpm2-tools: GHSA-gwfg-w3jr-xh66, GHSA-qp88-8f4j-wv7q,
+	  GHSA-v7w4-4gc9-qcgv
+	turbolua: (no CVE assigned)
+	unbound: CVE-2026-77860, CVE-2026-77955, CVE-2026-78227,
+	  CVE-2026-80225, CVE-2026-81634, CVE-2026-81642, CVE-2026-82717,
+	  CVE-2026-82720, CVE-2026-85501
+	vlc: (no CVE assigned)
+	wireshark: CVE-2025-11626, CVE-2025-13499, CVE-2025-13946,
+	  CVE-2026-0959, CVE-2026-0960, CVE-2026-0961, CVE-2026-0962,
+	  CVE-2026-15163, CVE-2026-15164, CVE-2026-15166, CVE-2026-15167,
+	  CVE-2026-15168, CVE-2026-15169, CVE-2026-15170, CVE-2026-15171,
+	  CVE-2026-15172, CVE-2026-15174, CVE-2026-3201, CVE-2026-3203,
+	  CVE-2026-5299, CVE-2026-5401, CVE-2026-5403, CVE-2026-5404,
+	  CVE-2026-5405, CVE-2026-5406, CVE-2026-5407, CVE-2026-5408,
+	  CVE-2026-5409, CVE-2026-5653, CVE-2026-5654, CVE-2026-5656,
+	  CVE-2026-5657, CVE-2026-6519, CVE-2026-6520, CVE-2026-6521,
+	  CVE-2026-6522, CVE-2026-6523, CVE-2026-6524, CVE-2026-6527,
+	  CVE-2026-6529, CVE-2026-6530, CVE-2026-6531, CVE-2026-6532,
+	  CVE-2026-6533, CVE-2026-6534, CVE-2026-6535, CVE-2026-6537,
+	  CVE-2026-6538, CVE-2026-6868, CVE-2026-6869, CVE-2026-6870,
+	  CVE-2026-76879, CVE-2026-76880, CVE-2026-76881, CVE-2026-76882,
+	  CVE-2026-76883, CVE-2026-76884, CVE-2026-76885, CVE-2026-76886,
+	  CVE-2026-76887, CVE-2026-76888, CVE-2026-76889, CVE-2026-76890,
+	  CVE-2026-76891, CVE-2026-76917, CVE-2026-76918, CVE-2026-76919,
+	  CVE-2026-76920, CVE-2026-76921, CVE-2026-76922, CVE-2026-76923,
+	  CVE-2026-76924, CVE-2026-76926, CVE-2026-76927, CVE-2026-76928,
+	  CVE-2026-76929, CVE-2026-95387, CVE-2026-95388, CVE-2026-95389,
+	  CVE-2026-95392, CVE-2026-95393, CVE-2026-95394, CVE-2026-95395,
+	  CVE-2026-96415, CVE-2026-96416, CVE-2026-96417, CVE-2026-96418,
+	  CVE-2026-96419, CVE-2026-96421, CVE-2026-96422, CVE-2026-96423,
+	  wnpa-sec-2026-100, wnpa-sec-2026-101, wnpa-sec-2026-102,
+	  wnpa-sec-2026-103, wnpa-sec-2026-104, wnpa-sec-2026-105,
+	  wnpa-sec-2026-106, wnpa-sec-2026-107, wnpa-sec-2026-108,
+	  wnpa-sec-2026-109, wnpa-sec-2026-110, wnpa-sec-2026-93,
+	  wnpa-sec-2026-96, wnpa-sec-2026-97, wnpa-sec-2026-98,
+	  wnpa-sec-2026-99
+	wolfssl: CVE-2026-15442, CVE-2026-89102, CVE-2026-89133,
+	  CVE-2026-89134, CVE-2026-89135, CVE-2026-89136, CVE-2026-93302,
+	  CVE-2026-93304, CVE-2026-94417, CVE-2026-94418, CVE-2026-94419
+	xdg-dbus-proxy: GHSA-r7hp-698j-2h6c
+	xkeyboard-config: CVE-2012-0064
+	xlib_libXfont2: CVE-2026-44950, CVE-2026-59679
+	xz: GHSA-5qpq-xqfv-j9pg
+	zabbix: CVE-2026-23920, CVE-2026-23921
+	znc: CVE-2026-82373
+
+	Toolchain:
+
+	- glibc: bump to version 2.41-163
+	- linux-headers: bump to 5.10.271, 5.15.222, 6.1.189, 6.6.158, 6.12.112
+
+	Infrastructure updates/fixes:
+
+	- utils/generate-cyclonedx: mark host packages as excluded
+	- utils/generate-cyclonedx: support schema version choice 1.6, 1.6.1,
+	  1.6.2, 1.7, 1.7.1
+	- arch: x86: add support for XOP instruction set
+	- package/pkg-autotools.mk: also handle libtool 2.6.x
+	- utils/docker-run: mount and pass BR2_EXTERNAL dirs
+	- enforce BR2_DOWNLOAD_FORCE_CHECK_HASHES=y for missing hash files
+	- utils/docker-run: add NO_NETWORK variable
+	- checkpackagelib: improve CVE handling
+	- support/docker/Dockerfile: make $HOME folder read-only
+	- utils/getdeveloperlib.py: fix regexp used to find package infra
+	- utils/checkpackagelib: support other identifiers than CVE
+	- utils/checkpackagelib: check IGNORE_CVES identifiers match patch
+	  trailers
+	- New runtime tests: tests_flat_stacksize, test_erlang, test_squid,
+	  test_bubblewrap, test_harfbuzz, test_sqlitecpp
+	- runtime tests: fix TestPythonPy3NetworkmanagerGoi, TestLtpTestsuite
+	- runtime tests: test_generate_cyclonedx: additional tests for scp and
+	  for vulnerabilities of packages with multiple possible versions
+	- utils/check-symbols: check for undefined host symbols
+	- pkg-stats: sort latest version by state
+	- utils/genrandconfig: reject qemu user mode on hosts with large pages
+
+	Removed packages: ola
+
+	Updated / fixed packages: apache, asterisk, bcc, bind, binutils, boost,
+	  bubblewrap, ca-certificates, cannelloni, chrony, clamav, cpp-httplib,
+	  dhcpcd, e2fsprogs, edk2, erlang, exim, expat, falcosecurity-libs,
+	  fcft, flutter-engine, gawk, gcc-initial, gerbera, ghostscript, glibc,
+	  glslsandbox-player, gnu-efi, gnuradio, go, gpsd, grub2, gumbo-parser,
+	  haproxy, haveged, hidapi, htop, hwdata, i2pd, ibrcommon, inadyn,
+	  intel-mediasdk, intel-vpl-gpu-rt, iproute2, ivi-homescreen, kbd,
+	  kodi, libabseil-cpp, libarchive, libest, libgphoto2, libgtk3,
+	  libheif, libmpeg2, libopenssl, libpcap, libpng, libseccomp, libssh,
+	  linux, linux-headers, linux-tools, lldpd, luvi, lvm2, m4, mali-t76x,
+	  mbedtls, mpg123, mrouted, nano, netdata, netsnmp, network-manager,
+	  nfs-utils, ntpsec, openjdk, openjdk-bin, openvpn, patchelf, pcre2,
+	  php, pulseview, python-certifi, python-googleapis-common-protos,
+	  python-grpcio, python-grpcio-reflection, python-numpy, python-scipy,
+	  python-twisted, python3, qemu, qt5cinex, qt6declarative, qt6svg,
+	  rpi-rgb-led-matrix, rtl8812au-aircrack-ng, screen, seatd, setserial,
+	  shadowsocks-libev, skopeo, sound-theme-borealis, sqlitecpp,
+	  strongswan, stunnel, swig, sysprof, tcpreplay, tensorflow-lite,
+	  thrift, tor, tpm2-tools, turbolua, tzdata, udisks, unbound,
+	  util-linux, util-linux-libs, vboot-utils, vlc, webkitgtk, wireshark,
+	  wolfssl, wpewebkit, xdg-dbus-proxy, xen, xkeyboard-config,
+	  xlib_libXfont2, xz, zabbix, zfs, znc
+
+2025.02.18, released September 10, 2026
+
+	Important / security related fixes:
+
+	avro-c: (no CVE assigned)
+	clamav: CVE-2026-20031, CVE-2026-20213, CVE-2026-20214, CVE-2026-20215,
+	  CVE-2026-20216, CVE-2026-20217, CVE-2026-20243, CVE-2026-20244,
+	  CVE-2026-20339, CVE-2026-20345, CVE-2026-20346, CVE-2026-20347,
+	  CVE-2026-20348
+	dnsmasq: CVE-2026-12725, CVE-2026-12969
+	erlang: CVE-2026-21620, CVE-2026-23941, CVE-2026-23942, CVE-2026-23943,
+	  CVE-2026-28810, CVE-2026-32147, CVE-2026-42789, CVE-2026-42790
+	exiv2: CVE-2026-49275, CVE-2026-68546, CVE-2026-68547,
+	  GHSA-3695-mjv8-3r52, GHSA-9v3x-mhg4-wwv2, GHSA-fgw8-p7pr-37cp,
+	  GHSA-hxph-pv7w-8649, GHSA-jcgh-p9v3-pw6j, GHSA-vg6c-9f6h-4x5q
+	expat: CVE-2026-66046, CVE-2026-76641, CVE-2026-76956, CVE-2026-76957
+	glibc: CVE-2026-18374, CVE-2026-19499, CVE-2026-5435, CVE-2026-6238,
+	  CVE-2026-6368, CVE-2026-6791, CVE-2026-77117, CVE-2026-80489
+	go: CVE-2026-33818, CVE-2026-39821, CVE-2026-46600, CVE-2026-56853,
+	  CVE-2026-56858, CVE-2026-56859, CVE-2026-56860, CVE-2026-56862,
+	  CVE-2026-56864, CVE-2026-56865
+	haproxy: (no CVE assigned)
+	hostapd: CVE-2026-58374
+	libcurl: CVE-2026-13608, CVE-2026-18924, CVE-2026-19931,
+	  CVE-2026-80229, CVE-2026-80230, CVE-2026-80231, CVE-2026-80255,
+	  CVE-2026-82208, CVE-2026-82209
+	libde265: GHSA-mm7m-v26f-wf8x, GHSA-xp3h-6f5r-8cxp
+	libgit2: CVE-2026-5917
+	libheif: CVE-2026-84450, CVE-2026-84451, GHSA-24wx-9w62-c96w,
+	  GHSA-2jg2-4ch7-h545, GHSA-4h82-g446-83fm, GHSA-4jqm-2x34-6f6r,
+	  GHSA-73p7-m7gg-w2jv, GHSA-8857-r8x5-7499, GHSA-8fmq-r4pf-7m57,
+	  GHSA-9rj8-5mp5-26c9, GHSA-g89c-p67h-r497, GHSA-gh5q-69gg-c964,
+	  GHSA-hh47-fhqr-cj2r, GHSA-j264-xvrp-5v7q, GHSA-jc8f-p23p-5hjg,
+	  GHSA-mw6f-29j3-76f4, GHSA-p58j-h3vm-3fp5, GHSA-w7mc-p8jc-p853,
+	  GHSA-x8r2-mggj-j6wr, GHSA-x8xm-cm2c-cfc8, GHSA-xw34-mjcp-jqh8
+	libldns: CVE-2026-10846
+	libopenssl: CVE-2026-14456, CVE-2026-14457, CVE-2026-18798,
+	  CVE-2026-54874, CVE-2026-63072, CVE-2026-63073, CVE-2026-63074,
+	  CVE-2026-63075, CVE-2026-63076, CVE-2026-75803
+	libssh2: CVE-2025-15661, CVE-2026-66032, CVE-2026-66033,
+	  CVE-2026-66034, CVE-2026-66035
+	libxml2: CVE-2026-11979
+	localedef: CVE-2026-18374, CVE-2026-19499, CVE-2026-5435,
+	  CVE-2026-6238, CVE-2026-6368, CVE-2026-6791, CVE-2026-77117,
+	  CVE-2026-80489
+	mongoose: CVE-2026-63626, CVE-2026-73251, CVE-2026-73252,
+	  CVE-2026-73260, CVE-2026-73261
+	nodejs: CVE-2026-56846, CVE-2026-56847, CVE-2026-56848, CVE-2026-56850,
+	  CVE-2026-58039, CVE-2026-58040, CVE-2026-58042, CVE-2026-58043,
+	  CVE-2026-58044, CVE-2026-58045
+	openvpn: CVE-2026-84732
+	proftpd: CVE-2026-44331
+	python-avro: (no CVE assigned)
+	redis: (no CVE assigned)
+	rsyslog: CVE-2026-19654
+	udisks: CVE-2026-7867
+	unbound: CVE-2026-14586, CVE-2026-32665, CVE-2026-40622,
+	  CVE-2026-40691, CVE-2026-41637, CVE-2026-42955, CVE-2026-44621,
+	  CVE-2026-44687, CVE-2026-44690, CVE-2026-46582, CVE-2026-50045,
+	  CVE-2026-50046, CVE-2026-50243, CVE-2026-50248, CVE-2026-50251,
+	  CVE-2026-50252, CVE-2026-52863, CVE-2026-54478, CVE-2026-55708,
+	  CVE-2026-55717, CVE-2026-55973, CVE-2026-55990, CVE-2026-55991,
+	  CVE-2026-56416, CVE-2026-56444
+	wget: CVE-2026-58469, CVE-2026-58470, CVE-2026-58471
+
+	Toolchain:
+
+	- linux-headers: bump to 5.10.269, 5.15.220, 6.1.187, 6.6.156, 6.12.109
+	- powerpc: correctly track libquadmath
+
+	Infrastructure updates/fixes:
+
+	- Various fixes to the runtime tests
+	- manual: document move of patchwork to patchwork.buildroot.org
+	- manual: document the LTS release cadence correctly
+	- Fix setting of stack size for FLAT binaries
+
+	Updated defconfigs: qemu_xtensa_lx60*
+
+	Updated / fixed packages: avro-c, bind, clamav, collectd, dejavu,
+	  dnsmasq, dpdk, dracut, erlang, exiv2, expat, gcc-bare-metal, gdb,
+	  glibc, go, haproxy, hostapd, libcurl, libde265, libgit2, libheif,
+	  libldns, libopenssl, libssh2, libxkbcommon, libxml-parser-perl,
+	  libxml2, linux, linux-headers, linux-tools, localedef, mongoose,
+	  mosquitto, newt, nodejs, opencv4, openssh, openvpn, perl, powerpc,
+	  proftpd, python-avro, python-charset-normalizer, qt5knx,
+	  qt6declarative, redis, rsyslog, taglib, uclibc, udisks, unbound, vim,
+	  webkitgtk, wget, wine, wireless-regdb
+
+2025.02.17, released August 23, 2026
+
+	Important / security related fixes:
+
+	apr-util: CVE-2025-49506, CVE-2026-32327, CVE-2026-34191,
+	  CVE-2026-34501, CVE-2026-34502
+	bind: CVE-2026-10723, CVE-2026-10822, CVE-2026-11331, CVE-2026-11605,
+	  CVE-2026-11622, CVE-2026-11721, CVE-2026-12617, CVE-2026-13204,
+	  CVE-2026-13321
+	botan: CVE-2026-32877, CVE-2026-32883, CVE-2026-32884, CVE-2026-34580,
+	  CVE-2026-34582
+	busybox: CVE-2023-39810, CVE-2024-58251, CVE-2026-26157,
+	  CVE-2026-26158, CVE-2026-29004
+	containerd: CVE-2026-35469, CVE-2026-46680, CVE-2026-47262,
+	  CVE-2026-53488
+	dracut: CVE-2026-6893
+	dropbear: (no CVE assigned)
+	exim: GCVE-25-2026-07-45-1, CVE-2026-66140, CVE-2026-66141
+	expat: CVE-2026-72522
+	go: CVE-2026-39822
+	intel-microcode: CVE-2025-31936, CVE-2025-31938, CVE-2025-35973,
+	  CVE-2026-20707, CVE-2026-20713, CVE-2026-20716, CVE-2026-20760,
+	  CVE-2026-20917
+	libarchive: (no CVE assigned)
+	libass: CVE-2026-61626, CVE-2026-61627
+	libgcrypt: CVE-2026-41989
+	libgit2: CVE-2026-53583, CVE-2026-53584, CVE-2026-53585,
+	  CVE-2026-53586, CVE-2026-53587
+	libheif: CVE-2026-62289, CVE-2026-62291, CVE-2026-62292,
+	  CVE-2026-62377, GHSA-46rp-pcq2-rpmr, GHSA-73p7-m7gg-w2jv,
+	  GHSA-9ww4-9v47-m7pj, GHSA-jc8f-p23p-5hjg, GHSA-xpw3-9rhw-482x
+	libmodsecurity: CVE-2026-52747, CVE-2026-52761
+	libssh: CVE-2026-15370, CVE-2026-59843, CVE-2026-59844, CVE-2026-59845,
+	  CVE-2026-59846, CVE-2026-59847, CVE-2026-59848, CVE-2026-59849,
+	  CVE-2026-59850
+	memcached: (no CVE assigned)
+	ntfs-3g: CVE-2026-42616, CVE-2026-42617, CVE-2026-42618,
+	  CVE-2026-46569, CVE-2026-46570, CVE-2026-46571, CVE-2026-46572,
+	  CVE-2026-56135, CVE-2026-56136
+	openssh: CVE-2026-59995, CVE-2026-59996, CVE-2026-59997,
+	  CVE-2026-59998, CVE-2026-59999, CVE-2026-60000, CVE-2026-60001,
+	  CVE-2026-60002
+	openvpn: CVE-2026-63649
+	perl: CVE-2026-13221, CVE-2026-57432, CVE-2026-8376
+	php: CVE-2026-17543, CVE-2026-7260, CVE-2026-9672
+	postgresql: CVE-2026-14662, CVE-2026-14663, CVE-2026-14664,
+	  CVE-2026-14666, CVE-2026-14668, CVE-2026-14669, CVE-2026-14670,
+	  CVE-2026-14671, CVE-2026-14672, CVE-2026-14673, CVE-2026-14676,
+	  CVE-2026-14677, CVE-2026-14678, CVE-2026-14679, CVE-2026-14680,
+	  CVE-2026-14681, CVE-2026-15741, CVE-2026-15742, CVE-2026-16238,
+	  CVE-2026-16239, CVE-2026-16241, CVE-2026-18024, CVE-2026-18408,
+	  CVE-2026-19385, CVE-2026-6464, CVE-2026-6469, CVE-2026-6470,
+	  CVE-2026-6471
+	python3: CVE-2025-13462, CVE-2026-15308, CVE-2026-2297, CVE-2026-3644,
+	  CVE-2026-4224, CVE-2026-4519, CVE-2026-7210
+	redis: (no CVE assigned)
+	rsync: CVE-2026-53783, CVE-2026-53784, CVE-2026-53785, CVE-2026-53786,
+	  CVE-2026-53788, CVE-2026-53789, CVE-2026-53790, CVE-2026-53791,
+	  CVE-2026-53792, CVE-2026-53793, CVE-2026-53794, CVE-2026-53795,
+	  CVE-2026-53796, CVE-2026-53797, CVE-2026-53798, CVE-2026-53799,
+	  CVE-2026-53800, CVE-2026-53801, CVE-2026-53802, CVE-2026-53803,
+	  CVE-2026-70452, CVE-2026-70453, CVE-2026-70454, CVE-2026-70455,
+	  CVE-2026-70456, CVE-2026-70457, CVE-2026-70458, CVE-2026-70459,
+	  CVE-2026-70460, CVE-2026-70461, CVE-2026-70462, CVE-2026-70463,
+	  CVE-2026-70464
+	samba4: CVE-2026-58216, CVE-2026-58218, CVE-2026-58221, CVE-2026-58222,
+	  CVE-2026-58224, CVE-2026-6949
+	screen: (no CVE assigned)
+	ser2net: GHSA-cgh5-39mg-vhfr
+	socat: CVE-2026-56123
+	sqlite: CVE-2026-1182, CVE-2026-11822, CVE-2026-11824
+	stunnel: CVE-2026-70367, CVE-2026-70368
+	syslog-ng: CVE-2026-39879
+	util-linux: CVE-2026-13595
+	vim: CVE-2026-28417, CVE-2026-28418, CVE-2026-28419, CVE-2026-28420,
+	  CVE-2026-28421, CVE-2026-28422, CVE-2026-32249, CVE-2026-33412,
+	  CVE-2026-34714, CVE-2026-34982, CVE-2026-35177, CVE-2026-39881,
+	  CVE-2026-41411, CVE-2026-42307, CVE-2026-44656, CVE-2026-45130,
+	  CVE-2026-46483, CVE-2026-47162, CVE-2026-47167, CVE-2026-52858,
+	  CVE-2026-52859, CVE-2026-52860, CVE-2026-55693, CVE-2026-55892,
+	  CVE-2026-55895, CVE-2026-57451, CVE-2026-57452, CVE-2026-57453,
+	  CVE-2026-57455, CVE-2026-57456, CVE-2026-59856, CVE-2026-59857,
+	  CVE-2026-59858
+	wpa_supplicant: (no CVE assigned)
+	xlib_libXfont2: CVE-2026-56001, CVE-2026-56002, CVE-2026-56003
+	xserver_xorg-server: CVE-2026-55999, CVE-2026-56000
+	xwayland: CVE-2026-55999, CVE-2026-56000
+
+	Toolchain:
+
+	- toolchain-buildroot: drop Synopsys ARC specific GCC, binutils and gdb
+	- toolchain-external: drop Synopsys ARC toolchain
+	- linux-headers:: bump to 5.10.265, 5.15.216, 6.1.183, 6.6.152,
+	  6.12.104
+
+	Infrastructure updates/fixes:
+
+	- Add license information for skeleton packages
+	- Make docker image reproducible again
+	- New runtime tests for guile, libgpiod2, mdnsd, php, python-pydal
+
+	Updated defconfigs: acmesystems_acqua_a5_*
+
+	Removed defconfigs: acmesystems_aria_g25_{128mb, 256mb},
+	  acmesystems_arietta_g25_{128mb, 256mb}, s6lx9_microboard, ts4900,
+	  ts5500
+
+	Removed packages: argparse, ts4900-fpga
+
+	Updated / fixed packages: apache, apr-util, arm-trusted-firmware,
+	  at-spi2-core, bind, binutils, botan, busybox, cantarell, cifs-utils,
+	  containerd, cramfs, dbus-broker, dracut, drop, dropbear,
+	  environment-setup, exim, expat, glibc, go, guile, gvfs,
+	  ifupdown-scripts, initscripts, intel-microcode, libarchive, libass,
+	  libcamera, libgcrypt, libgee, libgit2, libglib2, libgpg-error,
+	  libgtk4, libgudev, libheif, libmicrohttpd, libmodsecurity, libpeas,
+	  librsvg, libsecret, libsoup, libsoup3, libssh, linux, linux-headers:,
+	  localedef, mbedtls, memcached, mini-snmpd, nettle, ntfs-3g, ogre,
+	  open62541, openblas, openssh, openvpn, optee-os, p11-kit, pahole,
+	  perl, php, postgresql, python-paho-mqtt, python-pydal, python-web2py,
+	  python3, qt6, quickjs, redis, rsync, rygel, samba4, screen, ser2net,
+	  socat, sqlite, stunnel, syslog-ng, uclibc, urandom-scripts, usbutils,
+	  util-linux, vim, wpa_supplicant, xlib_libXfont2, xserver_xorg-server,
+	  xwayland, xz
+
+2025.02.16, released July 15, 2026
+
+	Important / security related fixes:
+
+	apache: CVE-2026-29167, CVE-2026-29170, CVE-2026-34355, CVE-2026-34356,
+	  CVE-2026-42535, CVE-2026-42536, CVE-2026-43951, CVE-2026-44119,
+	  CVE-2026-44185, CVE-2026-44186, CVE-2026-44631, CVE-2026-48913,
+	  CVE-2026-49975
+	asterisk: GHSA-3g56-cgrh-95p5, GHSA-3rhj-hhw7-m6fw,
+	  GHSA-4pgv-j3mr-3rcp, GHSA-589g-qgf8-m6mx, GHSA-746q-794h-cc7f,
+	  GHSA-8jhw-m2hg-vp3h, GHSA-8jw3-ccr9-xrmf, GHSA-g8q2-p36q-94f6,
+	  GHSA-h5hv-jmgj-92q2, GHSA-j2mm-57pq-jh94, GHSA-mxgm-8c6f-5p8f,
+	  GHSA-ph27-3m5q-mj5m, GHSA-q9fr-m7g8-6ph5, GHSA-qf8j-jp7h-c5hx,
+	  GHSA-r6c2-hwc2-j4mp, GHSA-vfhr-r9x9-c687, GHSA-vrfp-mg3q-3959,
+	  GHSA-wcvv-g26m-wx5c, GHSA-x348-j6c9-77f3, GHSA-xgj6-2gc5-5x9c
+	avahi: CVE-2026-34933
+	bind: (no CVE assigned), CVE-2026-3593
+	cpp-httplib: CVE-2026-45352, CVE-2026-45372, CVE-2026-46527
+	cups-filters: CVE-2025-64503
+	expat: CVE-2026-50219, CVE-2026-56131, CVE-2026-56132, CVE-2026-56403,
+	  CVE-2026-56404, CVE-2026-56405, CVE-2026-56406, CVE-2026-56407,
+	  CVE-2026-56408, CVE-2026-56409, CVE-2026-56410, CVE-2026-56411,
+	  CVE-2026-56412
+	ghostscript: (no CVE assigned)
+	glibc: CVE-2026-5450, CVE-2026-5928
+	icu: CVE-2025-5222
+	imagemagick: CVE-2026-48724, CVE-2026-48733, CVE-2026-48734,
+	  CVE-2026-48994, CVE-2026-49218, CVE-2026-49219, CVE-2026-53460,
+	  CVE-2026-53461, CVE-2026-53462, CVE-2026-53463, CVE-2026-53464,
+	  CVE-2026-53465
+	jq: CVE-2026-32316, CVE-2026-33947, CVE-2026-33948, CVE-2026-39979,
+	  CVE-2026-40164, CVE-2026-40612, CVE-2026-41256, CVE-2026-41257,
+	  CVE-2026-43894, CVE-2026-43896, CVE-2026-44777, CVE-2026-49839,
+	  CVE-2026-54679
+	libarchive: (no CVE assigned)
+	libcurl: CVE-2026-10536, CVE-2026-11352, CVE-2026-11564,
+	  CVE-2026-11586, CVE-2026-11856, CVE-2026-12064, CVE-2026-8286,
+	  CVE-2026-8458, CVE-2026-8924, CVE-2026-8925, CVE-2026-8926,
+	  CVE-2026-8927, CVE-2026-8932, CVE-2026-9079, CVE-2026-9080,
+	  CVE-2026-9545, CVE-2026-9546, CVE-2026-9547
+	libevent: (no CVE assigned)
+	libglib2: CVE-2025-14087
+	libgsasl: CVE-2026-48829
+	libinput: CVE-2026-50292
+	libopenssl: CVE-2026-34180, CVE-2026-34181, CVE-2026-34182,
+	  CVE-2026-34183, CVE-2026-42764, CVE-2026-42766, CVE-2026-42767,
+	  CVE-2026-42768, CVE-2026-42769, CVE-2026-42770, CVE-2026-45445,
+	  CVE-2026-45446, CVE-2026-45447, CVE-2026-7383, CVE-2026-9076
+	libssh2: CVE-2026-55199, CVE-2026-55200
+	mariadb: CVE-2026-48163, CVE-2026-48165, CVE-2026-49261
+	mesa3d: CVE-2026-40393
+	mongoose: (no CVE assigned yet)
+	nginx: CVE-2026-42055, CVE-2026-48142
+	openjpeg: CVE-2026-6192
+	openvpn: CVE-2026-11771, CVE-2026-12932, CVE-2026-12996,
+	  CVE-2026-13117, CVE-2026-13122, CVE-2026-13698
+	php: CVE-2026-12184, CVE-2026-14355
+	python-django: CVE-2026-35192, CVE-2026-35193, CVE-2026-48587,
+	  CVE-2026-5766, CVE-2026-6873, CVE-2026-6907, CVE-2026-7666,
+	  CVE-2026-8404
+	python3: CVE-2026-11940, CVE-2026-9669
+	redis: CVE-2026-23479, CVE-2026-23631, CVE-2026-25243
+	squid: CVE-2026-33515, CVE-2026-33526, CVE-2026-47729, CVE-2026-50012
+	sudo: CVE-2026-35535
+	swupdate: CVE-2026-28525
+	tiff: CVE-2026-36849
+	tor: TROVE-2026-025, TROVE-2026-026.
+	util-linux: CVE-2025-14104, CVE-2026-27456, CVE-2026-53612,
+	  CVE-2026-53613, CVE-2026-53614
+	webkitgtk: CVE-2026-28847, CVE-2026-28883, CVE-2026-28901,
+	  CVE-2026-28902, CVE-2026-28903, CVE-2026-28904, CVE-2026-28905,
+	  CVE-2026-28907, CVE-2026-28942, CVE-2026-28946, CVE-2026-28947,
+	  CVE-2026-28953, CVE-2026-28955, CVE-2026-28958, CVE-2026-43658,
+	  CVE-2026-43660
+	wolfssl: CVE-2026-10097, CVE-2026-10098, CVE-2026-10512,
+	  CVE-2026-10592, CVE-2026-11310, CVE-2026-11703, CVE-2026-11999,
+	  CVE-2026-12340, CVE-2026-55958, CVE-2026-55960, CVE-2026-55961,
+	  CVE-2026-55962, CVE-2026-55964, CVE-2026-55967, CVE-2026-6091,
+	  CVE-2026-6092, CVE-2026-6094, CVE-2026-6291, CVE-2026-6325,
+	  CVE-2026-6329, CVE-2026-6330, CVE-2026-6331, CVE-2026-6412,
+	  CVE-2026-6450, CVE-2026-6678, CVE-2026-6681, CVE-2026-6731,
+	  CVE-2026-7511, CVE-2026-7531, CVE-2026-7532, CVE-2026-8720
+
+	Toolchain:
+
+	- gcc: bump 14.x series to 14.4.0
+	- glibc, localedef: security bump to version 2.41-143-gfc7a48bc9
+
+	Infrastructure updates/fixes:
+
+	- support/testing Improve TestPythonPy3NetworkmanagerGoi
+	- generate-cyclonedx: fixup scp-style git sites
+	- support/testing: Fix test_gnupg2
+	- support/testing: various internal refactorings
+
+	Updated / fixed packages: apache, asterisk, avahi, bind, bind,
+	  cpp-httplib, cpp-httplib, cups-filters, expat, gcc:, ghostscript,
+	  glibc, hwdata, icu, imagemagick, jq, kodi-screensaver-rsxs,
+	  libarchive, libcurl, libepoxy, libevent, libglib2, libglib2,
+	  libglib2-bootstrap, libgsasl, libgsasl, libinput, libopenssl,
+	  libssh2, libssh2, linux, mariadb, mdnsd, mesa3d, mongoose, mpd,
+	  nginx, ntp, openjpeg, openrc, openvpn, php, python-django, python3,
+	  python3, qt5, redis, rsync, ruby, shadow, shim, squid, squid, squid,
+	  squid, strongswan, sudo, swupdate, tiff, tor, util-linux, util-linux,
+	  util-linux, util-linux, util-linux, util-linux, webkitgtk, wolfssl
+
+2025.02.15, released June 16, 2026
+
+	Important / security related fixes:
+
+	asterisk: GHSA-8fj4-fv9f-hjpc, GHSA-g88q-c2hm-q7p7,
+	  GHSA-j29p-pvh2-pvqp, GHSA-x5pq-qrp4-fmrj
+	bind: CVE-2026-3039, CVE-2026-3592, CVE-2026-5946, CVE-2026-5950
+	capnproto: CVE-2026-322, CVE-2026-32239, CVE-2026-32240
+	cups-filters: CVE-2025-64524
+	dnsmasq: CVE-2026-2291, CVE-2026-4890, CVE-2026-4891, CVE-2026-4892,
+	  CVE-2026-4893, CVE-2026-5172
+	dropbear: CVE-2019-6111, CVE-2026-35385
+	exim: (no CVE assigned), CVE-2026-48840
+	expat: CVE-2026-45186
+	freeipmi: CVE-2026-50031
+	glibc: CVE-2026-4046, CVE-2026-4437, CVE-2026-4438, CVE-2026-5450,
+	  CVE-2026-5928
+	go: (no CVE assigned), CVE-2025-61726, CVE-2025-61728, CVE-2025-61730,
+	  CVE-2025-61731, CVE-2025-61732, CVE-2025-68121, CVE-2025-68121,
+	  CVE-2026-25679, CVE-2026-27137, CVE-2026-27138, CVE-2026-27139,
+	  CVE-2026-27140, CVE-2026-27142, CVE-2026-27143, CVE-2026-27144,
+	  CVE-2026-32280, CVE-2026-32281, CVE-2026-32283, CVE-2026-32288,
+	  CVE-2026-32289, CVE-2026-33810, CVE-2026-33811, CVE-2026-33814,
+	  CVE-2026-39817, CVE-2026-39819, CVE-2026-39820, CVE-2026-39823,
+	  CVE-2026-39825, CVE-2026-39826, CVE-2026-39836, CVE-2026-42499,
+	  CVE-2026-42501
+	go-bootstrap-stage5: CVE-2026-33811, CVE-2026-33814, CVE-2026-39817,
+	  CVE-2026-39819, CVE-2026-39820, CVE-2026-39823, CVE-2026-39825,
+	  CVE-2026-39826, CVE-2026-39836, CVE-2026-42499, CVE-2026-42501
+	haveged: CVE-2026-41054
+	imagemagick: CVE-2026-42326, CVE-2026-45031, CVE-2026-45358,
+	  CVE-2026-45359, CVE-2026-45624, CVE-2026-45664, CVE-2026-46520,
+	  CVE-2026-46521, CVE-2026-46522, CVE-2026-46523, CVE-2026-46557,
+	  CVE-2026-46559
+	intel-microcode: CVE-2025-35979
+	libde265: CVE-2026-45382, CVE-2026-45383, GHSA-ccfw-29x7-rrx3,
+	  GHSA-j2qq-x2xq-g9wr
+	libgpg-error: T8239
+	libheif: CVE-2026-32738, CVE-2026-32739, CVE-2026-32740,
+	  CVE-2026-32741, CVE-2026-32814, CVE-2026-32882, CVE-2026-3949,
+	  CVE-2026-41069, CVE-2026-41071, CVE-2026-47178, CVE-2026-47247,
+	  CVE-2026-47251, CVE-2026-47254, CVE-2026-47709, CVE-2026-47714,
+	  GHSA-5hqq-636x-r3cr, GHSA-6x5f-qchq-cxqv, GHSA-jvmp-j3cw-84mh,
+	  GHSA-r7qj-cg5r-r6vf
+	libmad: CVE-2017-837, CVE-2017-8372, CVE-2017-8373, CVE-2017-8374
+	libmodsecurity: CVE-2026-30923, CVE-2026-42268
+	libssh2: CVE-2026-7598
+	liburiparser: CVE-2026-44927, CVE-2026-44928
+	libusb: CVE-2026-23679, CVE-2026-47104
+	libvncserver: CVE-2026-3285, CVE-2026-32853, CVE-2026-32854
+	linux-pam: CVE-2025-6020
+	mariadb: CVE-2026-34303, CVE-2026-3494, CVE-2026-44168, CVE-2026-44169,
+	  CVE-2026-44170, CVE-2026-44171, CVE-2026-44172, CVE-2026-44173
+	memcached: (no CVE assigned)
+	nginx: CVE-2026-40460, CVE-2026-40701, CVE-2026-42926, CVE-2026-42934,
+	  CVE-2026-42945, CVE-2026-42946, CVE-2026-9256
+	openssh: CVE-2025-61984, CVE-2025-61985, CVE-2026-35385,
+	  CVE-2026-35386, CVE-2026-35387, CVE-2026-35388, CVE-2026-35414
+	php: CVE-2025-14179, CVE-2026-6722, CVE-2026-6735, CVE-2026-7258,
+	  CVE-2026-7259, CVE-2026-7261, CVE-2026-7262, CVE-2026-7568
+	postgresql: CVE-2026-6472, CVE-2026-6473, CVE-2026-6474, CVE-2026-6475,
+	  CVE-2026-6476, CVE-2026-6477, CVE-2026-6478, CVE-2026-6479,
+	  CVE-2026-6575, CVE-2026-6637, CVE-2026-6638
+	putty: CVE-2026-48850, CVE-2026-48851, CVE-2026-48852
+	python-urllib3: CVE-2026-44431, CVE-2026-44432
+	python3: CVE-2026-3276, CVE-2026-7774, CVE-2026-8328
+	radvd: CVE-2026-48715
+	rsync: CVE-2026-29518, CVE-2026-43617, CVE-2026-43618, CVE-2026-43619,
+	  CVE-2026-43620, CVE-2026-45232
+	runc: CVE-2025-31133, CVE-2025-52565, CVE-2025-52881
+	samba4: CVE-2026-1933, CVE-2026-2340, CVE-2026-3012, CVE-2026-3238,
+	  CVE-2026-4408, CVE-2026-4480
+	sdl2_image: CVE-2026-35444
+	sed: CVE-2026-5958
+	sshfs: CVE-2026-47187, CVE-2026-48711
+	tor: TROVE-2026-013, TROVE-2026-014, TROVE-2026-015, TROVE-2026-016,
+	  TROVE-2026-017, TROVE-2026-018, TROVE-2026-019, TROVE-2026-020,
+	  TROVE-2026-021, TROVE-2026-022
+	unbound: CVE-2026-32792, CVE-2026-33278, CVE-2026-40622,
+	  CVE-2026-41292, CVE-2026-42534, CVE-2026-42923, CVE-2026-42944,
+	  CVE-2026-42959, CVE-2026-42960, CVE-2026-44390, CVE-2026-44608
+	unzip: CVE-2021-4217
+	xserver_xorg-server: (no CVE assigned)
+	xwayland: (no CVE assigned)
+
+	Toolchain:
+
+	- linux-headers:: bump to 5.10.257, 5.15.208, 6.1.174, 6.6.141, 6.12.91
+
+	Infrastructure updates/fixes:
+
+	- generate-cyclonedx: generate externalReferences with
+	  source-distribution
+	- Remove /usr/share/info/dir from target
+	- bump-stable-kernel-versions: update for split hash file
+	- cve-check: fix vulnerability timestamp to RFC 3339
+	- cve-check: remove 'bom-ref' for vulnerabilities
+	- generate-cyclonedx: add hashes from .hash files to externalReferences
+	- dependencies.sh: reject buggy uutils "install" on Ubuntu 26.04
+	- add 'make show-info-all'
+	- cve-check: fix vulnerabilities with different analysis
+	- kconfig: fix compiler warnings
+	- generate-cyclonedx: remove indirect dependencies from root component
+	- cve-check: add indication how to run
+	- generate-cyclonedx: generate vcs externalReferences for source repos
+	- gitlab-ci: use larger shared runners where necessary
+	- replicate IGNORE_CVES to host packages
+	- generate-cyclonedx: hint at missing Buildroot host package on a
+	  specific error
+
+	Updated defconfigs: at91sam9x5ek*
+
+	Updated / fixed packages: libmicrohttpd, qt53d, crucible, libgit2, php,
+	  esp-hosted, tzdata, libabseil-cpp, collectd, redis, swupdate,
+	  libdill, zsh, samba4, haveged, arm-trusted-firmware, weston,
+	  wireless-regdb, libssh2, go-bootstrap-stage5, jq, kodi, unbound,
+	  lrzip, libgpg-error, hplip, expat, heimdal, glibc, go, imagemagick,
+	  kexec, libnss, putty, libmad, vorbis-tools, libvncserver, rsync,
+	  mongoose, intel-microcode, freeipmi, openssh, dos2unix, liburiparser,
+	  zic, cups-filters, libks, odhcp6c, libmodsecurity, memcached,
+	  graphene, vlc, capnproto, faad2, gcc-bare-metal, mariadb, qt6base,
+	  python-ecdsa, runc, heirloom-mailx, icu, systemd, unzip, dnsmasq,
+	  gst1-plugins-bad, cairo, dropbear, libusb, asterisk, hiredis,
+	  linux-pam, sed, gstreamer1, xfsprogs, python-urllib3, radvd,
+	  qt5webengine-chromium, sshfs, gdb, python3, sane-backends,
+	  linux-headers:, zlib-ng, libheif, supertux, postgresql,
+	  gst1-plugins-good, libde265, libdrm, exim, linux, lrzsz, babeld,
+	  bind, nginx, stellarium, sdl2_image, tor, libpthsem, wpewebkit,
+	  libargon2, xwayland, python-cbor2, xserver_xorg-server, poppler,
+	  jemalloc
+
+2025.02.14, released May 20, 2026
+
+	Changes with potentially large impact:
+
+	- ficl was downgraded to version 3.065 because ficl4 is no longer
+	  maintained.
+
+	Important / security related fixes:
+
+	apache: CVE-2026-23918, CVE-2026-24072, CVE-2026-28780, CVE-2026-29168,
+	  CVE-2026-29169, CVE-2026-33006, CVE-2026-33007, CVE-2026-33523,
+	  CVE-2026-33857, CVE-2026-34032, CVE-2026-34059
+	bubblewrap: CVE-2026-41163
+	cups: CVE-2026-27447, CVE-2026-34978, CVE-2026-34979, CVE-2026-34980,
+	  CVE-2026-34990, CVE-2026-39314, CVE-2026-39316, CVE-2026-41079
+	dash: CVE-2026-31323
+	dropbear: CVE-2019-6111, CVE-2026-35385
+	exim: CVE-2026-40684, CVE-2026-40685, CVE-2026-40686, CVE-2026-40687
+	expat: CVE-2026-7210, CVE-2026-41080
+	ffmpeg: CVE-2026-30997
+	freetype: CVE-2026-23865
+	ghostscript: (no CVE assigned)
+	giflib: CVE-2021-40633, CVE-2025-31344, CVE-2026-23868
+	gnutls: CVE-2026-33845, CVE-2026-33846, CVE-2026-3832, CVE-2026-3833,
+	  CVE-2026-42009, CVE-2026-42010, CVE-2026-42011, CVE-2026-42012,
+	  CVE-2026-42013, CVE-2026-42014, CVE-2026-42015, CVE-2026-5260,
+	  CVE-2026-5419
+	imagemagick: CVE-2026-28493, CVE-2026-28494, CVE-2026-28686,
+	  CVE-2026-28687, CVE-2026-28688, CVE-2026-28689, CVE-2026-28690,
+	  CVE-2026-28691, CVE-2026-28692, CVE-2026-28693, CVE-2026-30883,
+	  CVE-2026-30929, CVE-2026-30931, CVE-2026-30935, CVE-2026-30936,
+	  CVE-2026-30937, CVE-2026-31853, CVE-2026-32259, CVE-2026-32636,
+	  CVE-2026-33535, CVE-2026-33536, CVE-2026-33899, CVE-2026-33900,
+	  CVE-2026-33901, CVE-2026-33902, CVE-2026-33905, CVE-2026-33908,
+	  CVE-2026-34238, CVE-2026-40169, CVE-2026-40183, CVE-2026-40310,
+	  CVE-2026-40311, CVE-2026-40312
+	lcms2: CVE-2026-41254, CVE-2026-42798
+	libcap: CVE-2026-4878
+	libcurl: CVE-2026-7168, CVE-2026-7009, CVE-2026-6429, CVE-2026-6276,
+	  CVE-2026-6253, CVE-2026-5773, CVE-2026-5545, CVE-2026-4873
+	libexif: CVE-2026-40386, CVE-2026-40385, CVE-2026-32775
+	libjxl: CVE-2025-12474, CVE-2026-1837
+	libmicrohttpd: (no CVE assigned)
+	libpcap: CVE-2025-11961
+	libpjsip: CVE-2026-25994, CVE-2026-26203, CVE-2026-26967,
+	  CVE-2026-29068, CVE-2026-28799, CVE-2026-32942, CVE-2026-32945,
+	  CVE-2026-33069, CVE-2026-34235, CVE-2026-40614, CVE-2026-40892,
+	  CVE-2026-41416, CVE-2026-41415, CVE-2026-42225, CVE-2025-65102
+	libspdm: GHSA-m4wc-xmvg-369f, GHSA-j54w-759w-xj3m
+	liburiparser: CVE-2026-42371
+	libxml2: CVE-2026-6732
+	log4cxx: CVE-2025-54812, CVE-2025-54813, CVE-2026-40023
+	mbedtls: CVE-2025-66442, CVE-2026-25833, CVE-2026-25834,
+	  CVE-2026-25835, CVE-2026-34871, CVE-2026-34872, CVE-2026-34873,
+	  CVE-2026-34874, CVE-2026-34875, CVE-2026-34876, CVE-2026-34877
+	musl: CVE-2026-6042, CVE-2026-40200
+	nginx: CVE-2026-27654, CVE-2026-27784, CVE-2026-32647, CVE-2026-27651,
+	  CVE-2026-28753, CVE-2026-28755, CVE-2025-53859, CVE-2025-23419,
+	  CVE-2024-7347, CVE-2024-32760, CVE-2024-31079, CVE-2024-35200,
+	  CVE-2024-34161
+	opensc: CVE-2025-13763, CVE-2025-49010, CVE-2025-66215, CVE-2025-66038,
+	  CVE-2025-66037
+	openvpn: CVE-2026-40215, CVE-2026-35058
+	p11-kit: CVE-2026-2100
+	p7zip: CVE-2021-3520
+	proftpd: CVE-2026-42167
+	python-cbor2: CVE-2026-26209, CVE-2025-64076, CVE-2025-68131
+	python-django: CVE-2026-3902, CVE-2026-4277, CVE-2026-4292,
+	  CVE-2026-33033, CVE-2026-33034
+	python-pyasn1: CVE-2026-30922
+	python-pyopenssl: CVE-2026-27448, CVE-2026-27459
+	python-requests: CVE-2026-25645
+	python3: CVE-2024-6923, CVE-2025-13836, CVE-2025-59375
+	rsync: (no CVE assigned)
+	ruby: CVE-2026-41316
+	sqlite: CVE-2025-70873
+	strongswan: CVE-2026-25075
+	systemd: CVE-2026-40226
+	thrift: CVE-2025-48431, CVE-2026-41602, CVE-2026-41603, CVE-2026-41604,
+	  CVE-2026-41605, CVE-2026-41606, CVE-2026-41607, CVE-2026-41636,
+	  CVE-2026-43868, CVE-2026-43869, CVE-2026-43870
+	tor: CVE-2026-44597, CVE-2026-44599, CVE-2026-44600, CVE-2026-44601,
+	  CVE-2026-44602, CVE-2026-44603
+	util-linux: CVE-2026-27456
+	webkitgtk: CVE-2026-20643, CVE-2026-20664, CVE-2026-20665,
+	  CVE-2026-20691, CVE-2026-28857, CVE-2026-28859, CVE-2026-28861,
+	  CVE-2026-28871, CVE-2025-43457, CVE-2025-46299, CVE-2026-20608,
+	  CVE-2026-20635, CVE-2026-20636, CVE-2026-20644, CVE-2026-20652,
+	  CVE-2026-20676
+	wolfssl: CVE-2026-5264, CVE-2026-5263, CVE-2026-5295, CVE-2026-5466,
+	  CVE-2026-5477, CVE-2026-5447, CVE-2026-5500, CVE-2026-5501,
+	  CVE-2026-5503, CVE-2026-5187, CVE-2026-5188, CVE-2026-5448,
+	  CVE-2026-5772, CVE-2026-5778, CVE-2026-3548, CVE-2026-3549,
+	  CVE-2026-3547, CVE-2026-0819, CVE-2026-1005, CVE-2026-2645,
+	  CVE-2026-3230, CVE-2025-12888, CVE-2025-11936, CVE-2025-11935,
+	  CVE-2025-11934, CVE-2025-11933, CVE-2025-11931, CVE-2025-11932,
+	  CVE-2025-12889, CVE-2025-13912, CVE-2025-7395, CVE-2025-7394,
+	  CVE-2025-7396
+	wolftpm: CVE-2025-7844
+	xlib_libXpm: CVE-2026-4367
+	xserver_xorg-server: CVE-2026-33999, CVE-2026-34000, CVE-2026-34001,
+	  CVE-2026-34002, CVE-2026-34003
+	xwayland: CVE-2026-33999, CVE-2026-34000, CVE-2026-34001,
+	  CVE-2026-34002, CVE-2026-34003
+	xz: CVE-2025-31115, CVE-2026-34743
+
+	Toolchain:
+
+	- gcc: fix GCC 12, 13 and 14 build with host gcc 16, bump 12.x series
+	  to 12.5.0
+	- linux-headers: bump to 6.12.90, 6.6.140, 6.1.173, 5.15.207, 5.10.256
+
+	Infrastructure updates/fixes:
+
+	- Various improvements to pkg-stats.
+
+	New packages: libxmlsec1
+
+	Updated / fixed packages: apache, btrfs-progs, bubblewrap, c-icap,
+	  ca-certificates, cmake, cups, dash, dropbear, exim, expat, ffmpeg,
+	  ficl, freetype, frr, gcc, ghostscript, giflib, gnutls, haproxy,
+	  imagemagick, initscripts, kmod, lcms2, libarchive, libcap, libcurl,
+	  libexif, libinput, libjxl, libmicrohttpd, libpcap, libpjsip, libpng,
+	  libsodium, libspdm, liburiparser, libxml2, linux, linux-headers,
+	  log4cxx, mbedtls, mkpasswd, musl, mutt, neon, netsnmp,
+	  network-manager, nginx, opensc, openssh, openvpn, p11-kit, p7zip,
+	  proftpd, python-cbor2, python-certifi, python-django,
+	  python-magic-wormhole, python-pyasn1, python-pyopenssl,
+	  python-requests, python3, rsync, ruby, sqlite, strongswan, sudo,
+	  systemd, thrift, tor, util-linux, watchdogd, webkitgtk,
+	  wireless-regdb, wolfssl, wolftpm, xdg-dbus-proxy, xlib_libXpm,
+	  xserver_xorg-server, xwayland, xz
 
 2025.02.13, released April 21, 2026
 

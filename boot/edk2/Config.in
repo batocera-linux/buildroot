@@ -14,6 +14,8 @@ config BR2_TARGET_EDK2
 	help
 	  EDK II is a modern, feature-rich, cross-platform firmware
 	  development environment for the UEFI and PI specifications.
+	  Select this to build EDK II (and OVMF) to be able to boot
+	  Buildroot in QEMU (UEFI mode).
 
 	  https://github.com/tianocore/tianocore.github.io/wiki/EDK-II
 
@@ -68,13 +70,6 @@ config BR2_TARGET_EDK2_PLATFORM_ARM_VIRT_QEMU_KERNEL
 	  This platform can boot from either flash address 0x0 or via
 	  the Linux boot protocol. It can therefore be loaded by a
 	  previous bootloader like ARM Trusted Firmware or OP-TEE.
-
-config BR2_TARGET_EDK2_PLATFORM_ARM_SGI575
-	bool "ARM SGI-575"
-	depends on BR2_aarch64
-	help
-	  Platform configuration for ARM SGI-575 on ARM's
-	  Fixed Virtual Platform (FVP).
 
 config BR2_TARGET_EDK2_PLATFORM_ARM_VEXPRESS_FVP_AARCH64
 	bool "ARM VExpress FVP Aarch64"
@@ -142,7 +137,6 @@ config BR2_TARGET_EDK2_FD_NAME
 	default "QEMU_EFI" if BR2_TARGET_EDK2_PLATFORM_ARM_VIRT_QEMU
 	default "QEMU_EFI" if BR2_TARGET_EDK2_PLATFORM_ARM_VIRT_QEMU_KERNEL
 	default "QEMU_EFI" if BR2_TARGET_EDK2_PLATFORM_OVMF_LOONGARCH64
-	default "BL33_AP_UEFI" if BR2_TARGET_EDK2_PLATFORM_ARM_SGI575
 	default "FVP_AARCH64_EFI" if BR2_TARGET_EDK2_PLATFORM_ARM_VEXPRESS_FVP_AARCH64
 	default "ARMADA_EFI" if BR2_TARGET_EDK2_PLATFORM_SOLIDRUN_ARMADA80X0MCBIN
 

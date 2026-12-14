@@ -196,13 +196,6 @@ config BR2_TOOLCHAIN_HAS_GCC_BUG_101915
 	bool
 	default y if BR2_microblaze
 
-# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101916
-# ICE: on SH4: Segmentation fault signal terminated program cc1.
-# This bug still exists in gcc = 11.1.0
-config BR2_TOOLCHAIN_HAS_GCC_BUG_101916
-	bool
-	default y if BR2_sh4
-
 # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=101952
 # ICE: on SH4: unaligned opcodes detected in executable segment.
 # This bug still exists in gcc = 11.1.0
@@ -216,6 +209,16 @@ config BR2_TOOLCHAIN_HAS_GCC_BUG_101952
 config BR2_TOOLCHAIN_HAS_GCC_BUG_104028
 	bool
 	default y if BR2_m68k
+
+# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=104820
+# ICE: on MIPS: in int_mode_for_mode, at stor-layout.cc:408 during
+# RTL pass: zero_call_used_regs. MIPS before R6 also rejects
+# -fzero-call-used-regs=used in functions using the hi/lo registers.
+# This bug still exists in gcc = 15.3.0
+config BR2_TOOLCHAIN_HAS_GCC_BUG_104820
+	bool
+	default y if (BR2_mips || BR2_mipsel || BR2_mips64 || BR2_mips64el) \
+		&& !BR2_MIPS_CPU_MIPS32R6 && !BR2_MIPS_CPU_MIPS64R6
 
 # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=107728
 # https://sourceware.org/bugzilla/show_bug.cgi?id=29621
@@ -245,6 +248,15 @@ config BR2_TOOLCHAIN_HAS_GCC_BUG_111001
 	depends on BR2_OPTIMIZE_1 || \
 		   BR2_OPTIMIZE_2 || \
 		   BR2_OPTIMIZE_3
+
+# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=125410
+# ICE: on hppa: in extract_insn, at recog.cc:2892 during RTL pass:
+# reload, with LRA, which is the default since gcc 16.
+# This bug exists in gcc = 16.1.0 and gcc = 16.2.0
+config BR2_TOOLCHAIN_HAS_GCC_BUG_125410
+	bool
+	default y if BR2_hppa
+	depends on BR2_TOOLCHAIN_GCC_AT_LEAST_16
 
 config BR2_TOOLCHAIN_HAS_NATIVE_RPC
 	bool
@@ -999,12 +1011,12 @@ config BR2_TOOLCHAIN_HAS_ATOMIC
 # - At least, libquadmath is available on:
 #   - i*86
 #   - x86_64
-#   - PowerPC with vector scalar (VSX) instruction set
+#   - PowerPC64 with vector scalar (VSX) instruction set
 # - When available, libquadmath requires wchar support.
 config BR2_TOOLCHAIN_HAS_LIBQUADMATH
 	bool
 	default y if BR2_i386 || BR2_x86_64
-	default y if BR2_POWERPC_CPU_HAS_VSX
+	default y if (BR2_powerpc64 || BR2_powerpc64le) && BR2_POWERPC_CPU_HAS_VSX
 
 comment "Bare metal toolchain"
 

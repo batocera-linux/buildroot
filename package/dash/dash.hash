@@ -1,5 +1,5 @@
-# From http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.4.tar.gz.sha512sum
-sha512  383d0ea8316fea3ce523dc535173a94a22e58bfaec2dec3309d3496a864e5e67711965563db82e7e181f8d7b67a25033107b4c9453c3d6b3820c6586d1f99675  dash-0.5.13.4.tar.gz
+# From http://gondor.apana.org.au/~herbert/dash/files/dash-0.5.13.6.tar.gz.sha512sum
+sha512  706ed535eadb37885b59edea10dfc5fa393c377684d9747ec91c9efea3228a14298f50b6bdccb3f1746ba7f3ff646f0d632c17c090e9311dc566be5039fdc431  dash-0.5.13.6.tar.gz
 # Locally calculated
-sha256  d10dfd41cda59165560db39ca915c2c4a7636fff04281d8d2df77ad92c753e2b  dash-0.5.13.4.tar.gz
+sha256  26aac476f476cef391c600cb064417d82a5465d8fc7c4fd56158c276e86538c1  dash-0.5.13.6.tar.gz
 sha256  254a7894923ff62e69184a991dcbccae97edee58a1105e8efbe78caf10595d72  COPYING

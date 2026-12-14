@@ -19,7 +19,7 @@ LIBGDIPLUS_AUTORECONF = YES
 # batocera
 LIBGDIPLUS_DEPENDENCIES = libglib2 cairo libpng host-pkgconf
 ifeq ($(BR2_PACKAGE_XSERVER_XORG_SERVER),y)
-LIBGDIPLUS_DEPENDENCIES = xlib_libXft
+LIBGDIPLUS_DEPENDENCIES += xlib_libXft
 else
 LIBGDIPLUS_CONF_OPTS += --without-x11
 endif

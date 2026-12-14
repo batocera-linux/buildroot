@@ -94,6 +94,11 @@ config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7650
 	help
 	  Firmware files for MediaTek MT7650 bluetooth support
 
+config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7920_BT
+	bool "MediaTek MT7920"
+	help
+	  Firmware files for MediaTek MT7920 bluetooth support
+
 config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7921_BT
 	bool "MediaTek MT7921"
 	help
@@ -132,7 +137,8 @@ config BR2_PACKAGE_LINUX_FIRMWARE_AR3012_USB
 config BR2_PACKAGE_LINUX_FIRMWARE_RTL_87XX_BT
 	bool "Realtek 87xx Bluetooth"
 	help
-	  Realtek 8723a/8723b/8723bs/8723d/8723ds/8761a
+	  Realtek 8723a/8723b/8723bs/8723d/8723ds/8761a/rtl8761b/
+	  rtl8761bu/8761cu.
 
 config BR2_PACKAGE_LINUX_FIRMWARE_RTL_88XX_BT
 	bool "Realtek 88xx Bluetooth"
@@ -476,6 +482,16 @@ config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT76X2E
 	help
 	  MediaTek MT76x2e
 
+config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7916
+	bool "MediaTek MT7916"
+	help
+	  MediaTek MT7916
+
+config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7920
+	bool "MediaTek MT7920"
+	help
+	  MediaTek MT7920
+
 config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7921
 	bool "MediaTek MT7921"
 	help
@@ -490,6 +506,11 @@ config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7925
 	bool "MediaTek MT7925"
 	help
 	  MediaTek MT7925
+
+config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7927
+	bool "MediaTek MT7927"
+	help
+	  MediaTek MT7927
 
 config BR2_PACKAGE_LINUX_FIRMWARE_MEDIATEK_MT7986
 	bool "MediaTek MT7986 SOC WiFi"

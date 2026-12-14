@@ -23,6 +23,7 @@ else ifeq ($(BR2_mips)$(BR2_mipsel),y)
 LIBOPENH264_ARCH = mips
 else ifeq ($(BR2_mips64)$(BR2_mips64el),y)
 LIBOPENH264_ARCH = mips64
+# batocera
 else ifeq ($(BR2_riscv),y)
 LIBOPENH264_ARCH = riscv64
 else ifeq ($(BR2_x86_64),y)

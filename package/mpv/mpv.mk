@@ -8,7 +8,7 @@
 MPV_VERSION = v0.41.0
 MPV_SITE = $(call github,mpv-player,mpv,$(MPV_VERSION))
 MPV_DEPENDENCIES = \
-	host-pkgconf ffmpeg libass libdisplay-info libplacebo zlib \
+	host-pkgconf ffmpeg libass libplacebo zlib \
 	$(if $(BR2_PACKAGE_LIBICONV),libiconv)
 MPV_LICENSE = GPL-2.0+
 MPV_LICENSE_FILES = LICENSE.GPL
@@ -29,6 +29,11 @@ ifeq ($(BR2_REPRODUCIBLE),y)
 MPV_CONF_OPTS += -Dbuild-date=false
 endif
 
+ifeq ($(BR2_PACKAGE_LIBDISPLAY_INFO),y)
+MPV_DEPENDENCIES += libdisplay-info
+endif
+
+# batocera - no libmpv users
 ifeq ($(BR2_STATIC_LIBS),y)
 MPV_CONF_OPTS += -Dlibmpv=true
 else
@@ -168,14 +173,6 @@ else
 MPV_CONF_OPTS += -Dsdl2-gamepad=disabled -Dsdl2-audio=disabled -Dsdl2-video=disabled
 endif
 
-# Raspberry Pi support - batocera: no rpi meson option
-#ifeq ($(BR2_PACKAGE_RPI_USERLAND),y)
-#MPV_CONF_OPTS += --enable-rpi --enable-gl
-#MPV_DEPENDENCIES += rpi-userland
-#else
-#MPV_CONF_OPTS += --disable-rpi
-#endif
-
 # va-api support
 ifeq ($(BR2_PACKAGE_LIBVA)$(BR2_PACKAGE_MPV_SUPPORTS_VAAPI),yy)
 MPV_CONF_OPTS += -Dvaapi=enabled
@@ -218,10 +215,6 @@ MPV_CONF_OPTS += -Dxv=disabled
 endif
 else
 MPV_CONF_OPTS += -Dx11=disabled
-endif
-
-ifeq ($(BR2_TOOLCHAIN_HAS_LIBATOMIC),y)
-MPV_CONF_ENV += LDFLAGS="$(TARGET_LDFLAGS) -latomic"
 endif
 
 # batocera - add cuda
@@ -270,9 +263,9 @@ else
 MPV_CONF_OPTS += -Dvdpau=disabled -Dvdpau-gl-x11=disabled
 endif
 
-$(eval $(meson-package))
-
-# batcoera - add by board type (patched) currently
+# batocera - add by board type (patched) currently
 ifeq ($(BR2_PACKAGE_BATOCERA_V4L2_REQUEST),y)
 MPV_CONF_OPTS += -Dv4l2request=enabled
 endif
+
+$(eval $(meson-package))

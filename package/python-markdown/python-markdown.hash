@@ -1,5 +1,5 @@
 # md5, sha256 from https://pypi.org/pypi/markdown/json
-md5  ec7bae2cc261dcb2c9a27271b60d40d4  markdown-3.10.2.tar.gz
-sha256  994d51325d25ad8aa7ce4ebaec003febcce822c3f8c911e3b17c52f7f589f950  markdown-3.10.2.tar.gz
+md5  d413456b9ef1a15a95c1acb626598684  markdown-3.11.4.tar.gz
+sha256  c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead  markdown-3.11.4.tar.gz
 # Locally computed sha256 checksums
 sha256  7ba4eb6d10b32b2d11dce13821340351cdbbb30ba8ccc67841db2ffd86e79aca  LICENSE.md

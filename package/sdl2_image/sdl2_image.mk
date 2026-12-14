@@ -3,8 +3,8 @@
 # sdl2_image
 #
 ################################################################################
-# batocera - bump and switch to cmake
-SDL2_IMAGE_VERSION = 2.8.8
+# batocera - switch to cmake
+SDL2_IMAGE_VERSION = 2.8.12
 SDL2_IMAGE_SOURCE = SDL2_image-$(SDL2_IMAGE_VERSION).tar.gz
 SDL2_IMAGE_SITE = http://www.libsdl.org/projects/SDL_image/release
 SDL2_IMAGE_INSTALL_STAGING = YES

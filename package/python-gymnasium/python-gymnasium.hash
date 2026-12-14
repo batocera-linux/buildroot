@@ -1,5 +1,5 @@
 # md5, sha256 from https://pypi.org/pypi/gymnasium/json
-md5  b67cd4243af164eb11888fe731c91e11  gymnasium-1.2.3.tar.gz
-sha256  2b2cb5b5fbbbdf3afb9f38ca952cc48aa6aa3e26561400d940747fda3ad42509  gymnasium-1.2.3.tar.gz
+md5  39c1de8f59c47ae3a5f062ef708c159f  gymnasium-1.4.0.tar.gz
+sha256  9754f630a32abfdbb76386abe1bc1e706c982db2d62dfa119c9952eb2de7697d  gymnasium-1.4.0.tar.gz
 # Locally computed sha256 checksums
 sha256  7dacaa9772e856aee6943b32ef663d3634d91d72ec7bbc74d136943673f91e18  LICENSE

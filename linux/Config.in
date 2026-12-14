@@ -4,6 +4,9 @@ config BR2_LINUX_KERNEL
 	bool "Linux Kernel"
 	select BR2_PACKAGE_HOST_KMOD # Unconditional, even if modules not enabled
 	select BR2_PACKAGE_HOST_IMAGEMAGICK if BR2_LINUX_KERNEL_CUSTOM_LOGO_PATH != ""
+	# mips always generates an ITB image
+	select BR2_PACKAGE_HOST_UBOOT_TOOLS if BR2_mips || BR2_mipsel || BR2_mips64 || BR2_mips64el
+	select BR2_PACKAGE_HOST_UBOOT_TOOLS_FIT_SUPPORT if BR2_mips || BR2_mipsel || BR2_mips64 || BR2_mips64el
 	help
 	  Enable this option if you want to build a Linux kernel for
 	  your embedded device
@@ -18,6 +21,12 @@ if BR2_LINUX_KERNEL
 config BR2_LINUX_NEEDS_MODULES
 	bool
 
+config BR2_LINUX_KERNEL_LATEST_SERIES
+	# Helper symbol to indicate if one of the "latest" kernel
+	# (either the very latest one or from a longterm supported series)
+	# has been selected
+	bool
+
 #
 # Version selection. We provide the choice between:
 #
@@ -30,17 +39,44 @@ choice
 	prompt "Kernel version"
 
 config BR2_LINUX_KERNEL_LATEST_VERSION
-	bool "Latest version (7.1)"
-	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_7_1 if BR2_KERNEL_HEADERS_AS_KERNEL
-	# mips always generates an ITB image
-	select BR2_PACKAGE_HOST_UBOOT_TOOLS if BR2_mips || BR2_mipsel || BR2_mips64 || BR2_mips64el
-	select BR2_PACKAGE_HOST_UBOOT_TOOLS_FIT_SUPPORT if BR2_mips || BR2_mipsel || BR2_mips64 || BR2_mips64el
+	bool "Latest version (7.3)"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_7_3 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
+
+config BR2_LINUX_KERNEL_LATEST_6_18
+	bool "Long term 6.18"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_18 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
+
+config BR2_LINUX_KERNEL_LATEST_6_12
+	bool "Long term 6.12"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_12 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
+
+config BR2_LINUX_KERNEL_LATEST_6_6
+	bool "Long term 6.6"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_6 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
+
+config BR2_LINUX_KERNEL_LATEST_6_1
+	bool "Long term 6.1"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_1 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
+
+config BR2_LINUX_KERNEL_LATEST_5_15
+	bool "Long term 5.15"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_15 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
+
+config BR2_LINUX_KERNEL_LATEST_5_10
+	bool "Long term 5.10"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_10 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
 
 config BR2_LINUX_KERNEL_LATEST_CIP_VERSION
-	bool "Latest CIP SLTS version (5.10.254-cip72)"
-	# Support was introduced in Linux 5.19
-	depends on !BR2_loongarch64
-	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_10 if BR2_KERNEL_HEADERS_AS_KERNEL
+	bool "Latest CIP SLTS version (6.12.114-cip34)"
+	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_6_12 if BR2_KERNEL_HEADERS_AS_KERNEL
+	select BR2_LINUX_KERNEL_LATEST_SERIES
 	help
 	  CIP launched in the spring of 2016 to address the needs of
 	  organizations in industries such as power generation and
@@ -53,22 +89,12 @@ config BR2_LINUX_KERNEL_LATEST_CIP_VERSION
 	  implementation of software building blocks that meet
 	  these requirements.
 
-	  The CIP community plans to maintain 5.10 for security and
+	  The CIP community plans to maintain 6.12 for security and
 	  bug fixes for more than 10 years.
 
-	  https://www.cip-project.org
-
-config BR2_LINUX_KERNEL_LATEST_CIP_RT_VERSION
-	bool "Latest CIP RT SLTS version (5.10.254-cip72-rt32)"
-	# Support was introduced in Linux 5.19
-	depends on !BR2_loongarch64
-	select BR2_TOOLCHAIN_HEADERS_AT_LEAST_5_10 if BR2_KERNEL_HEADERS_AS_KERNEL
-	help
-	  Same as the CIP version, but this is the PREEMPT_RT realtime
-	  variant.
-
-	  The CIP community plans to maintain 5.10 for security and
-	  bug fixes for more than 10 years.
+	  CIP does not provide a separate real-time kernel for 6.12:
+	  PREEMPT_RT is part of mainline Linux since 6.12, enable
+	  CONFIG_PREEMPT_RT in the kernel configuration to use it.
 
 	  https://www.cip-project.org
 
@@ -143,9 +169,14 @@ config BR2_LINUX_KERNEL_CUSTOM_REPO_GIT_SUBMODULES
 
 config BR2_LINUX_KERNEL_VERSION
 	string
-	default "7.1.9" if BR2_LINUX_KERNEL_LATEST_VERSION
-	default "5.10.254-cip72" if BR2_LINUX_KERNEL_LATEST_CIP_VERSION
-	default "5.10.254-cip72-rt32" if BR2_LINUX_KERNEL_LATEST_CIP_RT_VERSION
+	default "7.3.7" if BR2_LINUX_KERNEL_LATEST_VERSION
+	default "6.18.66" if BR2_LINUX_KERNEL_LATEST_6_18
+	default "6.12.120" if BR2_LINUX_KERNEL_LATEST_6_12
+	default "6.6.163" if BR2_LINUX_KERNEL_LATEST_6_6
+	default "6.1.193" if BR2_LINUX_KERNEL_LATEST_6_1
+	default "5.15.227" if BR2_LINUX_KERNEL_LATEST_5_15
+	default "5.10.276" if BR2_LINUX_KERNEL_LATEST_5_10
+	default "6.12.114-cip34" if BR2_LINUX_KERNEL_LATEST_CIP_VERSION
 	default BR2_LINUX_KERNEL_CUSTOM_VERSION_VALUE \
 		if BR2_LINUX_KERNEL_CUSTOM_VERSION
 	default "custom" if BR2_LINUX_KERNEL_CUSTOM_TARBALL
@@ -189,9 +220,7 @@ config BR2_LINUX_KERNEL_USE_ARCH_DEFAULT_CONFIG
 	# requires host-openssl, so select it for the latest kernel
 	# version and the latest CIP version.
 	# This is mainly needed to fix autobuilder testing.
-	select BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL if \
-	       BR2_LINUX_KERNEL_LATEST_VERSION || \
-	       BR2_LINUX_KERNEL_LATEST_CIP_VERSION
+	select BR2_LINUX_KERNEL_NEEDS_HOST_OPENSSL if BR2_LINUX_KERNEL_LATEST_SERIES
 	help
 	  This option will use the default configuration for the
 	  selected architecture. I.e, it is equivalent to running

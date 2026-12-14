@@ -1,5 +1,5 @@
 # md5, sha256 from https://pypi.org/pypi/regex/json
-md5  b9f15f11cde393d1959851ee9775fcda  regex-2026.4.4.tar.gz
-sha256  e08270659717f6973523ce3afbafa53515c4dc5dcad637dc215b6fd50f689423  regex-2026.4.4.tar.gz
+md5  0b1ffd7b847068bbd61b0b67ae34c360  regex-2026.11.30.tar.gz
+sha256  6f40525f29f780b384f85511d83c4be4ae3832ed1a5eb786cc13cf3d62a7fef4  regex-2026.11.30.tar.gz
 # Locally computed sha256 checksums
 sha256  bff55ef4cdcc8c14ce259f8e8ab60e264418440d6335f4dc138273fbd506144d  LICENSE.txt
