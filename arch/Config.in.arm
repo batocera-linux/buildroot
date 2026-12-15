@@ -976,7 +976,7 @@ config BR2_GCC_TARGET_CPU
 	default "cortex-a710"	if BR2_cortex_a710
 	default "neoverse-n2"	if BR2_neoverse_n2
 	default "neoverse-v2"	if BR2_neoverse_v2
-	default "cortex-x3"	    if BR2_cortex_x3 # batocera
+	default "cortex-x3+nosve" if BR2_cortex_x3 # batocera: Qualcomm firmware leaves SVE off
 	# armv9.2a
 	default "cortex-a720"	if BR2_cortex_a720
 	default "neoverse-v3"	if BR2_neoverse_v3
