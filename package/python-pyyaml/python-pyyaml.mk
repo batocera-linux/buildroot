@@ -4,9 +4,10 @@
 #
 ################################################################################
 
-PYTHON_PYYAML_VERSION = 6.0.4
+# batocera: bump to 6.0.5
+PYTHON_PYYAML_VERSION = 6.0.5
 PYTHON_PYYAML_SOURCE = pyyaml-$(PYTHON_PYYAML_VERSION).tar.gz
-PYTHON_PYYAML_SITE = https://files.pythonhosted.org/packages/76/b8/c0b780928e2fb1c87e9e375818c6f121da2398b071012d1747be300b83f4
+PYTHON_PYYAML_SITE = https://files.pythonhosted.org/packages/e8/84/61687654a726c5a28b92f74c70745ee9bf769167e0222135399fe183abbe
 PYTHON_PYYAML_SETUP_TYPE = setuptools
 PYTHON_PYYAML_LICENSE = MIT
 PYTHON_PYYAML_LICENSE_FILES = LICENSE

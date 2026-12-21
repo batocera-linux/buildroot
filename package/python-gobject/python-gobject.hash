@@ -1,3 +1,4 @@
-# from https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.1.sha256sum
-sha256  4c80598ade17fbaa7798e01a25d0bf29ce109740786026a074c5c62bb3e79d23  pygobject-3.58.1.tar.gz
+# batocera: bump to 3.58.2
+# from https://download.gnome.org/sources/pygobject/3.58/pygobject-3.58.2.sha256sum
+sha256  8247a76cf09b259e604d2d57320aecd5f4e904c20ce85604030f8678e3ea49e9  pygobject-3.58.2.tar.gz
 sha256  f4cac31434b287b10a70b81c62cfa973d250417f8f248c4c1b5566d061ecfb2f  COPYING
