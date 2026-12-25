@@ -13,7 +13,7 @@ endif
 # Not possible to directly refer to mesa3d variables, because of
 # first/second expansion trickery...
 # batocera - bump
-MESA3D_HEADERS_VERSION = 26.3.2
+MESA3D_HEADERS_VERSION = 26.3.3
 MESA3D_HEADERS_SOURCE = mesa-$(MESA3D_HEADERS_VERSION).tar.xz
 MESA3D_HEADERS_SITE = https://archive.mesa3d.org
 MESA3D_HEADERS_DL_SUBDIR = mesa3d
